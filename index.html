@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="1.1.0">
-<meta name="app-version" content="1.1.0">
+<meta name="application-version" content="2.3.0">
+<meta name="app-version" content="2.3.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1317,6 +1317,20 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 .cloud-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cloud-grid .full{grid-column:1/-1}.cloud-actions{display:flex;gap:8px;flex-wrap:wrap}.cloud-actions .btn{width:auto;flex:1;min-width:140px;margin-top:0}.cloud-status{margin-top:10px;font-size:12px;line-height:1.5;color:var(--muted)}.cloud-status.ok{color:var(--good)}.cloud-status.error{color:var(--danger,#e85b5b)}
 @media(max-width:480px){.cloud-grid{grid-template-columns:1fr}.cloud-grid .full{grid-column:auto}}
 
+
+/* v2.3.0 – tydligare statistik, RIR, datakontroll och avslutsflöde */
+.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.metric-box{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.metric-box .v{font:700 22px 'Barlow Condensed',sans-serif;color:var(--text)}
+.metric-box .l{font-size:11px;color:var(--muted);margin-top:2px}.metric-box .s{font-size:10px;color:var(--muted);margin-top:3px}
+.hypertrophy-table,.quality-table{width:100%;border-collapse:collapse;font-size:12px}.hypertrophy-table th,.hypertrophy-table td,.quality-table th,.quality-table td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right}.hypertrophy-table th:first-child,.hypertrophy-table td:first-child,.quality-table th:first-child,.quality-table td:first-child{text-align:left}.hypertrophy-table th,.quality-table th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.rir-quick{display:none;grid-column:1/-1;align-items:center;gap:6px;padding:7px 0 1px;color:var(--muted);font-size:11px}.quick-set-row.done .rir-quick{display:flex}.rir-quick button{border:1px solid var(--line);background:var(--panel-2);color:var(--text);border-radius:8px;min-width:34px;height:30px;font-weight:800}.rir-quick button.active{background:var(--accent);border-color:var(--accent);color:#fff}.rir-badge{font-size:10px;color:var(--muted);white-space:nowrap}
+.recovery-note{font-size:11px;color:var(--muted);line-height:1.45;margin-top:8px}.recovery-note.warn{color:#f0b75a}.recovery-note.bad{color:var(--danger,#e85b5b)}
+.quality-list{display:grid;gap:8px;margin-top:12px}.quality-item{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel-2)}.quality-item strong{display:block}.quality-item small{display:block;color:var(--muted);margin-top:3px;line-height:1.4}.quality-item button{margin-top:8px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:8px;padding:7px 9px;font-weight:700}.quality-item.bad{border-color:#e5484d66}.quality-item.warn{border-color:#f0b75a66}
+.session-edit-btn{border:1px solid var(--line);background:var(--panel-2);color:var(--muted);border-radius:999px;padding:5px 9px;font-size:11px;font-weight:700;margin-left:auto}
+.sound-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.sound-row input{width:auto}
+@media(max-width:520px){.metric-grid{grid-template-columns:1fr 1fr}.hypertrophy-table{font-size:11px}.hypertrophy-table th,.hypertrophy-table td{padding:7px 3px}}
+
 </style>
 </head>
 <body>
@@ -1376,6 +1390,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
     <div class="dash-sub" id="dashLastSame"></div>
     <div class="dash" id="dashboard">
       <div class="dash-sec" id="dashWeeklySec" style="display:none;"><div class="dash-title">Förra veckan <button class="dash-close" id="dashWeeklyClose" aria-label="Dölj">×</button></div><div id="dashWeekly"></div></div>
+      <div class="dash-sec" id="dashRecoverySec" style="display:none;"><div class="dash-title">Återhämtningsanalys</div><div id="dashRecovery"></div></div>
       <div class="dash-sec" id="dashGarminSec" style="display:none;"><div class="dash-title">Idag · Garmin</div><div id="dashGarmin"></div></div>
       <div class="dash-sec"><div class="dash-title">Veckan</div><div id="dashWeek"><div class="dash-empty">Laddar…</div></div></div>
       <div class="dash-sec"><div class="dash-title">Utveckling</div><div id="dashProgress"><div class="dash-empty">Laddar…</div></div></div>
@@ -1465,7 +1480,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
       <h2>Snabblogga <span id="quickLogDayLabel"></span></h2>
       <label>Datum</label>
       <input type="date" id="quickLogDate">
-      <div class="chart-note" style="margin-top:6px;">Förifyllt med planerade set och målvikt — justera det som avviker och spara hela passet på en gång. Lämna en övning tom om du inte körde den.</div>
+      <div class="chart-note" style="margin-top:6px;">Förifyllt med planerade set och målvikt — justera det som avviker och spara hela passet på en gång. <strong>Spara hela passet avslutar passet automatiskt</strong>; Släng utkast används bara om du vill avbryta utan att spara. Lämna en övning tom om du inte körde den.</div>
       <div class="workout-head" id="workoutHead"><div><strong id="workoutTitle">Pass pågår</strong><span id="workoutDuration">0 min</span></div><button type="button" class="workout-start-btn" id="workoutStartBtn" style="display:none;">▶ Starta pass</button><div class="workout-count" id="workoutCount">0/0 set</div><div class="workout-bar"><div id="workoutBarFill"></div></div><div class="workout-now" id="workoutNow"></div></div>
       <div class="draft-notice" id="draftNotice"></div>
       <div class="draft-notice" id="otherDraftNotice"></div>
@@ -1587,6 +1602,13 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
         <canvas id="muscleVolumeChart"></canvas>
       </div>
       <div class="chart-note">Total volym (vikt × reps, alla set) per vecka, uppdelat på dina fyra styrkedagar. Stigande staplar = ökande total belastning, inte bara toppvikt.</div>
+    </div>
+
+
+    <div class="card" id="hypertrophyStatsCard">
+      <h2>Hypertrofi · senaste 8 veckorna</h2>
+      <div class="chart-note" style="margin-top:0;">Arbetsset per primär muskelgrupp, träningsfrekvens, genomsnittlig RIR och jämförbar e1RM-utveckling. Ett set räknas en gång i sin primära grupp.</div>
+      <div id="hypertrophyStats" style="margin-top:10px;"><div class="empty">Laddar…</div></div>
     </div>
 
     <div class="card">
@@ -1764,6 +1786,17 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
       <details style="margin-top:8px;"><summary class="chart-note" style="cursor:pointer;">Datakontroll &amp; felsökning</summary><div id="garminCheck" style="margin-top:8px;"></div><div id="garminDiag">Ingen synk gjord ännu.</div></details>
     </div>
 
+
+    <div class="card" id="dataQualityCard">
+      <h2>Kontrollera träningsdata</h2>
+      <div class="chart-note" style="margin-top:0;">Hittar exakta dubbletter, orimliga vikter, dubbla löppass, namnvarianter samt ogiltiga RIR-värden. Ingenting ändras utan att du väljer en åtgärd.</div>
+      <button class="btn secondary" id="runDataQualityBtn">Kör datakontroll</button>
+      <div id="dataQualitySummary" class="chart-note"></div>
+      <div id="dataQualityResults" class="quality-list"></div>
+      <div class="sound-row"><div><strong>Ljud när vilan är slut</strong><div class="chart-note" style="margin-top:2px;">Tre korta signaler och haptik när enheten stöder det.</div></div><input type="checkbox" id="restSoundToggle" checked aria-label="Ljud när vilan är slut"></div>
+      <button class="btn secondary" id="testRestSoundBtn" style="margin-top:10px;">Testa vilosignal</button>
+    </div>
+
     <div class="card">
       <h2>Data &amp; säkerhetskopiering</h2>
       <div class="chart-note" style="margin-top:0;">All din logg sparas lokalt på den här enheten. Exportera regelbundet för att ha en egen säkerhetskopia och för att flytta data mellan enheter.</div>
@@ -1775,7 +1808,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.2.4</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.3.0</div>
     </div>
   </div>
 </div>
@@ -1798,7 +1831,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
       <button class="workout-rest-adjust" id="workoutRestMinus" type="button">−15</button><button class="workout-rest-adjust" id="workoutRestPlus" type="button">+15</button>
       <button class="workout-skip-rest" id="workoutSkipRest" type="button">Hoppa över vila</button>
     </div>
-    <div class="workout-dock-actions"><button class="workout-end" id="workoutEndBtn" type="button">Avsluta pass</button></div>
+    <div class="workout-dock-actions"><button class="workout-end" id="workoutEndBtn" type="button">Släng utkast</button></div>
   </div>
 </div>
 
@@ -1806,7 +1839,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '2.2.4';
+const APP_VERSION = '2.3.0';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -4582,7 +4615,7 @@ async function fillSwappedBlock(block, ex, last, original){
   block.dataset.exercise=ex.name; block.dataset.originalExercise=original; block.dataset.bw=ex.bodyweight?'1':'0'; block.dataset.rest=String(ex.rest||90);
   const target=`${ex.sets}×${ex.reps}${ex.kg!==''&&ex.kg!=null?(ex.bodyweight?' · +'+ex.kg+'kg':' · '+ex.kg+'kg'):''}`;
   let rows=''; for(let i=1;i<=Number(ex.sets||3);i++){const ps=last?.sets?.[i-1]; const w=ps?.weight??ex.kg??''; const r=ps?.reps??''; rows+=`<div class="quick-set-row"><span class="pill">Set ${i}</span><input type="number" step="0.5" class="quick-weight-input" placeholder="${ex.bodyweight?'tilläggsvikt':'kg'}" value="${w}"><input type="number" class="quick-reps-input" placeholder="${ex.reps}" value="${r}">${i>1?'<button type="button" class="copy-set-btn quick-copy-set-btn" title="Kopiera från set ovan">↑</button>':'<span class="copy-set-spacer"></span>'}<button type="button" class="quick-set-done-btn" title="Markera set klart">✓</button></div>`;}
-  block.innerHTML=`<div class="quick-ex-header"><div class="quick-ex-name">${ex.name} <span class="target">mål: ${target}</span></div><div class="quick-tools"><button type="button" class="quick-more-btn">•••</button><div class="quick-tools-menu"><button type="button" data-tool="swap">Byt övning</button><button type="button" data-tool="warm">Uppvärmning</button></div></div></div><div class="swap-note">Ersätter ${original} endast idag</div>${last?`<div class="quick-last">Senast ${fmtDate(last.date)}: ${formatLastSets(last)}</div>`:'<div class="quick-last">Ingen tidigare logg</div>'}<div class="warm-slot"></div><div class="quick-set-rows">${rows}</div><div class="quick-set-actions"><button class="quick-add-set-btn" type="button">+ Set</button><button class="quick-remove-set-btn" type="button">− Set</button></div><input type="text" class="quick-note-input" placeholder="Kommentar (valfritt)">`;
+  block.innerHTML=`<div class="quick-ex-header"><div class="quick-ex-name">${ex.name} <span class="target">mål: ${target}</span></div><div class="quick-tools"><button type="button" class="quick-more-btn">•••</button><div class="quick-tools-menu"><button type="button" data-tool="copy-prev">Kopiera föregående pass</button><button type="button" data-tool="swap">Byt övning</button><button type="button" data-tool="warm">Uppvärmning</button></div></div></div><div class="swap-note">Ersätter ${original} endast idag</div>${last?`<div class="quick-last">Senast ${fmtDate(last.date)}: ${formatLastSets(last)}</div>`:'<div class="quick-last">Ingen tidigare logg</div>'}<div class="warm-slot"></div><div class="quick-set-rows">${rows}</div><div class="quick-set-actions"><button class="quick-add-set-btn" type="button">+ Set</button><button class="quick-remove-set-btn" type="button">− Set</button></div><input type="text" class="quick-note-input" placeholder="Kommentar (valfritt)">`;
 }
 async function applySwap(permanent){
   if(!exerciseSwapState?.selected)return; const {block,original,selected}=exerciseSwapState; const old=(PLAN[currentDay]||[]).find(x=>x.name===original); const ex=planExerciseFromLibrary(selected,old); ex.name=selected;
@@ -4855,6 +4888,7 @@ function serializeQuickDraft(){
     rows: [...b.querySelectorAll('.quick-set-row')].map(r => ({
       w: r.querySelector('.quick-weight-input').value,
       r: r.querySelector('.quick-reps-input').value,
+      rir: r.dataset.rir || '',
       done: r.classList.contains('done')
     }))
   }));
@@ -4926,6 +4960,7 @@ async function applyDraftToForm(d){
       const row = rows[i];
       row.querySelector('.quick-weight-input').value = dr.w;
       row.querySelector('.quick-reps-input').value = dr.r;
+      if(dr.rir !== undefined && dr.rir !== null && dr.rir !== '') row.dataset.rir = String(dr.rir); else delete row.dataset.rir;
       row.classList.toggle('done', !!dr.done);
       row.querySelector('.quick-set-done-btn').classList.toggle('done', !!dr.done);
     });
@@ -4936,7 +4971,7 @@ async function applyDraftToForm(d){
   // återaktivera supersets som valdes under passet
   const done = new Set();
   ordered.forEach(({block, db}) => {
-    if(!db.ssPartner || db.planSuperset || done.has(db.exercise)) return;
+    if(!db.ssPartner || done.has(db.exercise)) return;
     done.add(db.exercise); done.add(db.ssPartner);
     activateSuperset(block, db.ssPartner);
   });
@@ -5220,7 +5255,7 @@ function updateWorkoutUX(){
 }
 setInterval(()=>{if(document.getElementById('strengthView').classList.contains('active'))updateWorkoutUX();},1000);
 function nextSetDescription(row){const b=row.closest('.quick-ex-block'), rows=[...b.querySelectorAll('.quick-set-row')], i=rows.indexOf(row), next=rows[i+1];if(next)return`Nästa: ${b.dataset.exercise} · set ${i+2}`;const all=[...document.querySelectorAll('.quick-ex-block')], bi=all.indexOf(b), nb=all.slice(bi+1).find(x=>!x.classList.contains('complete'));return nb?`Nästa: ${nb.dataset.exercise} · set 1`:'Sista setet i passet';}
-document.getElementById('quickLogExercises').addEventListener('click',e=>{const h=e.target.closest('.quick-ex-header');if(h&&h.closest('.quick-ex-block').classList.contains('complete')&&!e.target.closest('button'))h.closest('.quick-ex-block').classList.toggle('expanded');setTimeout(updateWorkoutUX,0);const mb=e.target.closest('.quick-more-btn');if(mb){mb.closest('.quick-tools').classList.toggle('open');}const act=e.target.closest('[data-tool]');if(act){const b=act.closest('.quick-ex-block');if(act.dataset.tool==='swap')openSwap(b);if(act.dataset.tool==='warm')toggleWarmPanel(b);act.closest('.quick-tools').classList.remove('open');}});
+document.getElementById('quickLogExercises').addEventListener('click',e=>{const h=e.target.closest('.quick-ex-header');if(h&&h.closest('.quick-ex-block').classList.contains('complete')&&!e.target.closest('button'))h.closest('.quick-ex-block').classList.toggle('expanded');setTimeout(updateWorkoutUX,0);const mb=e.target.closest('.quick-more-btn');if(mb){mb.closest('.quick-tools').classList.toggle('open');}const act=e.target.closest('[data-tool]');if(act){const b=act.closest('.quick-ex-block');if(act.dataset.tool==='copy-prev')copyPreviousExercise(b);if(act.dataset.tool==='swap')openSwap(b);if(act.dataset.tool==='warm')toggleWarmPanel(b);act.closest('.quick-tools').classList.remove('open');}});
 
 let quickLogRenderToken = 0;
 function formatLastSets(entry){
@@ -5239,10 +5274,14 @@ function progressionSuggestion(ex,lastEntry){
   const allTop=sets.length >= Number(ex.sets||sets.length) && sets.every(x => Number(x.reps)>=range.max);
   const anyLow=sets.some(x => Number(x.reps)<range.min);
   const w=Math.max(...sets.map(x=>Number(x.weight)||0)); if(!w) return '';
+  const rirs=sets.map(x=>Number(x.rir)).filter(x=>Number.isFinite(x)&&x>=0&&x<=4);
+  const avgRir=rirs.length===sets.length?rirs.reduce((a,b)=>a+b,0)/rirs.length:null;
   const step=w>=50 ? 2.5 : 1;
-  if(allTop) return `⬆ Öka till ${Math.round((w+step)*10)/10} kg idag (från ${w} kg) · ${range.min}–${range.max} reps`;
-  if(anyLow) return `Förslag idag: behåll ${w} kg tills alla set når minst ${range.min} reps`;
-  return `Förslag idag: behåll ${w} kg och bygg mot ${range.max} reps i alla set`;
+  if(allTop && avgRir!==null && avgRir<0.75) return `Förslag: behåll ${w} kg. Alla set nådde ${range.max} reps, men RIR ${avgRir.toFixed(1)} visar att belastningen redan låg nära failure.`;
+  if(allTop) return `⬆ Öka till ${Math.round((w+step)*10)/10} kg. Du nådde ${range.max} reps i samtliga ${sets.length} set${avgRir!==null?` vid RIR ${avgRir.toFixed(1)}`:''}.`;
+  if(anyLow){const lows=sets.filter(x=>Number(x.reps)<range.min).length;return `Förslag: behåll ${w} kg. ${lows} av ${sets.length} set låg under miniminivån ${range.min} reps.`;}
+  const belowTop=sets.filter(x=>Number(x.reps)<range.max).length;
+  return `Förslag: behåll ${w} kg. ${belowTop} av ${sets.length} set har ännu inte nått ${range.max} reps.`;
 }
 async function renderQuickLogForm(){
   await flushQuickDraft();
@@ -5267,11 +5306,11 @@ async function renderQuickLogForm(){
     block.setAttribute('data-original-exercise', ex.name);
     block.setAttribute('data-bw', ex.bodyweight ? '1' : '0');
     block.setAttribute('data-rest', String(ex.rest || 90));
-    if(ex.supersetWith) block.setAttribute('data-ss-partner', ex.supersetWith);
+    if(ex.supersetWith) block.setAttribute('data-suggested-partner', ex.supersetWith);
 
     const hasKg = ex.kg !== '' && ex.kg != null;
     const targetLabel = `${ex.sets}×${ex.reps}${hasKg ? (ex.bodyweight ? ' · +' + ex.kg + 'kg' : ' · ' + ex.kg + 'kg') : ''}`;
-    const supersetTag = ex.supersetWith ? `<span class="superset-tag">🔗 superset med ${ex.supersetWith}</span>` : '';
+    const supersetTag = ex.supersetWith ? `<span class="superset-tag">Förslag: superset med ${ex.supersetWith}</span>` : '';
 
     let rowsHtml = '';
     for(let s = 1; s <= ex.sets; s++){
@@ -5293,7 +5332,7 @@ async function renderQuickLogForm(){
     }
 
     block.innerHTML = `
-      <div class="quick-ex-header"><div class="quick-ex-name">${ex.name} <span class="target">mål: ${targetLabel}</span></div><div class="quick-tools"><button type="button" class="quick-more-btn">•••</button><div class="quick-tools-menu"><button type="button" data-tool="swap">Byt övning</button><button type="button" data-tool="warm">Uppvärmning</button></div></div></div>
+      <div class="quick-ex-header"><div class="quick-ex-name">${ex.name} <span class="target">mål: ${targetLabel}</span></div><div class="quick-tools"><button type="button" class="quick-more-btn">•••</button><div class="quick-tools-menu"><button type="button" data-tool="copy-prev">Kopiera föregående pass</button><button type="button" data-tool="swap">Byt övning</button><button type="button" data-tool="warm">Uppvärmning</button></div></div></div>
       ${lastEntry ? `<div class="quick-last">Senast ${fmtDate(lastEntry.date)}: ${formatLastSets(lastEntry)}</div>` : `<div class="quick-last">Ingen tidigare logg</div>`}
       ${(()=>{const t=progressionSuggestion(ex,lastEntry); if(!t) return ''; const up=t.startsWith('⬆'); return `<div class="quick-progression${up?' up':''}">${up?'':'→ '}${t}</div>`;})()}
       ${supersetTag}
@@ -5391,7 +5430,7 @@ document.getElementById('quickSaveBtn').onclick = async () => {
       const reps = parseInt(repsInputs[i].value);
       if(!isNaN(reps) && reps > 0){
         const weight = parseFloat(w.value);
-        sets.push({ weight: isNaN(weight) ? 0 : weight, reps });
+        sets.push({ weight: isNaN(weight) ? 0 : weight, reps, rir: w.closest('.quick-set-row')?.dataset.rir !== undefined ? Number(w.closest('.quick-set-row').dataset.rir) : null });
       }
     });
     if(sets.length > 0){
@@ -5448,10 +5487,16 @@ document.getElementById('quickSaveBtn').onclick = async () => {
     try{ showSessionSummary(toSave, priorEntries, prExercises, bwValue); }catch(err){ console.error('Sammanfattning misslyckades:', err); }
   }
   quickSessionStart = null;
-  if(failedCount === 0 && savedCount > 0){ await discardQuickDraft(currentDay, false); }
+  if(failedCount === 0 && savedCount > 0){
+    await discardQuickDraft(currentDay, false);
+    stopQuickRest(); workoutPanelMinimized=false;
+    setNotice('draftNotice',''); setNotice('otherDraftNotice','');
+    await renderHomeDraft(); updateWorkoutDock();
+  }
 
   if(failedCount === 0){
-    btn.textContent = 'Sparat ✓';
+    btn.textContent = 'Pass sparat ✓';
+    showUndoSavedSession(date, currentDay, toSave, priorEntries);
     setTimeout(() => { btn.textContent = 'Spara hela passet'; btn.disabled = false; }, 1200);
   } else {
     showInlineError('quickLogFormError', `${savedCount} övningar sparades, men ${failedCount} kunde inte sparas lokalt — de ligger nu i väntande-bannern högst upp så du kan ladda ner eller försöka igen.`);
@@ -5581,7 +5626,7 @@ function estimated1RMForSet(entry,set){
   const w=effectiveWeight(entry,set), reps=Number(set.reps)||0;
   return reps>0 ? w*(1+reps/30) : 0;
 }
-function entryVolume(entry){ return entry.sets.reduce((a,x)=>a+effectiveWeight(entry,x)*(Number(x.reps)||0),0); }
+function entryVolume(entry){ return (entry.sets||[]).reduce((a,x)=>a+(Number(x.weight)||0)*(Number(x.reps)||0),0); }
 function getPRs(newEntry, priorEntries){
   const prior=priorEntries.filter(e=>e.exercise===newEntry.exercise);
   if(!prior.length) return [];
@@ -5660,10 +5705,10 @@ function fmtSets(entry){
       const bwTag = entry.bodyweightUsed
         ? ` (≈${Math.round((s.weight + entry.bodyweightUsed)*10)/10}kg)`
         : '';
-      return `+${s.weight}kg×${s.reps}${bwTag}`;
+      return `+${s.weight}kg×${s.reps}${s.rir != null ? ' @RIR '+s.rir : ''}${bwTag}`;
     }).join(', ');
   }
-  return entry.sets.map(s => `${s.weight}kg×${s.reps}`).join(', ');
+  return entry.sets.map(s => `${s.weight}kg×${s.reps}${s.rir != null ? ' @RIR '+s.rir : ''}`).join(', ');
 }
 function maxWeight(entry){
   return Math.max(...entry.sets.map(s => effectiveWeight(entry, s)));
@@ -5969,7 +6014,7 @@ historyEl.addEventListener('click', async (e) => {
       const weight = parseFloat(w.value);
       const reps = parseInt(repsInputs[i].value);
       if(!isNaN(reps) && reps > 0){
-        sets.push({ weight: isNaN(weight) ? 0 : weight, reps });
+        sets.push({ weight: isNaN(weight) ? 0 : weight, reps, rir: original.sets[i] && original.sets[i].rir != null ? original.sets[i].rir : null });
       }
     });
     if(sets.length === 0){
@@ -6484,7 +6529,7 @@ async function renderMuscleVolumeChart(){
   entries.forEach(e => {
     const wk = getWeekKey(e.date);
     if(!weekMap[wk]) weekMap[wk] = {};
-    const vol = e.sets.reduce((s, set) => s + effectiveWeight(e, set) * set.reps, 0);
+    const vol = entryVolume(e);
     weekMap[wk][e.day] = (weekMap[wk][e.day] || 0) + vol;
   });
   const weekKeys = Object.keys(weekMap).sort((a,b) => new Date(a) - new Date(b)).slice(-8);
@@ -6576,7 +6621,7 @@ async function renderBodyweightChart(){
   const weekVolume = {};
   entries.forEach(e => {
     const wk = getWeekKey(e.date);
-    const vol = e.sets.reduce((s, set) => s + effectiveWeight(e, set) * set.reps, 0);
+    const vol = entryVolume(e);
     weekVolume[wk] = (weekVolume[wk] || 0) + vol;
   });
 
@@ -6851,7 +6896,7 @@ async function renderMonthlyReport(){
   const trainingDays = new Set(monthEntries.map(e => e.date)).size;
 
   const totalVolume = monthEntries.reduce((sum, e) =>
-    sum + e.sets.reduce((s, set) => s + effectiveWeight(e, set) * set.reps, 0), 0
+    sum + entryVolume(e), 0
   );
   const totalKm = monthRuns.reduce((sum, r) => sum + r.distance, 0);
 
@@ -7144,7 +7189,7 @@ document.getElementById('workoutRestMinus').onclick = () => document.getElementB
 document.getElementById('workoutRestPlus').onclick = () => document.getElementById('qrestPlus').click();
 document.getElementById('workoutSkipRest').onclick = () => { stopQuickRest(); updateWorkoutDock(); };
 document.getElementById('workoutEndBtn').onclick = async () => {
-  if(!confirm('Avsluta passet? Inga övningar loggas och det automatiskt sparade utkastet tas bort.')) return;
+  if(!confirm('Släng utkastet? Inga övningar loggas och det automatiskt sparade utkastet tas bort.')) return;
   stopQuickRest();
   await discardQuickDraft(currentDay, false);
   quickSessionStart = null;
@@ -7315,7 +7360,7 @@ function garminChildObj(rec,re){ if(!rec||typeof rec!=='object')return null; for
 // Body Battery-rapport: bodyBatteryValuesArray = [[tid, …, nivå, …], …] beskrivet av bodyBatteryValueDescriptorDTOList
 function garminBBFromArray(rec){
   const arr=rec&&rec.bodyBatteryValuesArray; if(!Array.isArray(arr)||!arr.length)return null;
-  let idx=-1, tIdx=0; const desc=rec.bodyBatteryValueDescriptorDTOList||rec.bodyBatteryValueDescriptorsDTOList;
+  let idx=-1, tIdx=0; const desc=rec.bodyBatteryValueDescriptorDTOList||rec.bodyBatteryValueDescriptorsDTOList||rec.bodyBatteryValueDescriptorList;
   if(Array.isArray(desc)) for(const d of desc){ const key=String(d.bodyBatteryValueDescriptorKey||d.key||''); const i=d.bodyBatteryValueDescriptorIndex??d.index;
     if(typeof i!=='number')continue; if(/level|value/i.test(key)&&!/status|version|time/i.test(key))idx=i; if(/time/i.test(key))tIdx=i; }
   const pts=[];
@@ -7382,6 +7427,16 @@ async function garminSyncHealth(cfg,diag,daysBack){
     if(err){errors.push(err);diag.push(name+': FEL – '+err);}
     else{diag.push(name+': '+n+' dagar med data');if(firstData)diag.push('   fält: '+garminDiagKeys(firstData));}
   }
+  // v2.2.5: reservkälla för Body Battery – dygnets stress/Body Battery-kurva (senaste 3 dagarna)
+  try{ let found=0, info='';
+    for(let i=0;i<3;i++){ const date=garminDaysAgo(i); if(days[date]&&(days[date].bbNow!=null||days[date].bbHigh!=null))continue;
+      try{ const data=await garminCall(cfg,`/garmin/wellness-service/wellness/dailyStress/${date}`,'Body Battery (stress)');
+        const bb=garminBBFromArray(data||{});
+        if(i===0){ const a=data&&data.bodyBatteryValuesArray; info=Array.isArray(a)?(a.length+' punkter, första: '+JSON.stringify(a.slice(0,2)).slice(0,120)):('inga punkter, fält: '+Object.keys(data||{}).slice(0,12).join(', ')); }
+        if(bb){ const cur=days[date]||(days[date]={}); for(const k of ['bbHigh','bbLow','bbNow'])if(cur[k]==null)cur[k]=bb[k]; found++; }
+      }catch(e){ if(i===0)info='FEL – '+e.message; break; } }
+    diag.push('Body Battery (reserv): '+found+' av 3 dagar'+(info?'\n   '+info:''));
+  }catch(e){}
   let saved=0;
   for(const [date,v] of Object.entries(days)){
     const prev=await garminGetJSON('garminday:'+date,{});
@@ -7736,6 +7791,82 @@ document.getElementById('garminForgetBtn').onclick=async()=>{
   setTimeout(()=>{garminAutoSync().catch(e=>console.warn('Garmin-synk:',e));},2500);
 })();
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') garminAutoSync().catch(()=>{}); });
+
+
+// ================= v2.3.0: tillförlitlighet, hypertrofi och passflöde =================
+function v230Esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function v230InRange(date,from,days){const t=new Date(date+'T12:00:00'), end=new Date(from);end.setDate(from.getDate()+days);return t>=from&&t<end;}
+function v230RunFingerprint(r){return r.garminId?'g:'+r.garminId:[r.date,Math.round((Number(r.distance)||0)*20)/20,Math.round((Number(r.seconds)||0)/30)].join('|');}
+function v230DedupeRuns(runs){const seen=new Set();return runs.filter(r=>{const k=v230RunFingerprint(r);if(seen.has(k))return false;seen.add(k);return true;});}
+function v230Muscle(name){const n=String(name||'').toLowerCase();if(/bänk|bröst|flye|flyes|pec.deck|dips/.test(n))return'Bröst';if(/rodd|chins|lats|pull.?up|facepull|pullover/.test(n))return'Rygg';if(/axel|militär|sidolyft|lateral|reverse pec|bakre axel/.test(n))return'Axlar';if(/benpress|hack|knäböj|benspark|split squat|utfall/.test(n))return'Quadriceps';if(/rumän|rdl|lårcurl|leg curl|nordic|good morning|marklyft/.test(n))return'Hamstrings';if(/höftlyft|hip thrust|glute/.test(n))return'Säte';if(/vad/.test(n))return'Vader';if(/curl|triceps|pushdown/.test(n))return'Armar';if(/crunch|plank|bål|dead bug/.test(n))return'Bål';return'Övrigt';}
+
+async function v230WeeklyMetrics(){
+  const [entries,rawRuns]=await Promise.all([loadAllEntries(),loadAllRuns()]);const runs=v230DedupeRuns(rawRuns);
+  const mon=getMondayOfCurrentWeek(), idx=todayIndex(), span=7, thisE=entries.filter(e=>v230InRange(e.date,mon,span)), thisR=runs.filter(r=>v230InRange(r.date,mon,span));
+  const strengthSessions=new Set(thisE.map(e=>e.date+'|'+e.day)), trainingDays=new Set([...thisE.map(e=>e.date),...thisR.map(r=>r.date)]);
+  const prev=new Date(mon);prev.setDate(mon.getDate()-7);const compareDays=idx===6?7:idx+1;
+  const prevE=entries.filter(e=>v230InRange(e.date,prev,compareDays));
+  const curCmp=thisE.filter(e=>v230InRange(e.date,mon,compareDays));
+  const volume=curCmp.reduce((a,e)=>a+entryVolume(e),0), prevVolume=prevE.reduce((a,e)=>a+entryVolume(e),0);
+  return {entries:thisE,runs:thisR,strength:strengthSessions.size,runCount:thisR.length,days:trainingDays.size,activities:strengthSessions.size+thisR.length,volume,prevVolume,comparison:idx===6?'föregående hela vecka':'föregående vecka t.o.m. samma veckodag'};
+}
+
+const _v230WeekProgress=renderWeekProgress;
+renderWeekProgress=async function(){await _v230WeekProgress.apply(this,arguments);const ws=window._weekStats||{};const f=document.getElementById('weekProgressFraction');if(f)f.textContent=`${ws.completedCount||0}/${ws.totalCount||0} schemapass`;};
+
+async function renderRecoveryAnalysis(){
+  const sec=document.getElementById('dashRecoverySec'),el=document.getElementById('dashRecovery');if(!sec||!el)return;
+  const [g,entries,runs]=await Promise.all([loadAllGarminDays(),loadAllEntries(),loadAllRuns()]);
+  const available=g.filter(x=>x.date<=todayStr()).sort((a,b)=>b.date.localeCompare(a.date));const today=available[0];if(!today){sec.style.display='none';return;}
+  const prior=available.slice(1,15),avg=f=>{const a=prior.map(x=>Number(x[f])).filter(Number.isFinite);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null;};
+  const rows=[];let signals=0;
+  if(today.sleepSec){const h=today.sleepSec/3600,b=avg('sleepSec');const d=b!=null?h-b/3600:null;if(d!=null&&d<=-1)signals++;rows.push(`<div class="dash-row"><span>Sömn</span><span><strong>${fmtH(h)}</strong>${d!=null?` <span class="${d<-1?'dash-down':'dash-empty'}">${d>=0?'+':''}${d.toFixed(1)} h mot 14 d</span>`:''}</span></div>`);}
+  if(today.restingHR){const b=avg('restingHR'),d=b!=null?today.restingHR-b:null;if(d!=null&&d>=5)signals++;rows.push(`<div class="dash-row"><span>Vilopuls</span><span><strong>${Math.round(today.restingHR)}</strong>${d!=null?` <span class="${d>=5?'dash-down':'dash-empty'}">${d>=0?'+':''}${d.toFixed(0)} mot 14 d</span>`:''}</span></div>`);}
+  const recentRun=v230DedupeRuns(runs).filter(r=>{const dd=(new Date(todayStr()+'T12:00:00')-new Date(r.date+'T12:00:00'))/86400000;return dd>=0&&dd<=1&&(Number(r.distance)>=10||Number(r.avgHR)>=155);})[0];if(recentRun){signals++;rows.push(`<div class="dash-row"><span>Löpbelastning</span><span><strong>${Number(recentRun.distance).toFixed(1)} km</strong> senaste 36 h</span></div>`);}
+  const declining=[];const by={};entries.filter(e=>e.sets&&e.sets.length).forEach(e=>(by[e.exercise]=by[e.exercise]||[]).push(e));Object.entries(by).forEach(([n,a])=>{a.sort((x,y)=>x.date.localeCompare(y.date));const q=a.slice(-3);if(q.length===3){const z=q.map(e=>Math.max(...e.sets.map(st=>estimated1RMForSet(e,st))));if(z[2]<z[1]*.98&&z[1]<z[0]*.98)declining.push(n);}});if(declining.length){signals++;rows.push(`<div class="dash-row"><span>Prestation</span><span><strong>${declining.length}</strong> övning${declining.length>1?'ar':''} ned två pass</span></div>`);}
+  const cls=signals>=2?'warn':'';const advice=signals>=2?'Flera signaler avviker. Överväg ett lättare pass eller färre set; detta är ett försiktigt träningsråd, inte en medicinsk bedömning.':signals===1?'En signal avviker. Följ känslan i uppvärmningen och justera vid behov.':'Sömn, vilopuls, löpbelastning och prestation visar inga samstämmiga varningssignaler.';
+  el.innerHTML=rows.join('')+`<div class="recovery-note ${cls}">${advice}</div>`;sec.style.display='';
+}
+
+async function renderV230Dashboard(){
+  const el=document.getElementById('dashWeek');if(!el)return;const m=await v230WeeklyMetrics(),ws=window._weekStats||{};const d=m.prevVolume>0?(m.volume-m.prevVolume)/m.prevVolume*100:null,pct=Math.min(100,Math.round((ws.sessionsRatio||0)*100));
+  el.innerHTML=`<div class="dash-row"><span>Schemapass</span><span><strong>${ws.completedCount||0}/${ws.totalCount||0}</strong> <span class="dash-tag ${ws.pacingClass||'ontrack'}">${ws.pacingText||'–'}</span></span></div><div class="dash-bar"><div style="width:${pct}%"></div></div><div class="metric-grid"><div class="metric-box"><div class="v">${m.strength}</div><div class="l">styrkepass</div></div><div class="metric-box"><div class="v">${m.runCount}</div><div class="l">löppass</div></div><div class="metric-box"><div class="v">${m.activities}</div><div class="l">aktiviteter</div></div><div class="metric-box"><div class="v">${m.days}</div><div class="l">träningsdagar</div></div></div><div class="dash-row" style="margin-top:9px;"><span>Styrkevolym <small class="dash-empty">(extern kg × reps)</small></span><span><strong>${Math.round(m.volume).toLocaleString('sv-SE')}</strong> kg${d!=null?` <span class="${d>=0?'dash-up':'dash-down'}">${d>=0?'+':''}${d.toFixed(0)} %</span>`:''}</span></div><div class="dash-row"><span>Löpning</span><span><strong>${m.runs.reduce((a,r)=>a+(Number(r.distance)||0),0).toFixed(1)}</strong> / ${ws.kmTarget||0} km</span></div><div class="dash-empty" style="font-size:11px;">Schemapass visar planuppfyllelse. Aktiviteter räknar faktiska styrke- och löppass. Volym jämförs med ${m.comparison} och använder samma definition i hela appen.</div>`;
+  await renderRecoveryAnalysis();
+}
+const _v230Dashboard=renderDashboard;renderDashboard=async function(){await _v230Dashboard.apply(this,arguments);try{await renderV230Dashboard();}catch(e){console.warn('v2.3 dashboard',e);}};
+
+function v230RirHtml(v){return `<div class="rir-quick"><span>RIR</span>${[0,1,2,3].map(x=>`<button type="button" class="rir-choice${String(v)===String(x)?' active':''}" data-rir="${x}">${x===3?'3+':x}</button>`).join('')}<span class="rir-badge">${v!==undefined&&v!==''?'valt '+v:'valfritt'}</span></div>`;}
+function decorateQuickRows(root=document){root.querySelectorAll('.quick-set-row').forEach(r=>{if(!r.querySelector('.rir-quick'))r.insertAdjacentHTML('beforeend',v230RirHtml(r.dataset.rir));});}
+const _v230RenderQuick=renderQuickLogForm;renderQuickLogForm=async function(){const x=await _v230RenderQuick.apply(this,arguments);decorateQuickRows(document.getElementById('quickLogExercises'));return x;};
+document.getElementById('quickLogExercises').addEventListener('click',e=>{const b=e.target.closest('.rir-choice');if(b){e.stopPropagation();const r=b.closest('.quick-set-row');r.dataset.rir=b.dataset.rir;r.querySelectorAll('.rir-choice').forEach(x=>x.classList.toggle('active',x===b));r.querySelector('.rir-badge').textContent='valt '+b.dataset.rir;markQuickDirty();return;}if(e.target.closest('.quick-add-set-btn,.ss-activate-btn'))setTimeout(()=>decorateQuickRows(document.getElementById('quickLogExercises')),0);});
+
+async function copyPreviousExercise(block){const all=await loadAllEntries(),date=quickLogDate.value||todayStr(),last=all.filter(e=>e.exercise===block.dataset.exercise&&e.date<date).sort((a,b)=>b.date.localeCompare(a.date))[0]||await latestEntryAnyDay(block.dataset.exercise);if(!last){showInlineError('quickLogFormError','Ingen tidigare logg för '+block.dataset.exercise+'.');return;}let rows=[...block.querySelectorAll('.quick-set-row')];while(rows.length<last.sets.length){addQuickRow(block);rows=[...block.querySelectorAll('.quick-set-row')];}rows.slice(last.sets.length).forEach(r=>r.remove());rows=[...block.querySelectorAll('.quick-set-row')];last.sets.forEach((st,i)=>{rows[i].querySelector('.quick-weight-input').value=st.weight??'';rows[i].querySelector('.quick-reps-input').value=st.reps??'';if(st.rir!=null)rows[i].dataset.rir=String(st.rir);});decorateQuickRows(block);markQuickDirty();updateRemoveSetButtons(block);}
+const _v230FillSwapped=fillSwappedBlock;fillSwappedBlock=async function(){const x=await _v230FillSwapped.apply(this,arguments);decorateQuickRows(arguments[0]);return x;};
+
+const _v230Supersets=renderSupersetSuggestions;renderSupersetSuggestions=function(){const blocks=[...document.querySelectorAll('#quickLogExercises .quick-ex-block')],active=new Set(blocks.filter(b=>b.dataset.ssPartner).map(b=>b.dataset.exercise));blocks.forEach((b,i)=>{const slot=b.querySelector('.ss-slot');if(!slot||active.has(b.dataset.exercise))return;const wanted=b.dataset.suggestedPartner;let partner=wanted?findBlock(wanted):null;if(!partner||active.has(partner.dataset.exercise))partner=blocks.slice(i+1).find(o=>!active.has(o.dataset.exercise)&&goodSuperset(b.dataset.exercise,o.dataset.exercise));if(!partner){slot.innerHTML='';return;}slot.innerHTML=`<div class="ss-suggest"><span>${wanted?'Föreslaget':'Bra'} superset med ${v230Esc(partner.dataset.exercise)}. Om du inte aktiverar det startar vanlig vila.</span><button type="button" class="ss-activate-btn" data-partner="${v230Esc(partner.dataset.exercise)}">Kör som superset</button></div>`;});};
+
+let v230AudioCtx=null;async function primeRestSound(){try{if(!v230AudioCtx)v230AudioCtx=new (window.AudioContext||window.webkitAudioContext)();if(v230AudioCtx.state==='suspended')await v230AudioCtx.resume();}catch(e){}}
+document.addEventListener('pointerdown',primeRestSound,{once:true,capture:true});
+const _v230Beep=playTimerBeep;playTimerBeep=function(){const on=document.getElementById('restSoundToggle')?.checked!==false;if(!on){if(navigator.vibrate)navigator.vibrate([200,100,200]);return;}try{const ctx=v230AudioCtx||new (window.AudioContext||window.webkitAudioContext)();v230AudioCtx=ctx;if(ctx.state==='suspended')ctx.resume();[0,.16,.32].forEach((d,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880+i*110;g.gain.setValueAtTime(.22,ctx.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d+.13);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+.14);});}catch(e){_v230Beep();}if(navigator.vibrate)navigator.vibrate([200,100,200]);};
+(async()=>{const t=document.getElementById('restSoundToggle');try{const r=await window.storage.get('settings:restSound');t.checked=r.value!=='0';}catch(e){}t.onchange=()=>safeStorageSet('settings:restSound',t.checked?'1':'0');document.getElementById('testRestSoundBtn').onclick=async()=>{await primeRestSound();playTimerBeep();};})();
+
+async function renderHypertrophyStats(){const el=document.getElementById('hypertrophyStats');if(!el)return;const entries=await loadAllEntries(),cut=new Date(todayStr()+'T12:00:00');cut.setDate(cut.getDate()-55);const list=entries.filter(e=>new Date(e.date+'T12:00:00')>=cut),groups=['Bröst','Rygg','Axlar','Quadriceps','Hamstrings','Säte'];const rows=groups.map(g=>{const a=list.filter(e=>v230Muscle(e.exercise)===g),sets=a.reduce((n,e)=>n+(e.sets||[]).length,0),freq=new Set(a.map(e=>e.date+'|'+e.day)).size/8,rirs=a.flatMap(e=>(e.sets||[]).map(s=>Number(s.rir))).filter(x=>Number.isFinite(x)&&x>=0&&x<=4);const by={};a.forEach(e=>(by[e.exercise]=by[e.exercise]||[]).push(e));const changes=[];Object.values(by).forEach(q=>{q.sort((x,y)=>x.date.localeCompare(y.date));if(q.length>=2){const first=Math.max(...q[0].sets.map(s=>estimated1RMForSet(q[0],s))),last=Math.max(...q[q.length-1].sets.map(s=>estimated1RMForSet(q[q.length-1],s)));if(first>0)changes.push((last-first)/first*100);}});const ch=changes.length?changes.reduce((x,y)=>x+y,0)/changes.length:null;return `<tr><td><strong>${g}</strong></td><td>${(sets/8).toFixed(1)}</td><td>${freq.toFixed(1)}×</td><td>${rirs.length?(rirs.reduce((x,y)=>x+y,0)/rirs.length).toFixed(1):'–'}</td><td class="${ch!=null?(ch>=0?'dash-up':'dash-down'):''}">${ch!=null?(ch>=0?'+':'')+ch.toFixed(1)+' %':'–'}</td></tr>`;}).join('');el.innerHTML=`<table class="hypertrophy-table"><tr><th>Grupp</th><th>set/v</th><th>frekv.</th><th>RIR</th><th>e1RM</th></tr>${rows}</table><div class="chart-note">e1RM är genomsnittlig förändring i jämförbara övningar inom gruppen. RIR visas när du har börjat registrera det.</div>`;}
+const _v230Stats=renderAllStats;renderAllStats=async function(){await _v230Stats.apply(this,arguments);await renderHypertrophyStats();};
+
+const _v230History=renderHistory;renderHistory=async function(){await _v230History.apply(this,arguments);document.querySelectorAll('.history-session').forEach(sec=>{const first=sec.querySelector('.session-entry'),head=sec.querySelector('.session-header');if(!first||!head||head.querySelector('.session-edit-btn'))return;const en=(entriesCache||[]).find(x=>x._key===first.dataset.key);if(!en)return;const b=document.createElement('button');b.className='session-edit-btn';b.type='button';b.textContent='Redigera hela passet';b.onclick=()=>openFullSessionEditor(en.date,en.day);head.appendChild(b);});};
+async function openFullSessionEditor(date,day){currentDay=day;goToMode('strength');renderTabs();renderExercises();setLogMode('quick');quickLogDate.value=date;await renderQuickLogForm();quickFormDay=day;quickFormEdited=true;const all=await loadAllEntries(),session=all.filter(e=>e.date===date&&e.day===day);let shown=0;for(const en of session){const b=findBlock(en.exercise);if(!b)continue;let rows=[...b.querySelectorAll('.quick-set-row')];while(rows.length<en.sets.length){addQuickRow(b);rows=[...b.querySelectorAll('.quick-set-row')];}rows.slice(en.sets.length).forEach(r=>r.remove());rows=[...b.querySelectorAll('.quick-set-row')];en.sets.forEach((st,i)=>{rows[i].querySelector('.quick-weight-input').value=st.weight??'';rows[i].querySelector('.quick-reps-input').value=st.reps??'';if(st.rir!=null)rows[i].dataset.rir=String(st.rir);});const n=b.querySelector('.quick-note-input');if(n)n.value=en.note||'';shown++;}decorateQuickRows(document.getElementById('quickLogExercises'));setNotice('draftNotice',`<span>Redigerar hela ${v230Esc(day)}-passet ${v230Esc(fmtDate(date))}. Spara hela passet uppdaterar samtliga visade övningar.</span>`);if(shown<session.length)setNotice('otherDraftNotice',`<span>${session.length-shown} äldre övning${session.length-shown>1?'ar':''} finns inte längre i dagens plan och lämnas oförändrad${session.length-shown>1?'e':''}.</span>`);document.getElementById('quickLogCard').scrollIntoView({behavior:'smooth',block:'start'});}
+
+function showUndoSavedSession(date,day,toSave,prior){const prev=toSave.map(i=>prior.find(e=>e.date===date&&e.day===day&&e.exercise===i.exercise)).filter(Boolean).map(e=>JSON.parse(JSON.stringify(e)));showUndoToast('Pass sparat',async()=>{const now=await loadAllEntries();for(const item of toSave){const cur=now.find(e=>e.date===date&&e.day===day&&e.exercise===item.exercise),old=prev.find(e=>e.exercise===item.exercise);if(old){const key=old._key,clean={...old};delete clean._key;await window.storage.set(key,JSON.stringify(clean));}else if(cur&&cur._key)await window.storage.delete(cur._key);}invalidateEntriesCache();await renderHistory();await renderSchedule();await renderHomeDraft();});}
+
+async function loadRawRuns(){const out=[];try{const l=await window.storage.list('run:');for(const k of l.keys||[]){try{const r=await window.storage.get(k);if(r?.value){const x=JSON.parse(r.value);x._key=k;out.push(x);}}catch(e){}}}catch(e){}return out;}
+async function runDataQuality(){const out=document.getElementById('dataQualityResults'),sum=document.getElementById('dataQualitySummary');out.innerHTML='<div class="empty">Kontrollerar…</div>';const [entries,runs]=await Promise.all([loadAllEntries(),loadRawRuns()]);const findings=[];
+ const exact=new Map();entries.forEach(e=>{const k=[e.date,e.day,e.exercise,JSON.stringify(e.sets)].join('|');(exact.get(k)||exact.set(k,[]).get(k)).push(e);});const dupE=[...exact.values()].filter(a=>a.length>1);if(dupE.length)findings.push({kind:'dup-entry',cls:'bad',title:`${dupE.reduce((n,a)=>n+a.length-1,0)} exakta styrkedubbletter`,detail:'Samma datum, pass, övning och set förekommer flera gånger.',data:dupE});
+ const byEx={};entries.forEach(e=>(byEx[e.exercise]=byEx[e.exercise]||[]).push(...e.sets.map(s=>Number(s.weight)).filter(x=>x>0)));const suspicious=[];entries.forEach(e=>{const vals=(byEx[e.exercise]||[]).slice().sort((a,b)=>a-b),med=vals.length?vals[Math.floor(vals.length/2)]:0;e.sets.forEach((st,i)=>{const w=Number(st.weight)||0;if(w>500||(med>0&&w>med*3&&w-med>20))suspicious.push({e,i,w,med});});});if(suspicious.length)findings.push({kind:'weight',cls:'warn',title:`${suspicious.length} misstänkta vikter`,detail:suspicious.slice(0,4).map(x=>`${x.e.exercise} ${x.w} kg · ${fmtDate(x.e.date)}`).join(' · ')});
+ const rmap=new Map();runs.forEach(r=>{const k=v230RunFingerprint(r);(rmap.get(k)||rmap.set(k,[]).get(k)).push(r);});const dupR=[...rmap.values()].filter(a=>a.length>1);if(dupR.length)findings.push({kind:'dup-run',cls:'bad',title:`${dupR.reduce((n,a)=>n+a.length-1,0)} möjliga dubbla löppass`,detail:'Samma Garmin-id eller nästan samma datum, distans och tid.',data:dupR});
+ const names=[...new Set(entries.map(e=>e.exercise))],norm={};names.forEach(n=>{const k=n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');(norm[k]=norm[k]||[]).push(n);});const variants=Object.values(norm).filter(a=>a.length>1);if(variants.length)findings.push({kind:'names',cls:'warn',title:`${variants.length} grupper med namnvarianter`,detail:variants.slice(0,5).map(a=>a.join(' / ')).join(' · ')});
+ const invalid=entries.flatMap(e=>e.sets.map((st,i)=>({e,i,v:st.rir}))).filter(x=>x.v!=null&&(!Number.isFinite(Number(x.v))||Number(x.v)<0||Number(x.v)>4));const missing=entries.flatMap(e=>e.sets).filter(st=>st.rir==null).length;if(invalid.length)findings.push({kind:'rir',cls:'warn',title:`${invalid.length} ogiltiga RIR-värden`,detail:'RIR ska vara 0–3+.'});
+ if(!findings.length)out.innerHTML='<div class="quality-item"><strong>✓ Inga problem hittades</strong><small>Kontrollen fann inga exakta dubbletter, extrema vikter, dubbla löppass, namnvarianter eller ogiltiga RIR-värden.</small></div>';else out.innerHTML=findings.map((f,i)=>`<div class="quality-item ${f.cls}"><strong>${v230Esc(f.title)}</strong><small>${v230Esc(f.detail)}</small>${/^dup-/.test(f.kind)?`<button data-quality="${i}">Granska och rensa exakta dubbletter</button>`:''}</div>`).join('');sum.textContent=`${findings.length} kontrollområde${findings.length===1?'':'n'} med träffar. ${missing.toLocaleString('sv-SE')} äldre set saknar RIR; det är information, inte ett fel.`;out._findings=findings;}
+document.getElementById('runDataQualityBtn').onclick=runDataQuality;document.getElementById('dataQualityResults').onclick=async e=>{const b=e.target.closest('[data-quality]');if(!b)return;const f=e.currentTarget._findings?.[Number(b.dataset.quality)];if(!f||!confirm('Ta bort endast de exakta dubbletterna och behålla en post i varje grupp?'))return;for(const a of f.data){for(const x of a.slice(1))if(x._key)await window.storage.delete(x._key);}invalidateEntriesCache();invalidateRunsCache();await renderHistory();await renderRunHistory();await runDataQuality();};
 
 // init
 (async () => {
