@@ -1443,6 +1443,13 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 .bottom-nav{border-radius:16px!important;padding:5px 3px max(6px,env(safe-area-inset-bottom))!important;gap:2px!important}
 .bottom-nav-btn{min-width:0!important;padding:7px 2px!important}.bottom-nav-btn .bnav-icon{font-size:17px!important;filter:none!important}.bottom-nav-btn .bnav-label{font-size:10px!important}
 @media(max-width:375px){.v3-goals-intro{align-items:flex-start;flex-direction:column}.v3-action{align-self:flex-end}.bottom-nav-btn .bnav-label{font-size:9px!important}}
+
+#coachDecisionCard{padding:15px;border-radius:15px;margin-bottom:12px}
+#coachDecisionCard h3{font-size:17px;margin:5px 0 10px}
+#coachDecisionContent p{font-size:12px;line-height:1.55;color:var(--muted)}
+#coachDecisionContent .coach-decision-main{font-size:14px;font-weight:750;color:var(--text)}
+#coachDecisionContent ul{padding-left:18px;font-size:12px;line-height:1.55}
+#coachDecisionContent small{font-size:10px;color:var(--muted);line-height:1.4;display:block}
 </style>
 </head>
 <body>
@@ -1686,7 +1693,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
     <div class="v3-goals-intro"><div><span class="v3-eyebrow">DINA MÅL</span><h3>Vad vill du utveckla?</h3><p>Välj ett antal <strong>direkta arbetsset per vecka</strong> som riktvärde för varje muskelgrupp. Exempel: skriver du 12 för bröst jämförs målet med dina registrerade bröstset. Lämna tomt om du inte vill sätta mål.</p></div><button type="button" id="v3GoalsToggle" class="v3-action" aria-expanded="false">Sätt mål</button></div><div id="v3GoalsDetails" hidden><div class="card coach-goal-card"><span class="app-eyebrow">VECKOMÅL</span><h3>Volym per muskelgrupp</h3><p>Ange antal set per vecka. Siffrorna sparas automatiskt när du ändrar ett fält och jämförs med senaste fyra veckornas genomsnitt. Inga pass ändras.</p><div id="coachVolumeTargets"></div></div>
 </div><div class="v3-coach-section"><button type="button" class="v3-expand" data-v3-toggle="v3GarminDetails" aria-expanded="false"><span><b>Återhämtning</b><small>Sömn och vilopuls från Garmin</small></span><span>⌄</span></button><div id="v3GarminDetails" hidden><div class="card coach-garmin-card"><span class="app-eyebrow">GARMIN & ÅTERHÄMTNING</span><h3>Sömn och vilopuls</h3><div id="coachGarminSignals">Laddar…</div></div>
 </div></div><div class="v3-coach-section"><button type="button" class="v3-expand" data-v3-toggle="v3BlockDetails" aria-expanded="false"><span><b>Träningsblock</b><small>Jämför prioriterade övningar</small></span><span>⌄</span></button><div id="v3BlockDetails" hidden><div class="card coach-block-compare"><span class="app-eyebrow">BLOCKJÄMFÖRELSE</span><h3>Prestation i prioriterade pressar</h3><div id="coachBlockComparison">Laddar…</div></div>
-</div></div><div class="v3-coach-section v3-coach-more"><span class="v3-eyebrow">MER ANALYS</span></div><div class="card" id="coachCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Din träningscoach · veckorapport</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Regelbaserade råd från din egen träningshistorik. Förslag ändrar aldrig programmet automatiskt.</div><div id="coachInsights" style="margin-top:12px">Laddar…</div></div></div>
+</div></div><div class="card" id="coachDecisionCard"><span class="v3-eyebrow">BESLUTSSTÖD</span><h3>Behålla eller justera?</h3><div id="coachDecisionContent">Laddar bedömning…</div></div><div class="v3-coach-section v3-coach-more"><span class="v3-eyebrow">MER ANALYS</span></div><div class="card" id="coachCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Din träningscoach · veckorapport</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Regelbaserade råd från din egen träningshistorik. Förslag ändrar aldrig programmet automatiskt.</div><div id="coachInsights" style="margin-top:12px">Laddar…</div></div></div>
     <div class="card" id="performanceRunningCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Benprogression och löpning · 8 veckor</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Jämför två fyraveckorsperioder. Samvariation är inte ett bevis på att löpning orsakar en prestationsförändring.</div><div id="performanceRunningInsights" style="margin-top:10px"><div class="empty">Laddar…</div></div></div></div>
     <div class="card" id="recoveryInsightsCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Återhämtning · styrka och löpning</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Beskrivande indikatorer, inte medicinska bedömningar. Löpningen behöver inte minskas automatiskt.</div><div id="recoveryInsights" style="margin-top:10px"><div class="empty">Laddar…</div></div></div></div>
   </div>
@@ -1911,7 +1918,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
     <div class="card" id="dataQualityCard">
       <h2>Kontrollera träningsdata</h2>
       <div class="chart-note" style="margin-top:0;">Hittar exakta dubbletter, orimliga vikter, dubbla löppass, namnvarianter samt ogiltiga RIR-värden. Ingenting ändras utan att du väljer en åtgärd.</div>
-      <button class="btn secondary" id="runDataQualityBtn">Kör datakontroll</button>
+      <button class="btn secondary" id="runDataQualityBtn">Kör datakontroll</button><button class="btn secondary" type="button" id="runAppSelfTestBtn">Kontrollera appens data och inställningar</button><div id="appSelfTestResults" role="status" class="chart-note"></div>
       <div id="dataQualitySummary" class="chart-note"></div>
       <div id="dataQualityResults" class="quality-list"></div>
       <div class="sound-row"><div><strong>Ljud när vilan är slut</strong><div class="chart-note" style="margin-top:2px;">Tre korta signaler och haptik när enheten stöder det.</div></div><input type="checkbox" id="restSoundToggle" checked aria-label="Ljud när vilan är slut"></div>
@@ -2358,8 +2365,10 @@ function applyScheduleLabelsToSchedule(scheduleArr, labels){
 
 // v3.0.0: stable four-week priority blocks. Never change exercise counts or supersets.
 function exercisePriorityBlock(monday){
- const anchor=new Date('2026-12-07T12:00:00');
- const weeks=Math.floor((new Date(monday).getTime()-anchor.getTime())/(7*86400000));
+ const anchor=Date.UTC(2026,11,7);
+ const d=new Date(monday);
+ const dateOnly=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());
+ const weeks=Math.floor((dateOnly-anchor)/(7*86400000));
  return ((Math.floor(weeks/4)%2)+2)%2; // 0: chest first, 1: shoulders first
 }
 function prioritizePush(plan,monday){
@@ -7161,7 +7170,7 @@ document.getElementById('exportDataBtn').onclick = async () => {
 
     const backup = {
       exportedAt: new Date().toISOString(),
-      appVersion: APP_VERSION, entries, runs, weights, wellness, garminDays, planConfig, weekPlans, customLibrary: LIB_CUSTOM
+      appVersion: APP_VERSION, entries, runs, weights, wellness, garminDays, planConfig, weekPlans, customLibrary: LIB_CUSTOM, coachPreferences: tlExportCoachPreferences()
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     await _saveFileForViewer(`traningslogg-backup-${todayStr()}.json`, blob, 'application/json');
@@ -7238,6 +7247,7 @@ document.getElementById('importDataFile').onchange = async (e) => {
       await window.storage.set('weekplan:index', JSON.stringify(Object.keys(data.weekPlans).sort()));
     }
 
+    tlImportCoachPreferences(data.coachPreferences);
     invalidateEntriesCache();
     invalidateRunsCache();
     invalidateWeightsCache();
@@ -7413,13 +7423,31 @@ async function saveGithubConfig(){
   await window.storage.set('github:username',cfg.user); await window.storage.set('github:repo',cfg.repo); await window.storage.set('github:token',cfg.token);
   return cfg;
 }
+function tlExportCoachPreferences(){
+ const read=key=>{try{const obj=JSON.parse(localStorage.getItem(key)||'{}');return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{};}catch(e){return {};}};
+ return {volumeTargets:read('tl:volume-targets'),musclePriorities:read('tl:coach-priorities')};
+}
+function tlImportCoachPreferences(data){
+ if(!data||typeof data!=='object')return;
+ const clean=(obj,kind)=>{
+  if(!obj||typeof obj!=='object'||Array.isArray(obj))return null;
+  const allowed=kind==='targets'?TL_TARGET_GROUPS:COACH_MUSCLES;
+  const out={};for(const [k,v] of Object.entries(obj)){
+   if(!allowed.includes(k))continue;
+   if(kind==='targets'){const n=Number(v);if(Number.isFinite(n)&&n>=0&&n<=40)out[k]=n;}
+   else if(['Normal','Hög','Låg'].includes(v))out[k]=v;
+  }return out;
+ };
+ const targets=clean(data.volumeTargets,'targets'),priorities=clean(data.musclePriorities,'priorities');
+ try{if(targets)localStorage.setItem('tl:volume-targets',JSON.stringify(targets));if(priorities)localStorage.setItem('tl:coach-priorities',JSON.stringify(priorities));}catch(e){console.warn('Coach-inställningar kunde inte återställas',e);}
+}
 async function buildCloudBackup(){
   const [entries,runs,weights,wellness,garminDays]=await Promise.all([loadAllEntries(),loadAllRuns(),loadAllWeights(),loadAllWellness(),loadAllGarminDays()]);
   let planConfig=null; try{const r=await window.storage.get('plan:config');if(r&&r.value)planConfig=JSON.parse(r.value);}catch(e){}
   const weekIndex=await loadWeekPlanIndex(), weekPlans={};
   for(const wk of weekIndex){try{const r=await window.storage.get('weekplan:'+wk);if(r&&r.value)weekPlans[wk]=JSON.parse(r.value);}catch(e){}}
   let customLibrary=[]; try{const r=await window.storage.get('library:custom');if(r&&r.value)customLibrary=JSON.parse(r.value);}catch(e){}
-  return {exportedAt:new Date().toISOString(),appVersion:APP_VERSION,entries,runs,weights,wellness,garminDays,planConfig,weekPlans,customLibrary};
+  return {exportedAt:new Date().toISOString(),appVersion:APP_VERSION,entries,runs,weights,wellness,garminDays,planConfig,weekPlans,customLibrary,coachPreferences:tlExportCoachPreferences()};
 }
 function githubHeaders(token){return {'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};}
 function utf8ToBase64(s){const bytes=new TextEncoder().encode(s);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
@@ -8329,7 +8357,7 @@ document.getElementById('statsJumpCoach')?.addEventListener('click',()=>{
 <script>// v3.0.0: transparent personal targets, Garmin trend indicators and comparable block summaries.
 const TL_TARGET_GROUPS=['Bröst','Rygg','Axlar','Armar','Quadriceps','Hamstrings','Säte','Vader'];
 function tlTargets(){try{const x=JSON.parse(localStorage.getItem('tl:volume-targets')||'{}');return x&&typeof x==='object'?x:{};}catch(e){return {};}}
-function tlStoreTarget(group,raw){const x=tlTargets(),n=Number(raw);if(raw===''||!Number.isFinite(n)||n<0||n>40)delete x[group];else x[group]=n;try{localStorage.setItem('tl:volume-targets',JSON.stringify(x));}catch(e){}}
+function tlStoreTarget(group,raw){const x=tlTargets(),n=Number(raw);if(raw===''||!Number.isFinite(n)||n<0||n>40)delete x[group];else x[group]=n;try{localStorage.setItem('tl:volume-targets',JSON.stringify(x));if(typeof scheduleCloudBackup==='function')scheduleCloudBackup();}catch(e){}}
 async function tlRenderVolumeTargets(){
  const el=document.getElementById('coachVolumeTargets');if(!el)return;
  const entries=await loadAllEntries(),now=new Date(todayStr()+'T12:00:00');
@@ -8365,9 +8393,9 @@ async function tlRenderBlockComparison(){
   const x=median(old),y=median(now),delta=100*(y/x-1);
   return `<div class="coach-compare-row"><strong>${name}</strong><span>${delta>=0?'+':''}${delta.toFixed(1)} % uppskattad prestation</span><small>${old.length} och ${now.length} pass, median av passens högsta uppskattade 1RM.</small></div>`;
  });
- el.innerHTML=rows.join('')+'<p class="coach-footnote">Jämförelsen grupperar efter kalenderblock från 7 december 2026. Äldre pass saknar registrerad övningsposition och kan inte säkert kopplas till samma ordning. Jämför endast liknande teknik och utrustning.</p>';
+ el.innerHTML=rows.join('')+'<p class="coach-footnote">Jämförelsen grupperar efter kalenderblock från 7 december 2026. Äldre pass saknar verifierad övningsposition. Skillnader kan bero på övningsordning och annan belastning. Jämför endast liknande teknik och utrustning.</p>';
 }
-async function tlRefreshCoachExtras(){await Promise.allSettled([tlRenderVolumeTargets(),tlRenderGarminSignals(),tlRenderBlockComparison()]);}
+async function tlRefreshCoachExtras(){await Promise.allSettled([tlRenderVolumeTargets(),tlRenderGarminSignals(),tlRenderBlockComparison(),renderCoachDecision()]);}
 </script>
 <script>// v3.0.0: show next exercise without changing draft, rest timer or completed-set storage.
 function tlUpdateNextExercise(){
@@ -8390,6 +8418,60 @@ if(quickList){quickList.addEventListener('click',()=>setTimeout(tlUpdateNextExer
  const nav=document.querySelector('.bottom-nav');if(nav&&page){nav.addEventListener('click',e=>{const b=e.target.closest('.bottom-nav-btn');if(!b)return;const id=b.id;const map={modeHomeBtn:'home',modeStrengthBtn:'strength',modeRunBtn:'run',modeCoachBtn:'coach',modeStatsBtn:'stats',modeMoreBtn:'more'};if(map[id])page.textContent=titles[map[id]];});}
  document.getElementById('statsJumpCoach')?.addEventListener('click',()=>{const c=document.getElementById('coachCard');const b=c?.querySelector('.stats-section-toggle');if(b&&b.getAttribute('aria-expanded')!=='true')b.click();});
 })();
+</script>
+<script>
+// v3.3.0: transparent multi-signal coaching, never a medical readiness score.
+async function renderCoachDecision(){
+ const el=document.getElementById('coachDecisionContent');if(!el)return;
+ const [entries,runs]=await Promise.all([loadAllEntries(),loadAllRuns()]);
+ const today=new Date(todayStr()+'T12:00:00');
+ const age=date=>Math.floor((today-new Date(date+'T12:00:00'))/86400000);
+ const windowed=(xs,a,b)=>xs.filter(x=>x.date&&age(x.date)>=a&&age(x.date)<b);
+ const recent=windowed(entries,0,14),prior=windowed(entries,14,28);
+ const rirs=recent.flatMap(e=>(e.sets||[]).map(st=>st.rir)).filter(v=>v!==null&&v!==undefined&&v!=='').map(Number).filter(x=>Number.isFinite(x)&&x>=0&&x<=4);
+ const hard=rirs.filter(x=>x<=1).length;
+ const km=rs=>rs.reduce((a,r)=>a+(Number(r.distance)||0),0);
+ const runNow=km(windowed(runs,0,14)),runPrior=km(windowed(runs,14,28));
+ const sets=xs=>xs.reduce((a,e)=>a+(e.sets||[]).length,0),setsNow=sets(recent),setsPrior=sets(prior);
+ const flags=[];
+ if(rirs.length>=8&&hard/rirs.length>=.65)flags.push(`${hard} av ${rirs.length} registrerade set ligger på RIR 0–1.`);
+ if(runPrior>=5&&runNow>runPrior*1.3)flags.push(`Löpdistansen har ökat från ${runPrior.toFixed(1)} till ${runNow.toFixed(1)} km mellan två 14-dagarsperioder.`);
+ if(setsPrior>=12&&setsNow>setsPrior*1.3)flags.push(`Arbetsset har ökat från ${setsPrior} till ${setsNow} mellan perioderna.`);
+ let recommendation='Fortsätt enligt nuvarande program och följ progressionen.';
+ if(flags.length>=2)recommendation='Avvakta med ytterligare träningsvolym. Följ sömn, dagsform och prestation innan du justerar programmet.';
+ else if(flags.length===1)recommendation='Behåll upplägget tills vidare, men följ den identifierade belastningssignalen.';
+ if(recent.length<8)recommendation='Registrera fler pass innan Coach föreslår förändringar.';
+ const escape=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ el.innerHTML=`<p class="coach-decision-main">${escape(recommendation)}</p>${flags.length?`<ul>${flags.map(x=>`<li>${escape(x)}</li>`).join('')}</ul>`:'<p>Inga större förändringar enligt de fördefinierade indikatorerna.</p>'}<small>Jämför senaste 14 dagar med föregående 14. Signalerna visar inte orsakssamband eller säker återhämtningsstatus. Inga automatiska ändringar av träning eller löpning.</small>`;
+}
+</script>
+<script>
+// v3.3.0: read-only local integrity checks. No remote claims and no data mutation.
+async function tlRunAppSelfTest(){
+ const out=document.getElementById('appSelfTestResults');if(!out)return;
+ out.textContent='Kontrollerar…';const findings=[];
+ const check=(label,ok,detail)=>findings.push({label,ok,detail});
+ try{
+  const [entries,runs]=await Promise.all([loadAllEntries(),loadAllRuns()]);
+  const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))&&!Number.isNaN(new Date(d+'T12:00:00').getTime());
+  const invalidEntries=entries.filter(e=>!validDate(e.date)||!e.exercise||!Array.isArray(e.sets));
+  check('Styrkehistorik',!invalidEntries.length,`${entries.length} övningsposter; ${invalidEntries.length} poster med saknat datum, övning eller setlista.`);
+  const invalidRuns=runs.filter(r=>!validDate(r.date)||!Number.isFinite(Number(r.distance))||Number(r.distance)<0);
+  check('Löphistorik',!invalidRuns.length,`${runs.length} löpposter; ${invalidRuns.length} poster med ogiltigt datum eller distans.`);
+  const invalidRir=entries.flatMap(e=>e.sets||[]).filter(st=>st.rir!==null&&st.rir!==undefined&&st.rir!==''&&(!Number.isFinite(Number(st.rir))||Number(st.rir)<0||Number(st.rir)>4));
+  check('RIR-värden',!invalidRir.length,`${invalidRir.length} ogiltiga registrerade värden.`);
+  const targets=tlTargets(),badTargets=Object.entries(targets).filter(([k,v])=>!TL_TARGET_GROUPS.includes(k)||!Number.isFinite(Number(v))||Number(v)<0||Number(v)>40);
+  check('Hypertrofimål',!badTargets.length,`${Object.keys(targets).length} mål; ${badTargets.length} ogiltiga.`);
+  const backup=await buildCloudBackup();
+  const included=backup.coachPreferences&&typeof backup.coachPreferences.volumeTargets==='object'&&typeof backup.coachPreferences.musclePriorities==='object';
+  check('Backupinnehåll',!!included,'Kontrollerar att coachmål och prioriteringar finns i den lokalt skapade backupstrukturen. Ingen GitHub-överföring utförs.');
+  const anchor='2026-12-07';const b0=exercisePriorityBlock(anchor),b3=exercisePriorityBlock('2026-12-28'),b4=exercisePriorityBlock('2027-01-04');
+  check('Fyraveckorsblock',b0===b3&&b0!==b4,`Block 1: ${b0}; sista veckan: ${b3}; nästa block: ${b4}.`);
+ }catch(err){check('Självtest',false,String(err&&err.message||err));}
+ const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ out.innerHTML=`<div class="quality-item"><strong>${findings.filter(x=>x.ok).length} av ${findings.length} lokala kontroller godkända</strong>${findings.map(f=>`<p style="margin:8px 0"><b>${f.ok?'✓':'!'} ${esc(f.label)}</b><br><small>${esc(f.detail)}</small></p>`).join('')}<small>Kontrollerna är skrivskyddade. De verifierar inte GitHub-anslutning, återställning på annan enhet eller iPhone-layout.</small></div>`;
+}
+document.getElementById('runAppSelfTestBtn')?.addEventListener('click',()=>tlRunAppSelfTest().catch(console.error));
 </script>
 </body>
 </html>
