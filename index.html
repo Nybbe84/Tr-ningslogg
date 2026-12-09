@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="2.5.0">
-<meta name="app-version" content="2.5.0">
+<meta name="application-version" content="2.6.0">
+<meta name="app-version" content="2.6.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1318,7 +1318,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 @media(max-width:480px){.cloud-grid{grid-template-columns:1fr}.cloud-grid .full{grid-column:auto}}
 
 
-/* v2.5.0 – tydligare statistik, RIR, datakontroll och avslutsflöde */
+/* v2.6.0 – tydligare statistik, RIR, datakontroll och avslutsflöde */
 .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .metric-box{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px}
 .metric-box .v{font:700 22px 'Barlow Condensed',sans-serif;color:var(--text)}
@@ -1332,7 +1332,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 @media(max-width:520px){.metric-grid{grid-template-columns:1fr 1fr}.hypertrophy-table{font-size:11px}.hypertrophy-table th,.hypertrophy-table td{padding:7px 3px}}
 
 
-/* v2.5.0 compact RIR: no second row or horizontal overflow */
+/* v2.6.0 compact RIR: no second row or horizontal overflow */
 .quick-set-row{position:relative;min-width:0;flex-wrap:nowrap}
 .quick-set-row .quick-weight-input,.quick-set-row .quick-reps-input{min-width:0;width:0;font-size:16px}
 .rir-quick{display:none;position:relative;flex:0 0 auto;grid-column:auto;padding:0;margin:0}
@@ -1345,10 +1345,39 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 .rir-popover .rir-clear{font-size:11px;padding:0 7px}
 @media(max-width:430px){.quick-set-row{gap:5px}.quick-set-row .pill{min-width:35px}.rir-toggle{padding:7px 5px;font-size:11px}}
 
-/* v2.5.0: keyboard-safe workout controls */
+/* v2.6.0: keyboard-safe workout controls */
 body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{display:none!important}
 .quick-weight-input,.quick-reps-input{font-size:16px!important}
 .quick-set-row{scroll-margin-bottom:22px}
+
+/* v2.6.0 statistics overview and collapsible deep dives */
+.stats-overview{border:1px solid var(--accent);background:linear-gradient(150deg,var(--panel),var(--panel-2));}
+.stats-eyebrow,.stats-main-insight>span{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.stats-overview-head h2{font-size:22px;margin:5px 0}.stats-overview-head p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.stats-key-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.stats-key-metrics>div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 8px;min-width:0}
+.stats-key-metrics span{font-size:10px;color:var(--muted);display:block}.stats-key-metrics strong{font-size:19px;display:block;margin-top:5px}
+.stats-main-insight{border-radius:12px;padding:13px;background:var(--panel-2);border-left:3px solid var(--accent)}
+.stats-main-insight strong{display:block;font-size:17px;margin:6px 0}.stats-main-insight p{font-size:13px;line-height:1.5;margin:5px 0}.stats-main-insight small{font-size:11px;color:var(--muted)}
+.stats-more-insights p{font-size:12px;line-height:1.5;margin:9px 0}.stats-caution{font-size:10px;color:var(--muted);margin-top:12px}
+.stats-jump{margin-top:12px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--panel-2);color:var(--text);font-weight:700;width:100%}
+.stats-section-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;background:none;color:var(--text);padding:0 0 8px;cursor:pointer}
+.stats-section-toggle h2{margin:0}.stats-chevron{font-size:23px;transition:transform .2s}.stats-section-toggle[aria-expanded="true"] .stats-chevron{transform:rotate(180deg)}
+.stats-section-body[hidden]{display:none!important}
+@media(max-width:370px){.stats-key-metrics strong{font-size:16px}.stats-key-metrics span{font-size:9px}}
+
+/* v2.6.0: six compact main tabs and a dedicated coach surface */
+.bottom-nav{gap:2px;padding:5px 3px}
+.bottom-nav-btn{min-width:0;padding:7px 1px}
+.bottom-nav-btn .bnav-label{font-size:10px;white-space:nowrap}
+.bottom-nav-btn .bnav-icon{font-size:18px}
+.bottom-nav-btn.coach.active .bnav-label{color:var(--accent)}
+.coach-view-intro{margin-bottom:15px}
+.coach-view-intro>span{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.coach-view-intro h2{font-size:24px;margin:5px 0}
+.coach-view-intro p{color:var(--muted);font-size:12px;margin:0}
+#coachView .stats-overview{margin-top:0}
+@media(max-width:365px){.bottom-nav-btn .bnav-label{font-size:9px}.bottom-nav-btn .bnav-icon{font-size:16px}}
 </style>
 </head>
 <body>
@@ -1379,6 +1408,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
     <button class="bottom-nav-btn home active" id="modeHomeBtn"><span class="bnav-icon">⌂</span><span class="bnav-label">Hem</span></button>
     <button class="bottom-nav-btn strength" id="modeStrengthBtn"><span class="bnav-icon">🏋️</span><span class="bnav-label">Styrka</span></button>
     <button class="bottom-nav-btn run" id="modeRunBtn"><span class="bnav-icon">🏃</span><span class="bnav-label">Löpning</span></button>
+    <button class="bottom-nav-btn coach" id="modeCoachBtn"><span class="bnav-icon">✦</span><span class="bnav-label">Coach</span></button>
     <button class="bottom-nav-btn stats" id="modeStatsBtn"><span class="bnav-icon">📊</span><span class="bnav-label">Statistik</span></button>
     <button class="bottom-nav-btn more" id="modeMoreBtn"><span class="bnav-icon">•••</span><span class="bnav-label">Mer</span></button>
   </nav>
@@ -1588,6 +1618,15 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
     </div>
   </div>
 
+  <!-- COACH VIEW -->
+  <div class="view" id="coachView">
+    <div class="coach-view-intro"><span>DIN PERSONLIGA COACH</span><h2>Insikter och rekommendationer</h2><p>Veckans viktigaste signaler först. Öppna detaljerna när du vill fördjupa dig.</p></div>
+    <section class="stats-overview card" id="statsOverviewCard" aria-label="Sammanfattning"><div class="stats-overview-head"><div><span class="stats-eyebrow">DIN TRÄNING I KORTHET</span><h2>Det viktigaste just nu</h2><p>Din vecka och de mest relevanta signalerna, utan att du behöver läsa alla grafer.</p></div></div><div id="statsOverviewContent" aria-live="polite">Öppna Coach för att se din sammanfattning.</div><button type="button" class="stats-jump" id="statsJumpCoach">Visa coachens underlag ↓</button></section>
+    <div class="card" id="coachCard"><button type="button" class="stats-section-toggle" aria-expanded="true"><h2>Din träningscoach · veckorapport</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body"><div class="chart-note">Regelbaserade råd från din egen träningshistorik. Förslag ändrar aldrig programmet automatiskt.</div><div id="coachInsights" style="margin-top:12px">Laddar…</div></div></div>
+    <div class="card" id="performanceRunningCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Benprogression och löpning · 8 veckor</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Jämför två fyraveckorsperioder. Samvariation är inte ett bevis på att löpning orsakar en prestationsförändring.</div><div id="performanceRunningInsights" style="margin-top:10px"><div class="empty">Laddar…</div></div></div></div>
+    <div class="card" id="recoveryInsightsCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Återhämtning · styrka och löpning</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Beskrivande indikatorer, inte medicinska bedömningar. Löpningen behöver inte minskas automatiskt.</div><div id="recoveryInsights" style="margin-top:10px"><div class="empty">Laddar…</div></div></div></div>
+  </div>
+
   <!-- STATS VIEW -->
   <div class="view" id="statsView">
     <div class="card">
@@ -1623,9 +1662,6 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
     </div>
 
 
-    <div class="card" id="coachCard"><h2>Din träningscoach · veckorapport</h2><div class="chart-note">Regelbaserade råd från din egen träningshistorik. Förslag ändrar aldrig programmet automatiskt.</div><div id="coachInsights" style="margin-top:12px">Laddar…</div></div>
-    <div class="card" id="performanceRunningCard"><h2>Benprogression och löpning · 8 veckor</h2><div class="chart-note">Jämför två fyraveckorsperioder. Samvariation är inte ett bevis på att löpning orsakar en prestationsförändring.</div><div id="performanceRunningInsights" style="margin-top:10px"><div class="empty">Laddar…</div></div></div>
-    <div class="card" id="recoveryInsightsCard"><h2>Återhämtning · styrka och löpning</h2><div class="chart-note">Beskrivande indikatorer, inte medicinska bedömningar. Löpningen behöver inte minskas automatiskt.</div><div id="recoveryInsights" style="margin-top:10px"><div class="empty">Laddar…</div></div></div>
     <div class="card" id="hypertrophyStatsCard">
       <h2>Hypertrofi · senaste 8 veckorna</h2>
       <div class="chart-note" style="margin-top:0;">Arbetsset per primär muskelgrupp, träningsfrekvens, genomsnittlig RIR och jämförbar e1RM-utveckling. Ett set räknas en gång i sin primära grupp.</div>
@@ -1829,7 +1865,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.5.0</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.6.0</div>
     </div>
   </div>
 </div>
@@ -1860,7 +1896,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -3631,11 +3667,11 @@ logDate.value = todayStr();
 logDate.onchange = () => { updateBwNote(); refreshDayTabCompletion(); };
 
 // ---------- MODE SWITCH ----------
-const modeHomeBtn=document.getElementById('modeHomeBtn'), modeStrengthBtn=document.getElementById('modeStrengthBtn'), modeRunBtn=document.getElementById('modeRunBtn'), modeStatsBtn=document.getElementById('modeStatsBtn'), modeMoreBtn=document.getElementById('modeMoreBtn');
-const homeView=document.getElementById('homeView'), strengthView=document.getElementById('strengthView'), runView=document.getElementById('runView'), statsView=document.getElementById('statsView'), moreView=document.getElementById('moreView'), libraryView=document.getElementById('libraryView'), settingsView=document.getElementById('settingsView');
+const modeHomeBtn=document.getElementById('modeHomeBtn'), modeStrengthBtn=document.getElementById('modeStrengthBtn'), modeRunBtn=document.getElementById('modeRunBtn'), modeStatsBtn=document.getElementById('modeStatsBtn'), modeCoachBtn=document.getElementById('modeCoachBtn'), modeMoreBtn=document.getElementById('modeMoreBtn');
+const homeView=document.getElementById('homeView'), strengthView=document.getElementById('strengthView'), runView=document.getElementById('runView'), statsView=document.getElementById('statsView'), coachView=document.getElementById('coachView'), moreView=document.getElementById('moreView'), libraryView=document.getElementById('libraryView'), settingsView=document.getElementById('settingsView');
 function setActiveMode(mode){
-  modeHomeBtn.classList.toggle('active',mode==='home'); modeStrengthBtn.classList.toggle('active',mode==='strength'); modeRunBtn.classList.toggle('active',mode==='run'); modeStatsBtn.classList.toggle('active',mode==='stats'); modeMoreBtn.classList.toggle('active',['more','library','settings'].includes(mode));
-  homeView.classList.toggle('active',mode==='home'); strengthView.classList.toggle('active',mode==='strength'); runView.classList.toggle('active',mode==='run'); statsView.classList.toggle('active',mode==='stats'); moreView.classList.toggle('active',mode==='more'); libraryView.classList.toggle('active',mode==='library'); settingsView.classList.toggle('active',mode==='settings');
+  modeHomeBtn.classList.toggle('active',mode==='home'); modeStrengthBtn.classList.toggle('active',mode==='strength'); modeRunBtn.classList.toggle('active',mode==='run'); modeStatsBtn.classList.toggle('active',mode==='stats'); modeCoachBtn.classList.toggle('active',mode==='coach'); modeMoreBtn.classList.toggle('active',['more','library','settings'].includes(mode));
+  homeView.classList.toggle('active',mode==='home'); strengthView.classList.toggle('active',mode==='strength'); runView.classList.toggle('active',mode==='run'); statsView.classList.toggle('active',mode==='stats'); coachView.classList.toggle('active',mode==='coach'); moreView.classList.toggle('active',mode==='more'); libraryView.classList.toggle('active',mode==='library'); settingsView.classList.toggle('active',mode==='settings');
 }
 
 function goToMode(mode){
@@ -3644,6 +3680,7 @@ function goToMode(mode){
   if(mode === 'home'){ renderDashboard(); renderHomeDraft(); }
   else if(mode === 'run') renderRunHistory();
   else if(mode === 'stats') renderAllStats();
+  else if(mode === 'coach') Promise.all([renderCoachInsights(),renderRecoveryInsights(),renderPerformanceRunningInsights()]).catch(e=>console.error('Coach:',e));
   else if(mode === 'library') renderLibrary();
   else if(mode === 'settings'){ renderCategoryManager(); renderPhases(); }
 }
@@ -3652,6 +3689,7 @@ modeHomeBtn.onclick=()=>goToMode('home');
 modeStrengthBtn.onclick = () => goToMode('strength');
 modeRunBtn.onclick = () => goToMode('run');
 modeStatsBtn.onclick = () => goToMode('stats');
+modeCoachBtn.onclick = () => goToMode('coach');
 modeMoreBtn.onclick=()=>goToMode('more');
 document.getElementById('moreLibraryBtn').onclick=()=>goToMode('library');
 document.getElementById('moreSettingsBtn').onclick=()=>goToMode('settings');
@@ -7840,7 +7878,7 @@ document.getElementById('garminForgetBtn').onclick=async()=>{
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') garminAutoSync().catch(()=>{}); });
 
 
-// ================= v2.5.0: tillförlitlighet, hypertrofi och passflöde =================
+// ================= v2.6.0: tillförlitlighet, hypertrofi och passflöde =================
 function v230Esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function v230InRange(date,from,days){const t=new Date(date+'T12:00:00'), end=new Date(from);end.setDate(from.getDate()+days);return t>=from&&t<end;}
 function v230RunFingerprint(r){return r.garminId?'g:'+r.garminId:[r.date,Math.round((Number(r.distance)||0)*20)/20,Math.round((Number(r.seconds)||0)/30)].join('|');}
@@ -7913,7 +7951,7 @@ const _v230Beep=playTimerBeep;playTimerBeep=function(){const on=document.getElem
 
 async function renderHypertrophyStats(){const el=document.getElementById('hypertrophyStats');if(!el)return;const entries=await loadAllEntries(),cut=new Date(todayStr()+'T12:00:00');cut.setDate(cut.getDate()-55);const list=entries.filter(e=>new Date(e.date+'T12:00:00')>=cut),groups=['Bröst','Rygg','Axlar','Quadriceps','Hamstrings','Säte'];const rows=groups.map(g=>{const a=list.filter(e=>v230Muscle(e.exercise)===g),sets=a.reduce((n,e)=>n+(e.sets||[]).length,0),freq=new Set(a.map(e=>e.date+'|'+e.day)).size/8,rirs=a.flatMap(e=>(e.sets||[]).map(s=>Number(s.rir))).filter(x=>Number.isFinite(x)&&x>=0&&x<=4);const by={};a.forEach(e=>(by[e.exercise]=by[e.exercise]||[]).push(e));const changes=[];Object.values(by).forEach(q=>{q.sort((x,y)=>x.date.localeCompare(y.date));if(q.length>=2){const first=Math.max(...q[0].sets.map(s=>estimated1RMForSet(q[0],s))),last=Math.max(...q[q.length-1].sets.map(s=>estimated1RMForSet(q[q.length-1],s)));if(first>0)changes.push((last-first)/first*100);}});const ch=changes.length?changes.reduce((x,y)=>x+y,0)/changes.length:null;return `<tr><td><strong>${g}</strong></td><td>${(sets/8).toFixed(1)}</td><td>${freq.toFixed(1)}×</td><td>${rirs.length?(rirs.reduce((x,y)=>x+y,0)/rirs.length).toFixed(1):'–'}</td><td class="${ch!=null?(ch>=0?'dash-up':'dash-down'):''}">${ch!=null?(ch>=0?'+':'')+ch.toFixed(1)+' %':'–'}</td></tr>`;}).join('');el.innerHTML=`<table class="hypertrophy-table"><tr><th>Grupp</th><th>set/v</th><th>frekv.</th><th>RIR</th><th>e1RM</th></tr>${rows}</table><div class="chart-note">e1RM är genomsnittlig förändring i jämförbara övningar inom gruppen. RIR visas när du har börjat registrera det.</div>`;}
 
-// v2.5.0: transparent volume accounting. Secondary involvement is an estimate, not a measured set.
+// v2.6.0: transparent volume accounting. Secondary involvement is an estimate, not a measured set.
 function hypertrophyContributions(name){
  const n=String(name||'').toLowerCase(), primary=v230Muscle(name);
  const out={};if(primary!=='Övrigt')out[primary]=1;
@@ -7945,7 +7983,7 @@ async function renderHypertrophyStats(){
 }
 
 
-// v2.5.0: conservative recovery indicators; no automated training prescriptions.
+// v2.6.0: conservative recovery indicators; no automated training prescriptions.
 async function renderRecoveryInsights(){
  const el=document.getElementById('recoveryInsights');if(!el)return;
  const [entries,runs]=await Promise.all([loadAllEntries(),loadAllRuns()]);
@@ -7975,7 +8013,7 @@ async function renderRecoveryInsights(){
 }
 
 
-// v2.5.0: compare equivalent exercises and running load across two 28-day windows.
+// v2.6.0: compare equivalent exercises and running load across two 28-day windows.
 async function renderPerformanceRunningInsights(){
  const el=document.getElementById('performanceRunningInsights');if(!el)return;
  const [entries,runs]=await Promise.all([loadAllEntries(),loadAllRuns()]);
@@ -8005,7 +8043,7 @@ async function renderPerformanceRunningInsights(){
 }
 
 
-// v2.5.0: explainable, conservative, local-only coaching.
+// v2.6.0: explainable, conservative, local-only coaching.
 async function renderCoachInsights(){
  const root=document.getElementById('coachInsights');if(!root)return;
  const [entries,runs]=await Promise.all([loadAllEntries(),loadAllRuns()]);
@@ -8046,9 +8084,15 @@ async function renderCoachInsights(){
  if(!cards.length)add('Fortsätt och samla mer data','Ingen tydlig signal som motiverar programändring just nu.','Trender och belastningsindikatorer gav inga tillräckligt tydliga utslag.');
  const volumeRows=volume.map(v=>`<tr><td>${esc(v.group)}</td><td>${v.prior}</td><td>${v.current}</td><td>${v.current-v.prior>=0?'+':''}${v.current-v.prior}</td></tr>`).join('');
  root.innerHTML=`<div class="metric-grid"><div class="metric"><span>Styrkepass, 7 dagar</span><strong>${sessions(week)}</strong></div><div class="metric"><span>Löpning, 7 dagar</span><strong>${fmt(kmNow)} km</strong></div><div class="metric"><span>Övningar med förbättring</span><strong>${improved.length}/${trends.length}</strong><small>Jämförbara 4-veckorsperioder</small></div><div class="metric"><span>RIR, medel</span><strong>${avgRir===null?'–':fmt(avgRir)}</strong><small>${rir.length} set med RIR</small></div></div><h3 style="margin:14px 0 8px">Coachens rekommendationer</h3>${cards.map(c=>`<div class="quality-item" style="margin-bottom:9px"><strong>${esc(c.title)}</strong><p style="margin:6px 0">${esc(c.detail)}</p><small>Underlag: ${esc(c.why)}</small></div>`).join('')}<h3 style="margin:14px 0 8px">Direkta set per muskelgrupp</h3><div style="overflow-x:auto"><table class="hypertrophy-table"><tr><th>Muskel</th><th>Föreg. 7 d</th><th>Senaste 7 d</th><th>Skillnad</th></tr>${volumeRows}</table></div><div class="chart-note">Rapporten uppdateras när du öppnar Statistik. Set räknas efter primär muskelgrupp; indirekt arbete visas separat i hypertrofianalysen. Styrketrender bygger på medianen av uppskattad 1RM per pass, minst två pass i vardera fyraveckorsperioden. Samma övningsnamn förutsätts innebära jämförbart utförande. Alla rekommendationer är förslag, inte automatiska programändringar.</div>`;
+ const overview=document.getElementById('statsOverviewContent');
+ if(overview){
+  const lead=cards[0];
+  const secondary=cards.slice(1,3);
+  overview.innerHTML=`<div class="stats-key-metrics"><div><span>Styrkepass · 7 dagar</span><strong>${sessions(week)}</strong></div><div><span>Löpning · 7 dagar</span><strong>${fmt(kmNow)} km</strong></div><div><span>RIR i snitt</span><strong>${avgRir===null?'–':fmt(avgRir)}</strong></div></div><div class="stats-main-insight"><span>VIKTIGASTE INSIKTEN</span><strong>${esc(lead.title)}</strong><p>${esc(lead.detail)}</p><small>Varför: ${esc(lead.why)}</small></div>${secondary.length?`<div class="stats-more-insights">${secondary.map(c=>`<p><b>${esc(c.title)}:</b> ${esc(c.detail)}</p>`).join('')}</div>`:''}<div class="stats-caution">Rekommendationerna är datadrivna indikatorer, inte säkra slutsatser om återhämtning eller muskeltillväxt.</div>`;
+ }
 }
 
-const _v230Stats=renderAllStats;renderAllStats=async function(){await _v230Stats.apply(this,arguments);await renderHypertrophyStats();await renderRecoveryInsights();await renderPerformanceRunningInsights();await renderCoachInsights();};
+const _v230Stats=renderAllStats;renderAllStats=async function(){await _v230Stats.apply(this,arguments);await renderHypertrophyStats();};
 
 const _v230History=renderHistory;renderHistory=async function(){await _v230History.apply(this,arguments);document.querySelectorAll('.history-session').forEach(sec=>{const first=sec.querySelector('.session-entry'),head=sec.querySelector('.session-header');if(!first||!head||head.querySelector('.session-edit-btn'))return;const en=(entriesCache||[]).find(x=>x._key===first.dataset.key);if(!en)return;const b=document.createElement('button');b.className='session-edit-btn';b.type='button';b.textContent='Redigera hela passet';b.onclick=()=>openFullSessionEditor(en.date,en.day);head.appendChild(b);});};
 async function openFullSessionEditor(date,day){currentDay=day;goToMode('strength');renderTabs();renderExercises();setLogMode('quick');quickLogDate.value=date;await renderQuickLogForm();quickFormDay=day;quickFormEdited=true;const all=await loadAllEntries(),session=all.filter(e=>e.date===date&&e.day===day);let shown=0;for(const en of session){const b=findBlock(en.exercise);if(!b)continue;let rows=[...b.querySelectorAll('.quick-set-row')];while(rows.length<en.sets.length){addQuickRow(b);rows=[...b.querySelectorAll('.quick-set-row')];}rows.slice(en.sets.length).forEach(r=>r.remove());rows=[...b.querySelectorAll('.quick-set-row')];en.sets.forEach((st,i)=>{rows[i].querySelector('.quick-weight-input').value=st.weight??'';rows[i].querySelector('.quick-reps-input').value=st.reps??'';if(st.rir!=null)rows[i].dataset.rir=String(st.rir);});const n=b.querySelector('.quick-note-input');if(n)n.value=en.note||'';shown++;}decorateQuickRows(document.getElementById('quickLogExercises'));setNotice('draftNotice',`<span>Redigerar hela ${v230Esc(day)}-passet ${v230Esc(fmtDate(date))}. Spara hela passet uppdaterar samtliga visade övningar.</span>`);if(shown<session.length)setNotice('otherDraftNotice',`<span>${session.length-shown} äldre övning${session.length-shown>1?'ar':''} finns inte längre i dagens plan och lämnas oförändrad${session.length-shown>1?'e':''}.</span>`);document.getElementById('quickLogCard').scrollIntoView({behavior:'smooth',block:'start'});}
@@ -8131,7 +8175,7 @@ if (navigator.storage && navigator.storage.persist) {
 }
 </script>
 <script>
-// v2.5.0: hide floating controls while editing on small touch screens.
+// v2.6.0: hide floating controls while editing on small touch screens.
 (function(){
  const root=document.getElementById('quickLogExercises');if(!root)return;
  const isField=el=>!!el&&el.matches&&el.matches('.quick-weight-input,.quick-reps-input');
@@ -8141,6 +8185,17 @@ if (navigator.storage && navigator.storage.persist) {
  root.addEventListener('click',e=>{if(e.target.closest('.quick-set-done-btn')){if(isField(document.activeElement))document.activeElement.blur();setTimeout(syncKeyboard,0);}},true);
  window.addEventListener('pagehide',()=>document.body.classList.remove('workout-keyboard-open'));
 })();
+</script>
+<script>
+// v2.6.0: progressive disclosure for detailed analytics.
+document.querySelectorAll('.stats-section-toggle').forEach(button=>button.addEventListener('click',()=>{
+ const body=button.nextElementSibling,open=body.hidden;body.hidden=!open;button.setAttribute('aria-expanded',String(open));
+}));
+document.getElementById('statsJumpCoach')?.addEventListener('click',()=>{
+ const card=document.getElementById('coachCard');const button=card?.querySelector('.stats-section-toggle');
+ if(button&&button.getAttribute('aria-expanded')!=='true')button.click();
+ card?.scrollIntoView({behavior:'smooth',block:'start'});
+});
 </script>
 </body>
 </html>
