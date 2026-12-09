@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="2.3.3">
-<meta name="app-version" content="2.3.3">
+<meta name="application-version" content="2.3.4">
+<meta name="app-version" content="2.3.4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1318,7 +1318,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 @media(max-width:480px){.cloud-grid{grid-template-columns:1fr}.cloud-grid .full{grid-column:auto}}
 
 
-/* v2.3.3 – tydligare statistik, RIR, datakontroll och avslutsflöde */
+/* v2.3.4 – tydligare statistik, RIR, datakontroll och avslutsflöde */
 .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .metric-box{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px}
 .metric-box .v{font:700 22px 'Barlow Condensed',sans-serif;color:var(--text)}
@@ -1332,7 +1332,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 @media(max-width:520px){.metric-grid{grid-template-columns:1fr 1fr}.hypertrophy-table{font-size:11px}.hypertrophy-table th,.hypertrophy-table td{padding:7px 3px}}
 
 
-/* v2.3.3 compact RIR: no second row or horizontal overflow */
+/* v2.3.4 compact RIR: no second row or horizontal overflow */
 .quick-set-row{position:relative;min-width:0;flex-wrap:nowrap}
 .quick-set-row .quick-weight-input,.quick-set-row .quick-reps-input{min-width:0;width:0;font-size:16px}
 .rir-quick{display:none;position:relative;flex:0 0 auto;grid-column:auto;padding:0;margin:0}
@@ -1345,7 +1345,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 .rir-popover .rir-clear{font-size:11px;padding:0 7px}
 @media(max-width:430px){.quick-set-row{gap:5px}.quick-set-row .pill{min-width:35px}.rir-toggle{padding:7px 5px;font-size:11px}}
 
-/* v2.3.3: keyboard-safe workout controls */
+/* v2.3.4: keyboard-safe workout controls */
 body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{display:none!important}
 .quick-weight-input,.quick-reps-input{font-size:16px!important}
 .quick-set-row{scroll-margin-bottom:22px}
@@ -1826,7 +1826,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.3.3</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.3.4</div>
     </div>
   </div>
 </div>
@@ -1857,7 +1857,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '2.3.3';
+const APP_VERSION = '2.3.4';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -5445,6 +5445,7 @@ document.getElementById('quickLogExercises').addEventListener('click', (e) => {
   updateRemoveSetButtons(block);
 });
 
+let lastCompletedQuickSignature = null;
 document.getElementById('quickSaveBtn').onclick = async () => {
   const date = quickLogDate.value || todayStr();
   const blocks = document.querySelectorAll('#quickLogExercises .quick-ex-block');
@@ -5471,6 +5472,11 @@ document.getElementById('quickSaveBtn').onclick = async () => {
     }
   });
 
+  const quickSignature = JSON.stringify({date,day:currentDay,toSave});
+  if(quickSignature === lastCompletedQuickSignature){
+    showInlineError('quickLogFormError','Det här passet är redan sparat. Ändra ett set om du vill uppdatera passet.');
+    return;
+  }
   if(toSave.length === 0){
     showInlineError('quickLogFormError', 'Fyll i reps för minst en övning innan du sparar.');
     return;
@@ -5518,6 +5524,7 @@ document.getElementById('quickSaveBtn').onclick = async () => {
     try{ showSessionSummary(toSave, priorEntries, prExercises, bwValue); }catch(err){ console.error('Sammanfattning misslyckades:', err); }
   }
   quickSessionStart = null;
+  if(failedCount === 0 && savedCount > 0) lastCompletedQuickSignature = quickSignature;
   if(failedCount === 0 && savedCount > 0){
     await discardQuickDraft(currentDay, false);
     stopQuickRest(); workoutPanelMinimized=false;
@@ -7824,7 +7831,7 @@ document.getElementById('garminForgetBtn').onclick=async()=>{
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') garminAutoSync().catch(()=>{}); });
 
 
-// ================= v2.3.3: tillförlitlighet, hypertrofi och passflöde =================
+// ================= v2.3.4: tillförlitlighet, hypertrofi och passflöde =================
 function v230Esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function v230InRange(date,from,days){const t=new Date(date+'T12:00:00'), end=new Date(from);end.setDate(from.getDate()+days);return t>=from&&t<end;}
 function v230RunFingerprint(r){return r.garminId?'g:'+r.garminId:[r.date,Math.round((Number(r.distance)||0)*20)/20,Math.round((Number(r.seconds)||0)/30)].join('|');}
@@ -7979,7 +7986,7 @@ if (navigator.storage && navigator.storage.persist) {
 }
 </script>
 <script>
-// v2.3.3: hide floating controls while editing on small touch screens.
+// v2.3.4: hide floating controls while editing on small touch screens.
 (function(){
  const root=document.getElementById('quickLogExercises');if(!root)return;
  const isField=el=>!!el&&el.matches&&el.matches('.quick-weight-input,.quick-reps-input');
