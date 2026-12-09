@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="2.7.0">
-<meta name="app-version" content="2.7.0">
+<meta name="application-version" content="2.9.0">
+<meta name="app-version" content="2.9.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1318,7 +1318,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 @media(max-width:480px){.cloud-grid{grid-template-columns:1fr}.cloud-grid .full{grid-column:auto}}
 
 
-/* v2.7.0 – tydligare statistik, RIR, datakontroll och avslutsflöde */
+/* v2.9.0 – tydligare statistik, RIR, datakontroll och avslutsflöde */
 .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .metric-box{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px}
 .metric-box .v{font:700 22px 'Barlow Condensed',sans-serif;color:var(--text)}
@@ -1332,7 +1332,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 @media(max-width:520px){.metric-grid{grid-template-columns:1fr 1fr}.hypertrophy-table{font-size:11px}.hypertrophy-table th,.hypertrophy-table td{padding:7px 3px}}
 
 
-/* v2.7.0 compact RIR: no second row or horizontal overflow */
+/* v2.9.0 compact RIR: no second row or horizontal overflow */
 .quick-set-row{position:relative;min-width:0;flex-wrap:nowrap}
 .quick-set-row .quick-weight-input,.quick-set-row .quick-reps-input{min-width:0;width:0;font-size:16px}
 .rir-quick{display:none;position:relative;flex:0 0 auto;grid-column:auto;padding:0;margin:0}
@@ -1345,12 +1345,12 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 .rir-popover .rir-clear{font-size:11px;padding:0 7px}
 @media(max-width:430px){.quick-set-row{gap:5px}.quick-set-row .pill{min-width:35px}.rir-toggle{padding:7px 5px;font-size:11px}}
 
-/* v2.7.0: keyboard-safe workout controls */
+/* v2.9.0: keyboard-safe workout controls */
 body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{display:none!important}
 .quick-weight-input,.quick-reps-input{font-size:16px!important}
 .quick-set-row{scroll-margin-bottom:22px}
 
-/* v2.7.0 statistics overview and collapsible deep dives */
+/* v2.9.0 statistics overview and collapsible deep dives */
 .stats-overview{border:1px solid var(--accent);background:linear-gradient(150deg,var(--panel),var(--panel-2));}
 .stats-eyebrow,.stats-main-insight>span{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
 .stats-overview-head h2{font-size:22px;margin:5px 0}.stats-overview-head p{font-size:12px;color:var(--muted);margin:0 0 12px}
@@ -1366,7 +1366,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 .stats-section-body[hidden]{display:none!important}
 @media(max-width:370px){.stats-key-metrics strong{font-size:16px}.stats-key-metrics span{font-size:9px}}
 
-/* v2.7.0: six compact main tabs and a dedicated coach surface */
+/* v2.9.0: six compact main tabs and a dedicated coach surface */
 .bottom-nav{gap:2px;padding:5px 3px}
 .bottom-nav-btn{min-width:0;padding:7px 1px}
 .bottom-nav-btn .bnav-label{font-size:10px;white-space:nowrap}
@@ -1379,7 +1379,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 #coachView .stats-overview{margin-top:0}
 @media(max-width:365px){.bottom-nav-btn .bnav-label{font-size:9px}.bottom-nav-btn .bnav-icon{font-size:16px}}
 
-/* v2.7.0 - compact page-aware header and calmer home */
+/* v2.9.0 - compact page-aware header and calmer home */
 .compact-app-header{margin:0 0 12px;padding:3px 2px 8px;border-bottom:1px solid var(--line);background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}
 .compact-header-top{display:flex;align-items:center;gap:9px;min-height:31px}
 .compact-app-mark{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:9px;background:var(--accent);color:#fff;font:800 11px Inter,sans-serif;letter-spacing:.02em}
@@ -1402,6 +1402,16 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 .bottom-nav-btn .bnav-label{font-size:10px!important}
 .view{scroll-margin-top:10px}
 @media(max-width:375px){.bottom-nav-btn .bnav-label{font-size:9px!important}.bottom-nav-btn .bnav-icon{font-size:16px!important}}
+/* v2.9.0 coach insights: restrained, legible and keyboard friendly */
+.coach-goal-card,.coach-garmin-card,.coach-block-compare{padding:15px!important;border-radius:15px!important;margin-bottom:12px!important}
+.coach-goal-card h3,.coach-garmin-card h3,.coach-block-compare h3{font-size:17px;margin:5px 0 9px}
+.coach-goal-card>p,.coach-garmin-card p{font-size:12px;color:var(--muted);line-height:1.5}
+.coach-target-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.coach-target-row>div:first-child{min-width:0}.coach-target-row strong{font-size:12px;display:block}.coach-target-row small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.coach-target-controls{width:90px;flex-shrink:0}.coach-target-controls input{width:100%;box-sizing:border-box;padding:7px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);color:var(--text);font-size:16px}
+.coach-target-bar{height:4px;border-radius:6px;background:var(--line);margin-top:5px;overflow:hidden}.coach-target-bar span{display:block;height:100%;background:var(--accent)}
+.coach-footnote,.coach-garmin-card small{font-size:10px;color:var(--muted);line-height:1.5}
+.coach-compare-row{padding:11px 0;border-bottom:1px solid var(--line)}.coach-compare-row strong,.coach-compare-row span,.coach-compare-row small{display:block}.coach-compare-row strong{font-size:13px}.coach-compare-row span{font-size:12px;margin-top:4px}.coach-compare-row small{font-size:10px;color:var(--muted);margin-top:3px}
 </style>
 </head>
 <body>
@@ -1499,7 +1509,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
   </div>
 
   <!-- STRENGTH VIEW -->
-  <div class="view" id="strengthView">
+  <div class="view" id="strengthView"><div id="quickNextExercise" class="chart-note" aria-live="polite"></div>
     <div class="day-tabs" id="dayTabs"></div>
 
     <div class="mini-toggle">
@@ -1645,7 +1655,10 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
   <div class="view" id="coachView">
     <div class="coach-view-intro"><span>DIN PERSONLIGA COACH</span><h2>Insikter och rekommendationer</h2><p>Veckans viktigaste signaler först. Öppna detaljerna när du vill fördjupa dig.</p></div>
     <section class="stats-overview card" id="statsOverviewCard" aria-label="Sammanfattning"><div class="stats-overview-head"><div><span class="stats-eyebrow">DIN TRÄNING I KORTHET</span><h2>Det viktigaste just nu</h2><p>Din vecka och de mest relevanta signalerna, utan att du behöver läsa alla grafer.</p></div></div><div id="statsOverviewContent" aria-live="polite">Öppna Coach för att se din sammanfattning.</div><button type="button" class="stats-jump" id="statsJumpCoach">Visa coachens underlag ↓</button></section>
-    <div class="card" id="coachCard"><button type="button" class="stats-section-toggle" aria-expanded="true"><h2>Din träningscoach · veckorapport</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body"><div class="chart-note">Regelbaserade råd från din egen träningshistorik. Förslag ändrar aldrig programmet automatiskt.</div><div id="coachInsights" style="margin-top:12px">Laddar…</div></div></div>
+    <div class="card coach-goal-card"><span class="app-eyebrow">VECKOMÅL</span><h3>Volym per muskelgrupp</h3><p>Välj egna riktvärden för direkta set. Det är planeringsmål, inte vetenskapliga gränsvärden.</p><div id="coachVolumeTargets"></div></div>
+<div class="card coach-garmin-card"><span class="app-eyebrow">GARMIN & ÅTERHÄMTNING</span><h3>Sömn och vilopuls</h3><div id="coachGarminSignals">Laddar…</div></div>
+<div class="card coach-block-compare"><span class="app-eyebrow">BLOCKJÄMFÖRELSE</span><h3>Prestation i prioriterade pressar</h3><div id="coachBlockComparison">Laddar…</div></div>
+<div class="card" id="coachCard"><button type="button" class="stats-section-toggle" aria-expanded="true"><h2>Din träningscoach · veckorapport</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body"><div class="chart-note">Regelbaserade råd från din egen träningshistorik. Förslag ändrar aldrig programmet automatiskt.</div><div id="coachInsights" style="margin-top:12px">Laddar…</div></div></div>
     <div class="card" id="performanceRunningCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Benprogression och löpning · 8 veckor</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Jämför två fyraveckorsperioder. Samvariation är inte ett bevis på att löpning orsakar en prestationsförändring.</div><div id="performanceRunningInsights" style="margin-top:10px"><div class="empty">Laddar…</div></div></div></div>
     <div class="card" id="recoveryInsightsCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Återhämtning · styrka och löpning</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Beskrivande indikatorer, inte medicinska bedömningar. Löpningen behöver inte minskas automatiskt.</div><div id="recoveryInsights" style="margin-top:10px"><div class="empty">Laddar…</div></div></div></div>
   </div>
@@ -1888,7 +1901,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.7.0</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.9.0</div>
     </div>
   </div>
 </div>
@@ -1919,7 +1932,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '2.7.0';
+const APP_VERSION = '2.9.0';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -2315,7 +2328,7 @@ function applyScheduleLabelsToSchedule(scheduleArr, labels){
 }
 
 
-// v2.7.0: stable four-week priority blocks. Never change exercise counts or supersets.
+// v2.9.0: stable four-week priority blocks. Never change exercise counts or supersets.
 function exercisePriorityBlock(monday){
  const anchor=new Date('2026-12-07T12:00:00');
  const weeks=Math.floor((new Date(monday).getTime()-anchor.getTime())/(7*86400000));
@@ -7938,7 +7951,7 @@ document.getElementById('garminForgetBtn').onclick=async()=>{
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') garminAutoSync().catch(()=>{}); });
 
 
-// ================= v2.7.0: tillförlitlighet, hypertrofi och passflöde =================
+// ================= v2.9.0: tillförlitlighet, hypertrofi och passflöde =================
 function v230Esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function v230InRange(date,from,days){const t=new Date(date+'T12:00:00'), end=new Date(from);end.setDate(from.getDate()+days);return t>=from&&t<end;}
 function v230RunFingerprint(r){return r.garminId?'g:'+r.garminId:[r.date,Math.round((Number(r.distance)||0)*20)/20,Math.round((Number(r.seconds)||0)/30)].join('|');}
@@ -7987,7 +8000,7 @@ function v230RirHtml(v){
 function decorateQuickRows(root=document){if(!root)return;root.querySelectorAll('.quick-set-row').forEach(r=>{
  const old=r.querySelector('.rir-quick');if(old)old.remove();r.insertAdjacentHTML('beforeend',v230RirHtml(r.dataset.rir));
 });}
-const _v230RenderQuick=renderQuickLogForm;renderQuickLogForm=async function(){const x=await _v230RenderQuick.apply(this,arguments);decorateQuickRows(document.getElementById('quickLogExercises'));return x;};
+const _v230RenderQuick=renderQuickLogForm;renderQuickLogForm=async function(){const x=await _v230RenderQuick.apply(this,arguments);decorateQuickRows(document.getElementById('quickLogExercises'));setTimeout(()=>tlUpdateNextExercise(),0);return x;};
 const rirRoot=document.getElementById('quickLogExercises');
 rirRoot.addEventListener('click',e=>{
  const toggle=e.target.closest('.rir-toggle');const choice=e.target.closest('.rir-choice');const clear=e.target.closest('.rir-clear');
@@ -8011,7 +8024,7 @@ const _v230Beep=playTimerBeep;playTimerBeep=function(){const on=document.getElem
 
 async function renderHypertrophyStats(){const el=document.getElementById('hypertrophyStats');if(!el)return;const entries=await loadAllEntries(),cut=new Date(todayStr()+'T12:00:00');cut.setDate(cut.getDate()-55);const list=entries.filter(e=>new Date(e.date+'T12:00:00')>=cut),groups=['Bröst','Rygg','Axlar','Quadriceps','Hamstrings','Säte'];const rows=groups.map(g=>{const a=list.filter(e=>v230Muscle(e.exercise)===g),sets=a.reduce((n,e)=>n+(e.sets||[]).length,0),freq=new Set(a.map(e=>e.date+'|'+e.day)).size/8,rirs=a.flatMap(e=>(e.sets||[]).map(s=>Number(s.rir))).filter(x=>Number.isFinite(x)&&x>=0&&x<=4);const by={};a.forEach(e=>(by[e.exercise]=by[e.exercise]||[]).push(e));const changes=[];Object.values(by).forEach(q=>{q.sort((x,y)=>x.date.localeCompare(y.date));if(q.length>=2){const first=Math.max(...q[0].sets.map(s=>estimated1RMForSet(q[0],s))),last=Math.max(...q[q.length-1].sets.map(s=>estimated1RMForSet(q[q.length-1],s)));if(first>0)changes.push((last-first)/first*100);}});const ch=changes.length?changes.reduce((x,y)=>x+y,0)/changes.length:null;return `<tr><td><strong>${g}</strong></td><td>${(sets/8).toFixed(1)}</td><td>${freq.toFixed(1)}×</td><td>${rirs.length?(rirs.reduce((x,y)=>x+y,0)/rirs.length).toFixed(1):'–'}</td><td class="${ch!=null?(ch>=0?'dash-up':'dash-down'):''}">${ch!=null?(ch>=0?'+':'')+ch.toFixed(1)+' %':'–'}</td></tr>`;}).join('');el.innerHTML=`<table class="hypertrophy-table"><tr><th>Grupp</th><th>set/v</th><th>frekv.</th><th>RIR</th><th>e1RM</th></tr>${rows}</table><div class="chart-note">e1RM är genomsnittlig förändring i jämförbara övningar inom gruppen. RIR visas när du har börjat registrera det.</div>`;}
 
-// v2.7.0: transparent volume accounting. Secondary involvement is an estimate, not a measured set.
+// v2.9.0: transparent volume accounting. Secondary involvement is an estimate, not a measured set.
 function hypertrophyContributions(name){
  const n=String(name||'').toLowerCase(), primary=v230Muscle(name);
  const out={};if(primary!=='Övrigt')out[primary]=1;
@@ -8043,7 +8056,7 @@ async function renderHypertrophyStats(){
 }
 
 
-// v2.7.0: conservative recovery indicators; no automated training prescriptions.
+// v2.9.0: conservative recovery indicators; no automated training prescriptions.
 async function renderRecoveryInsights(){
  const el=document.getElementById('recoveryInsights');if(!el)return;
  const [entries,runs]=await Promise.all([loadAllEntries(),loadAllRuns()]);
@@ -8073,7 +8086,7 @@ async function renderRecoveryInsights(){
 }
 
 
-// v2.7.0: compare equivalent exercises and running load across two 28-day windows.
+// v2.9.0: compare equivalent exercises and running load across two 28-day windows.
 async function renderPerformanceRunningInsights(){
  const el=document.getElementById('performanceRunningInsights');if(!el)return;
  const [entries,runs]=await Promise.all([loadAllEntries(),loadAllRuns()]);
@@ -8103,8 +8116,9 @@ async function renderPerformanceRunningInsights(){
 }
 
 
-// v2.7.0: explainable, conservative, local-only coaching.
+// v2.9.0: explainable, conservative, local-only coaching.
 async function renderCoachInsights(){
+ tlRefreshCoachExtras().catch(console.error);
  const root=document.getElementById('coachInsights');if(!root)return;
  const [entries,runs]=await Promise.all([loadAllEntries(),loadAllRuns()]);
  const now=new Date(todayStr()+'T12:00:00');
@@ -8130,10 +8144,16 @@ async function renderCoachInsights(){
  const groups=['Bröst','Rygg','Axlar','Quadriceps','Hamstrings','Säte','Vader','Armar'];
  const volume=groups.map(g=>{const count=xs=>xs.filter(e=>v230Muscle(e.exercise)===g).reduce((a,e)=>a+(e.sets||[]).length,0);return {group:g,current:count(week),prior:count(previous)};});
  const cards=[];
+ const customVolumeTargets=tlTargets();
  const currentBlock=exercisePriorityBlock(getMondayOfCurrentWeek());
 
  const add=(title,detail,why)=>cards.push({title,detail,why});
  add('Aktuellt prioriteringsblock',currentBlock===0?'Vecka 1–4: lutande hantelpress före axelpress på Push.':'Vecka 5–8: axelpress före lutande hantelpress på Push.', 'Övningsordningen växlar var fjärde vecka. Coach jämför ännu inte historiska positioner eftersom äldre loggar saknar den uppgiften.');
+ for(const group of TL_TARGET_GROUPS){
+  const goal=customVolumeTargets[group];if(goal==null||goal===0)continue;
+  const actual=week.filter(e=>v230Muscle(e.exercise)===group).reduce((a,e)=>a+(e.sets||[]).length,0);
+  if(actual<goal*.75)add('Volymmål: '+group,'Direkta set senaste veckan ligger under ditt riktvärde. Kontrollera om veckan är representativ.',actual+' set senaste 7 dagar mot valt mål '+goal+' set/vecka.');
+ }
  if(entries.length<8)add('Bygg mer underlag','Registrera fler styrkepass innan coachen bedömer progression och volym.','Färre än åtta övningsposter finns i historiken.');
  if(improved.length)add('Fortsätt med övningar som utvecklas',`${improved.slice(0,3).map(t=>t.name).join(', ')} visar förbättrad uppskattad prestation. Behåll upplägget om teknik och återhämtning fungerar.`,`${improved.length} av ${trends.length} jämförbara övningar förbättrades >2 % mellan två fyraveckorsperioder.`);
  if(declined.length>=2)add('Granska återhämtningen',`${declined.slice(0,3).map(t=>t.name).join(', ')} visar lägre uppskattad prestation. Kontrollera sömn, utförande och total belastning innan du ändrar volymen.`,`${declined.length} jämförbara övningar ligger >2 % lägre mellan perioderna. Det bevisar inte överträning.`);
@@ -8246,7 +8266,7 @@ if (navigator.storage && navigator.storage.persist) {
 }
 </script>
 <script>
-// v2.7.0: hide floating controls while editing on small touch screens.
+// v2.9.0: hide floating controls while editing on small touch screens.
 (function(){
  const root=document.getElementById('quickLogExercises');if(!root)return;
  const isField=el=>!!el&&el.matches&&el.matches('.quick-weight-input,.quick-reps-input');
@@ -8258,7 +8278,7 @@ if (navigator.storage && navigator.storage.persist) {
 })();
 </script>
 <script>
-// v2.7.0: progressive disclosure for detailed analytics.
+// v2.9.0: progressive disclosure for detailed analytics.
 document.querySelectorAll('.stats-section-toggle').forEach(button=>button.addEventListener('click',()=>{
  const body=button.nextElementSibling,open=body.hidden;body.hidden=!open;button.setAttribute('aria-expanded',String(open));
 }));
@@ -8269,7 +8289,7 @@ document.getElementById('statsJumpCoach')?.addEventListener('click',()=>{
 });
 </script>
 <script>
-// v2.7.0 - display page context without repeating the large app title.
+// v2.9.0 - display page context without repeating the large app title.
 (function(){
  const titles={home:'Hem',strength:'Styrka',run:'Löpning',coach:'Coach',stats:'Statistik',more:'Mer',library:'Övningar',settings:'Inställningar'};
  const previous=window.goToMode;
@@ -8277,6 +8297,59 @@ document.getElementById('statsJumpCoach')?.addEventListener('click',()=>{
  const toggle=document.getElementById('homeGarminToggle');const details=document.getElementById('homeGarminDetails');
  if(toggle&&details)toggle.addEventListener('click',()=>{const open=details.hidden;details.hidden=!open;toggle.setAttribute('aria-expanded',String(open));});
 })();
+</script>
+<script>// v2.9.0: transparent personal targets, Garmin trend indicators and comparable block summaries.
+const TL_TARGET_GROUPS=['Bröst','Rygg','Axlar','Armar','Quadriceps','Hamstrings','Säte','Vader'];
+function tlTargets(){try{const x=JSON.parse(localStorage.getItem('tl:volume-targets')||'{}');return x&&typeof x==='object'?x:{};}catch(e){return {};}}
+function tlStoreTarget(group,raw){const x=tlTargets(),n=Number(raw);if(raw===''||!Number.isFinite(n)||n<0||n>40)delete x[group];else x[group]=n;try{localStorage.setItem('tl:volume-targets',JSON.stringify(x));}catch(e){}}
+async function tlRenderVolumeTargets(){
+ const el=document.getElementById('coachVolumeTargets');if(!el)return;
+ const entries=await loadAllEntries(),now=new Date(todayStr()+'T12:00:00');
+ const recent=entries.filter(e=>e.date&&Math.floor((now-new Date(e.date+'T12:00:00'))/86400000)>=0&&Math.floor((now-new Date(e.date+'T12:00:00'))/86400000)<28);
+ const targets=tlTargets();
+ el.innerHTML=TL_TARGET_GROUPS.map(g=>{const total=recent.filter(e=>v230Muscle(e.exercise)===g).reduce((a,e)=>a+(e.sets||[]).length,0),avg=total/4,target=targets[g];const pct=target>0?Math.min(100,avg/target*100):0;
+  return `<div class="coach-target-row"><div><strong>${g}</strong><small>${avg.toFixed(1)} direkta set/v${target!=null?' · mål '+target:''}</small></div><div class="coach-target-controls"><input type="number" inputmode="decimal" min="0" max="40" step="1" data-volume-target="${g}" value="${target??''}" placeholder="Mål" aria-label="Direkta set per vecka för ${g}"><div class="coach-target-bar"><span style="width:${pct}%"></span></div></div></div>`;
+ }).join('')+'<p class="coach-footnote">Genomsnitt senaste 28 dagarna. Målen ändrar inte träningsschemat och sparas bara på den här enheten.</p>';
+}
+document.getElementById('coachVolumeTargets')?.addEventListener('change',e=>{if(!e.target.matches('[data-volume-target]'))return;tlStoreTarget(e.target.dataset.volumeTarget,e.target.value);tlRenderVolumeTargets().catch(console.error);});
+async function tlRenderGarminSignals(){
+ const el=document.getElementById('coachGarminSignals');if(!el)return;
+ let days=[];try{days=await garminSeries(28);}catch(e){el.textContent='Garmin-data kunde inte läsas.';return;}
+ const valid=(xs,key)=>xs.map(x=>Number(x[key])).filter(x=>Number.isFinite(x)&&x>0);
+ const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+ const recent=days.slice(-7),baseline=days.slice(-21,-7);
+ const sleepNow=valid(recent,'sleepH'),sleepBase=valid(baseline,'sleepH'),hrNow=valid(recent,'restingHR'),hrBase=valid(baseline,'restingHR');
+ const notes=[];
+ if(sleepNow.length>=3&&sleepBase.length>=7){const delta=mean(sleepNow)-mean(sleepBase);notes.push(`Sömn: ${mean(sleepNow).toFixed(1)} h/natt senaste 7 dagarna (${delta>=0?'+':''}${delta.toFixed(1)} h mot föregående 14 dagar).`);if(delta<-.75)notes.push('Kortare sömn sammanfaller med högre återhämtningsbehov, men förklarar inte ensam prestation.');}
+ if(hrNow.length>=3&&hrBase.length>=7){const delta=mean(hrNow)-mean(hrBase);notes.push(`Vilopuls: ${mean(hrNow).toFixed(0)} slag/min (${delta>=0?'+':''}${delta.toFixed(0)} mot föregående 14 dagar).`);if(delta>=5)notes.push('Förhöjd vilopuls är en signal att kontrollera dagsform och belastning, inte en diagnos.');}
+ if(!notes.length)notes.push('För lite jämförbar Garmin-data. Minst tre dagar senaste veckan och sju under föregående två veckor behövs.');
+ el.innerHTML=notes.map(x=>`<p>${x}</p>`).join('')+'<small>Beskrivande trender. Löpdistans och RIR analyseras separat. Ingen automatisk ändring av träningen.</small>';
+}
+function tlBlockNumber(date){const d=new Date(date+'T12:00:00'),a=new Date('2026-12-07T12:00:00');return Math.floor(Math.floor((d-a)/604800000)/4);}
+async function tlRenderBlockComparison(){
+ const el=document.getElementById('coachBlockComparison');if(!el)return;
+ const entries=await loadAllEntries(),current=tlBlockNumber(todayStr()),names=['Lutande hantelpress','Hantelpress axlar'];
+ const median=values=>{const v=values.sort((a,b)=>a-b);return v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2;};
+ const rows=names.map(name=>{
+  const get=b=>entries.filter(e=>e.exercise===name&&e.date&&tlBlockNumber(e.date)===b).map(e=>Math.max(0,...(e.sets||[]).filter(st=>Number(st.reps)>0&&Number(st.reps)<=15).map(st=>estimated1RMForSet(e,st)).filter(Number.isFinite))).filter(x=>x>0);
+  const old=get(current-1),now=get(current);
+  if(old.length<2||now.length<2)return `<div class="coach-compare-row"><strong>${name}</strong><small>Minst två jämförbara pass krävs i båda blocken (${old.length} respektive ${now.length}).</small></div>`;
+  const x=median(old),y=median(now),delta=100*(y/x-1);
+  return `<div class="coach-compare-row"><strong>${name}</strong><span>${delta>=0?'+':''}${delta.toFixed(1)} % uppskattad prestation</span><small>${old.length} och ${now.length} pass, median av passens högsta uppskattade 1RM.</small></div>`;
+ });
+ el.innerHTML=rows.join('')+'<p class="coach-footnote">Jämförelsen grupperar efter kalenderblock från 7 december 2026. Äldre pass saknar registrerad övningsposition och kan inte säkert kopplas till samma ordning. Jämför endast liknande teknik och utrustning.</p>';
+}
+async function tlRefreshCoachExtras(){await Promise.allSettled([tlRenderVolumeTargets(),tlRenderGarminSignals(),tlRenderBlockComparison()]);}
+</script>
+<script>// v2.9.0: show next exercise without changing draft, rest timer or completed-set storage.
+function tlUpdateNextExercise(){
+ const el=document.getElementById('quickNextExercise');if(!el)return;
+ const blocks=[...document.querySelectorAll('#quickLogExercises [data-exercise]')].filter(b=>b.querySelector('.quick-set-row'));
+ const next=blocks.find(b=>[...b.querySelectorAll('.quick-set-row')].some(r=>!r.classList.contains('done')));
+ el.textContent=next?'Nästa: '+(next.dataset.exercise||'övning'):'Alla synliga set klara. Kontrollera och spara passet.';
+}
+const quickList=document.getElementById('quickLogExercises');
+if(quickList){quickList.addEventListener('click',()=>setTimeout(tlUpdateNextExercise,100));}
 </script>
 </body>
 </html>
