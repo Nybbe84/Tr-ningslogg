@@ -1,0 +1,1 @@
+Ersätt index.html, sw.js och manifest.webmanifest i GitHub. Behåll befintlig icons-mapp. Säkerhetskopiera före publicering. Tidigare programändringar och ny kompakt RIR-väljare ingår. Manuella veckoundantag kan behöva justeras separat.

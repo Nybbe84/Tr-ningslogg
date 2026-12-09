@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="2.3.1">
-<meta name="app-version" content="2.3.1">
+<meta name="application-version" content="2.3.2">
+<meta name="app-version" content="2.3.2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1318,7 +1318,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 @media(max-width:480px){.cloud-grid{grid-template-columns:1fr}.cloud-grid .full{grid-column:auto}}
 
 
-/* v2.3.1 – tydligare statistik, RIR, datakontroll och avslutsflöde */
+/* v2.3.2 – tydligare statistik, RIR, datakontroll och avslutsflöde */
 .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .metric-box{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px}
 .metric-box .v{font:700 22px 'Barlow Condensed',sans-serif;color:var(--text)}
@@ -1331,6 +1331,19 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 .sound-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}.sound-row input{width:auto}
 @media(max-width:520px){.metric-grid{grid-template-columns:1fr 1fr}.hypertrophy-table{font-size:11px}.hypertrophy-table th,.hypertrophy-table td{padding:7px 3px}}
 
+
+/* v2.3.2 compact RIR: no second row or horizontal overflow */
+.quick-set-row{position:relative;min-width:0;flex-wrap:nowrap}
+.quick-set-row .quick-weight-input,.quick-set-row .quick-reps-input{min-width:0;width:0;font-size:16px}
+.rir-quick{display:none;position:relative;flex:0 0 auto;grid-column:auto;padding:0;margin:0}
+.quick-set-row.done .rir-quick{display:inline-flex}
+.rir-toggle{border:1px solid var(--line);background:var(--panel-2);color:var(--muted);border-radius:9px;font-size:12px;font-weight:700;padding:8px 7px;white-space:nowrap;min-height:36px}
+.rir-popover{position:absolute;right:0;bottom:calc(100% + 6px);z-index:200;display:flex;gap:5px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0008;white-space:nowrap}
+.rir-popover[hidden]{display:none!important}
+.rir-popover button{border:1px solid var(--line);background:var(--panel-2);color:var(--text);border-radius:8px;min-width:35px;min-height:36px;font-weight:700}
+.rir-popover button.active{background:var(--accent);color:#fff}
+.rir-popover .rir-clear{font-size:11px;padding:0 7px}
+@media(max-width:430px){.quick-set-row{gap:5px}.quick-set-row .pill{min-width:35px}.rir-toggle{padding:7px 5px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -1808,7 +1821,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.3.1</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.3.2</div>
     </div>
   </div>
 </div>
@@ -1839,7 +1852,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '2.3.1';
+const APP_VERSION = '2.3.2';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -2682,33 +2695,16 @@ async function applyHackSquatAndLegPressMigration(){
 }
 
 
-// v2.3.1: hypertrophy adjustments agreed with Johan; preserve existing loads and all history.
-async function applyHypertrophyPlan231(){
-  const KEY='migration:hypertrophy-plan-231';
-  try{const v=await window.storage.get(KEY);if(v&&v.value==='done')return;}catch(e){}
-  const lower=PLAN.Lower||[];
-  PLAN.Lower=lower.filter(x=>x.name!=='Utfallssteg');
-  const upper=PLAN.Upper||[];
-  if(!upper.some(x=>x.name==='Sidolyft i kabel')){
-    const at=upper.findIndex(x=>x.name==='Militärpress');
-    upper.splice(at<0?upper.length:at+1,0,{name:'Sidolyft i kabel',sets:3,reps:'12-20',kg:'',bodyweight:false,rest:60});
-  }
-  const restTargets={
-    Push:{'Smith-bänkpress':150,'Bänkpress':150,'Hantelpress axlar':120,'Lutande hantelpress':120,'Dips':120},
-    Pull:{'Marklyft':180,'Chins/latsdrag':120,'Stående rodd':120,'Sälrodd':120,'Bröststödd rodd':120},
-    Ben:{'Hack squat':150,'Rumänsk marklyft':150},
-    Upper:{'Lutande Smith-press':150,'Lutande skivstångspress':150,'Sittande kabelrodd':120,'Militärpress':120},
-    Lower:{'Benpress':150,'Bulgarian split squat':120,'Höftlyft':120}
-  };
-  for(const [cat,targets] of Object.entries(restTargets))for(const ex of (PLAN[cat]||[]))if(targets[ex.name])ex.rest=targets[ex.name];
-  // RIR targets are recommendations, not fabricated completed-set observations.
-  const rirTargets={Marklyft:'2–3', 'Hack squat':'1–2','Rumänsk marklyft':'1–2',Benpress:'1–2',
-    'Smith-bänkpress':'1–2','Lutande Smith-press':'1–2','Lutande skivstångspress':'1–2',
-    'Hantelpress axlar':'1–2','Lutande hantelpress':'1–2','Militärpress':'1–2',
-    'Chins/latsdrag':'1–2','Stående rodd':'1–2','Sälrodd':'1–2','Sittande kabelrodd':'1–2'};
-  for(const list of Object.values(PLAN))for(const ex of list)ex.targetRir=rirTargets[ex.name]||'0–2';
-  rebuildProgramFromPlan();await savePlanConfig();
-  await window.storage.set(KEY,'done');
+async function applyHypertrophyPlan232(){
+ const KEY='migration:hypertrophy-plan-231';
+ try{const v=await window.storage.get(KEY);if(v&&v.value==='done')return;}catch(e){}
+ PLAN.Lower=(PLAN.Lower||[]).filter(x=>x.name!=='Utfallssteg');
+ const upper=PLAN.Upper||[];
+ if(!upper.some(x=>x.name==='Sidolyft i kabel')){const i=upper.findIndex(x=>x.name==='Militärpress');upper.splice(i<0?upper.length:i+1,0,{name:'Sidolyft i kabel',sets:3,reps:'12-20',kg:'',bodyweight:false,rest:60});}
+ const targets={Push:{'Smith-bänkpress':150,'Bänkpress':150,'Hantelpress axlar':120,'Lutande hantelpress':120,'Dips':120},Pull:{'Marklyft':180,'Chins/latsdrag':120,'Stående rodd':120,'Sälrodd':120},Ben:{'Hack squat':150,'Rumänsk marklyft':150},Upper:{'Lutande Smith-press':150,'Lutande skivstångspress':150,'Sittande kabelrodd':120,'Militärpress':120},Lower:{'Benpress':150,'Bulgarian split squat':120,'Höftlyft':120}};
+ for(const [cat,values] of Object.entries(targets))for(const ex of PLAN[cat]||[])if(values[ex.name])ex.rest=values[ex.name];
+ for(const list of Object.values(PLAN))for(const ex of list)ex.targetRir=ex.name==='Marklyft'?'2–3':/Hack squat|Rumänsk marklyft|Benpress|press|Press|rodd|Rodd|Chins|Militärpress/.test(ex.name)?'1–2':'0–2';
+ rebuildProgramFromPlan();await savePlanConfig();await window.storage.set(KEY,'done');
 }
 
 async function savePlanConfig(){
@@ -7823,7 +7819,7 @@ document.getElementById('garminForgetBtn').onclick=async()=>{
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') garminAutoSync().catch(()=>{}); });
 
 
-// ================= v2.3.1: tillförlitlighet, hypertrofi och passflöde =================
+// ================= v2.3.2: tillförlitlighet, hypertrofi och passflöde =================
 function v230Esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function v230InRange(date,from,days){const t=new Date(date+'T12:00:00'), end=new Date(from);end.setDate(from.getDate()+days);return t>=from&&t<end;}
 function v230RunFingerprint(r){return r.garminId?'g:'+r.garminId:[r.date,Math.round((Number(r.distance)||0)*20)/20,Math.round((Number(r.seconds)||0)/30)].join('|');}
@@ -7865,11 +7861,25 @@ async function renderV230Dashboard(){
 }
 const _v230Dashboard=renderDashboard;renderDashboard=async function(){await _v230Dashboard.apply(this,arguments);try{await renderV230Dashboard();}catch(e){console.warn('v2.3 dashboard',e);}};
 
-function v230RirHtml(v){return `<div class="rir-quick"><span title="Riktlinje: marklyft 2–3, tunga basövningar 1–2, isolation 0–2 repetitioner i reserv">RIR</span>${[0,1,2,3].map(x=>`<button type="button" class="rir-choice${String(v)===String(x)?' active':''}" data-rir="${x}">${x===3?'3+':x}</button>`).join('')}<span class="rir-badge">${v!==undefined&&v!==''?'valt '+v:'valfritt'}</span></div>`;}
-function decorateQuickRows(root=document){root.querySelectorAll('.quick-set-row').forEach(r=>{if(!r.querySelector('.rir-quick'))r.insertAdjacentHTML('beforeend',v230RirHtml(r.dataset.rir));});}
+function v230RirHtml(v){
+ const selected=v!==undefined&&v!==''&&v!==null;
+ return `<span class="rir-quick"><button type="button" class="rir-toggle" aria-label="Ange RIR" aria-expanded="false">RIR ${selected?(String(v)==='3'?'3+':v):'–'}</button><span class="rir-popover" hidden role="group" aria-label="Repetitioner i reserv">${[0,1,2,3].map(x=>`<button type="button" class="rir-choice${String(v)===String(x)?' active':''}" data-rir="${x}">${x===3?'3+':x}</button>`).join('')}<button type="button" class="rir-clear" aria-label="Rensa RIR">Rensa</button></span></span>`;
+}
+function decorateQuickRows(root=document){if(!root)return;root.querySelectorAll('.quick-set-row').forEach(r=>{
+ const old=r.querySelector('.rir-quick');if(old)old.remove();r.insertAdjacentHTML('beforeend',v230RirHtml(r.dataset.rir));
+});}
 const _v230RenderQuick=renderQuickLogForm;renderQuickLogForm=async function(){const x=await _v230RenderQuick.apply(this,arguments);decorateQuickRows(document.getElementById('quickLogExercises'));return x;};
-document.getElementById('quickLogExercises').addEventListener('click',e=>{const b=e.target.closest('.rir-choice');if(b){e.stopPropagation();const r=b.closest('.quick-set-row');r.dataset.rir=b.dataset.rir;r.querySelectorAll('.rir-choice').forEach(x=>x.classList.toggle('active',x===b));r.querySelector('.rir-badge').textContent='valt '+b.dataset.rir;markQuickDirty();return;}if(e.target.closest('.quick-add-set-btn,.ss-activate-btn'))setTimeout(()=>decorateQuickRows(document.getElementById('quickLogExercises')),0);});
-
+const rirRoot=document.getElementById('quickLogExercises');
+rirRoot.addEventListener('click',e=>{
+ const toggle=e.target.closest('.rir-toggle');const choice=e.target.closest('.rir-choice');const clear=e.target.closest('.rir-clear');
+ if(toggle){e.preventDefault();e.stopPropagation();const pop=toggle.nextElementSibling;const opening=pop.hidden;rirRoot.querySelectorAll('.rir-popover').forEach(p=>p.hidden=true);pop.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));return;}
+ if(choice||clear){e.preventDefault();e.stopPropagation();const r=e.target.closest('.quick-set-row');if(choice)r.dataset.rir=choice.dataset.rir;else delete r.dataset.rir;const box=r.querySelector('.rir-quick');box.outerHTML=v230RirHtml(r.dataset.rir);markQuickDirty();return;}
+ if(e.target.closest('.quick-add-set-btn,.ss-activate-btn'))setTimeout(()=>decorateQuickRows(rirRoot),0);
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.rir-quick'))document.querySelectorAll('.rir-popover').forEach(p=>p.hidden=true);});
+// iOS: numeric keyboard and no unnecessary input zoom; dismiss when a set is marked complete.
+rirRoot.addEventListener('focusin',e=>{if(e.target.matches('.quick-weight-input,.quick-reps-input')){e.target.setAttribute('inputmode','decimal');}});
+rirRoot.addEventListener('click',e=>{if(e.target.closest('.quick-set-done-btn')&&document.activeElement?.matches?.('.quick-weight-input,.quick-reps-input'))document.activeElement.blur();});
 async function copyPreviousExercise(block){const all=await loadAllEntries(),date=quickLogDate.value||todayStr(),last=all.filter(e=>e.exercise===block.dataset.exercise&&e.date<date).sort((a,b)=>b.date.localeCompare(a.date))[0]||await latestEntryAnyDay(block.dataset.exercise);if(!last){showInlineError('quickLogFormError','Ingen tidigare logg för '+block.dataset.exercise+'.');return;}let rows=[...block.querySelectorAll('.quick-set-row')];while(rows.length<last.sets.length){addQuickRow(block);rows=[...block.querySelectorAll('.quick-set-row')];}rows.slice(last.sets.length).forEach(r=>r.remove());rows=[...block.querySelectorAll('.quick-set-row')];last.sets.forEach((st,i)=>{rows[i].querySelector('.quick-weight-input').value=st.weight??'';rows[i].querySelector('.quick-reps-input').value=st.reps??'';if(st.rir!=null)rows[i].dataset.rir=String(st.rir);});decorateQuickRows(block);markQuickDirty();updateRemoveSetButtons(block);}
 const _v230FillSwapped=fillSwappedBlock;fillSwappedBlock=async function(){const x=await _v230FillSwapped.apply(this,arguments);decorateQuickRows(arguments[0]);return x;};
 
@@ -7914,7 +7924,7 @@ document.getElementById('runDataQualityBtn').onclick=runDataQuality;document.get
   await applyHypertrophyUXMigration();
     await applyHackSquatAndLegPressMigration();
   try{ await loadCustomLibrary(); await applyUpperSplitMigration(); await applyLegRaiseMigration(); await applyLibraryAliasMigration(); }catch(e){ console.warn('Övningsbibliotek:',e); }
-  await applyHypertrophyPlan231();
+  await applyHypertrophyPlan232();
   // v2.0.1: städa bort pass som startats automatiskt bara genom att man klickade runt (inga avbockade set)
   try{
     const done201=await window.storage.get('migr:autostartCleanup201');
