@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="2.3.4">
-<meta name="app-version" content="2.3.4">
+<meta name="application-version" content="2.4.0">
+<meta name="app-version" content="2.4.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1318,7 +1318,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 @media(max-width:480px){.cloud-grid{grid-template-columns:1fr}.cloud-grid .full{grid-column:auto}}
 
 
-/* v2.3.4 – tydligare statistik, RIR, datakontroll och avslutsflöde */
+/* v2.4.0 – tydligare statistik, RIR, datakontroll och avslutsflöde */
 .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .metric-box{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px}
 .metric-box .v{font:700 22px 'Barlow Condensed',sans-serif;color:var(--text)}
@@ -1332,7 +1332,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 @media(max-width:520px){.metric-grid{grid-template-columns:1fr 1fr}.hypertrophy-table{font-size:11px}.hypertrophy-table th,.hypertrophy-table td{padding:7px 3px}}
 
 
-/* v2.3.4 compact RIR: no second row or horizontal overflow */
+/* v2.4.0 compact RIR: no second row or horizontal overflow */
 .quick-set-row{position:relative;min-width:0;flex-wrap:nowrap}
 .quick-set-row .quick-weight-input,.quick-set-row .quick-reps-input{min-width:0;width:0;font-size:16px}
 .rir-quick{display:none;position:relative;flex:0 0 auto;grid-column:auto;padding:0;margin:0}
@@ -1345,7 +1345,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 .rir-popover .rir-clear{font-size:11px;padding:0 7px}
 @media(max-width:430px){.quick-set-row{gap:5px}.quick-set-row .pill{min-width:35px}.rir-toggle{padding:7px 5px;font-size:11px}}
 
-/* v2.3.4: keyboard-safe workout controls */
+/* v2.4.0: keyboard-safe workout controls */
 body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{display:none!important}
 .quick-weight-input,.quick-reps-input{font-size:16px!important}
 .quick-set-row{scroll-margin-bottom:22px}
@@ -1826,7 +1826,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.3.4</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.4.0</div>
     </div>
   </div>
 </div>
@@ -1857,7 +1857,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '2.3.4';
+const APP_VERSION = '2.4.0';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -5305,14 +5305,20 @@ function progressionSuggestion(ex,lastEntry){
   const allTop=sets.length >= Number(ex.sets||sets.length) && sets.every(x => Number(x.reps)>=range.max);
   const anyLow=sets.some(x => Number(x.reps)<range.min);
   const w=Math.max(...sets.map(x=>Number(x.weight)||0)); if(!w) return '';
-  const rirs=sets.map(x=>Number(x.rir)).filter(x=>Number.isFinite(x)&&x>=0&&x<=4);
+  // Missing RIR is unknown, never interpret null as zero (failure).
+  const rirs=sets.filter(x=>x.rir!==null&&x.rir!==undefined&&x.rir!=='').map(x=>Number(x.rir)).filter(x=>Number.isFinite(x)&&x>=0&&x<=4);
   const avgRir=rirs.length===sets.length?rirs.reduce((a,b)=>a+b,0)/rirs.length:null;
-  const step=w>=50 ? 2.5 : 1;
-  if(allTop && avgRir!==null && avgRir<0.75) return `Förslag: behåll ${w} kg. Alla set nådde ${range.max} reps, men RIR ${avgRir.toFixed(1)} visar att belastningen redan låg nära failure.`;
-  if(allTop) return `⬆ Öka till ${Math.round((w+step)*10)/10} kg. Du nådde ${range.max} reps i samtliga ${sets.length} set${avgRir!==null?` vid RIR ${avgRir.toFixed(1)}`:''}.`;
-  if(anyLow){const lows=sets.filter(x=>Number(x.reps)<range.min).length;return `Förslag: behåll ${w} kg. ${lows} av ${sets.length} set låg under miniminivån ${range.min} reps.`;}
+  const step=w>=50?2.5:1;
+  const sameLoad=sets.every(x=>Math.abs(Number(x.weight)-w)<0.01);
+  if(!sameLoad)return `Förslag: jämför set med samma vikt innan du ändrar belastningen. Dagens set hade olika vikter.`;
+  if(anyLow){const lows=sets.filter(x=>Number(x.reps)<range.min).length;return `Behåll ${w} kg. ${lows} av ${sets.length} set låg under ${range.min} reps.`;}
+  if(allTop){
+    if(avgRir===null)return `Alla set nådde ${range.max} reps. Registrera RIR för en säkrare rekommendation om viktökning.`;
+    if(avgRir<1)return `Behåll ${w} kg. Alla set nådde repmålet, men RIR ${avgRir.toFixed(1)} tyder på hög ansträngning.`;
+    return `⬆ Överväg ${Math.round((w+step)*10)/10} kg nästa gång. Alla set nådde ${range.max} reps vid RIR ${avgRir.toFixed(1)}.`;
+  }
   const belowTop=sets.filter(x=>Number(x.reps)<range.max).length;
-  return `Förslag: behåll ${w} kg. ${belowTop} av ${sets.length} set har ännu inte nått ${range.max} reps.`;
+  return `Behåll ${w} kg och bygg fler repetitioner. ${belowTop} av ${sets.length} set ligger under ${range.max} reps.`;
 }
 async function renderQuickLogForm(){
   await flushQuickDraft();
@@ -7831,7 +7837,7 @@ document.getElementById('garminForgetBtn').onclick=async()=>{
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') garminAutoSync().catch(()=>{}); });
 
 
-// ================= v2.3.4: tillförlitlighet, hypertrofi och passflöde =================
+// ================= v2.4.0: tillförlitlighet, hypertrofi och passflöde =================
 function v230Esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function v230InRange(date,from,days){const t=new Date(date+'T12:00:00'), end=new Date(from);end.setDate(from.getDate()+days);return t>=from&&t<end;}
 function v230RunFingerprint(r){return r.garminId?'g:'+r.garminId:[r.date,Math.round((Number(r.distance)||0)*20)/20,Math.round((Number(r.seconds)||0)/30)].join('|');}
@@ -7986,7 +7992,7 @@ if (navigator.storage && navigator.storage.persist) {
 }
 </script>
 <script>
-// v2.3.4: hide floating controls while editing on small touch screens.
+// v2.4.0: hide floating controls while editing on small touch screens.
 (function(){
  const root=document.getElementById('quickLogExercises');if(!root)return;
  const isField=el=>!!el&&el.matches&&el.matches('.quick-weight-input,.quick-reps-input');
