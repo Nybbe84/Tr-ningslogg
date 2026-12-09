@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="2.3.0">
-<meta name="app-version" content="2.3.0">
+<meta name="application-version" content="2.3.1">
+<meta name="app-version" content="2.3.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1318,7 +1318,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 @media(max-width:480px){.cloud-grid{grid-template-columns:1fr}.cloud-grid .full{grid-column:auto}}
 
 
-/* v2.3.0 – tydligare statistik, RIR, datakontroll och avslutsflöde */
+/* v2.3.1 – tydligare statistik, RIR, datakontroll och avslutsflöde */
 .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .metric-box{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px}
 .metric-box .v{font:700 22px 'Barlow Condensed',sans-serif;color:var(--text)}
@@ -1808,7 +1808,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.3.0</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 2.3.1</div>
     </div>
   </div>
 </div>
@@ -1839,7 +1839,7 @@ body.workout-dock-visible{padding-bottom:calc(184px + env(safe-area-inset-bottom
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.3.1';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -2059,34 +2059,35 @@ async function downloadPendingQueue(){
 
 const DEFAULT_PLAN = {
   "Push": [
-    {name:"Bänkpress", sets:4, reps:"6-8", kg:72.5, bodyweight:false, rest:120},
-    {name:"Hantelpress axlar", sets:3, reps:"8-10", kg:17.5, bodyweight:false, rest:90},
-    {name:"Lutande hantelpress", sets:3, reps:"10-12", kg:17.5, bodyweight:false, rest:90},
+    {name:"Bänkpress", sets:4, reps:"6-8", kg:72.5, bodyweight:false, rest:150},
+    {name:"Hantelpress axlar", sets:3, reps:"8-10", kg:17.5, bodyweight:false, rest:120},
+    {name:"Lutande hantelpress", sets:3, reps:"10-12", kg:17.5, bodyweight:false, rest:120},
     {name:"Sidolyft", sets:3, reps:"12-15", kg:6, bodyweight:false, rest:60, supersetWith:"Triceps pushdown"},
     {name:"Triceps pushdown", sets:3, reps:"12-15", kg:27.5, bodyweight:false, rest:60, supersetWith:"Sidolyft"},
-    {name:"Dips", sets:3, reps:"8-12", kg:"", bodyweight:true, rest:90},
+    {name:"Dips", sets:3, reps:"8-12", kg:"", bodyweight:true, rest:120},
     {name:"Cable crunch", sets:3, reps:"12-15", kg:"", bodyweight:false, rest:60},
     {name:"Hängande benlyft", sets:3, reps:"10-15", kg:"", bodyweight:true, rest:60}
   ],
   "Pull": [
-    {name:"Marklyft", sets:4, reps:"5-6", kg:"", bodyweight:false, rest:150},
-    {name:"Chins/latsdrag", sets:4, reps:"8-10", kg:"", bodyweight:true, rest:90},
-    {name:"Stående rodd", sets:3, reps:"8-10", kg:"", bodyweight:false, rest:90},
+    {name:"Marklyft", sets:4, reps:"5-6", kg:"", bodyweight:false, rest:180},
+    {name:"Chins/latsdrag", sets:4, reps:"8-10", kg:"", bodyweight:true, rest:120},
+    {name:"Stående rodd", sets:3, reps:"8-10", kg:"", bodyweight:false, rest:120},
     {name:"Facepulls", sets:3, reps:"12-15", kg:"", bodyweight:false, rest:60, supersetWith:"Hantelcurl"},
     {name:"Hantelcurl", sets:3, reps:"10-12", kg:"", bodyweight:false, rest:60, supersetWith:"Facepulls"},
     {name:"Hammarcurl", sets:3, reps:"12-15", kg:"", bodyweight:false, rest:60}
   ],
   "Ben": [
-    {name:"Hack squat", sets:4, reps:"8-12", kg:"", bodyweight:false, rest:120},
-    {name:"Rumänsk marklyft", sets:3, reps:"8-10", kg:"", bodyweight:false, rest:120},
+    {name:"Hack squat", sets:4, reps:"8-12", kg:"", bodyweight:false, rest:150},
+    {name:"Rumänsk marklyft", sets:3, reps:"8-10", kg:"", bodyweight:false, rest:150},
     {name:"Benspark", sets:3, reps:"12-15", kg:"", bodyweight:false, rest:60},
     {name:"Liggande lårcurl", sets:3, reps:"12-15", kg:"", bodyweight:false, rest:60},
     {name:"Vadpress", sets:4, reps:"12-15", kg:"", bodyweight:false, rest:60}
   ],
   "Upper": [
-    {name:"Lutande skivstångspress", sets:4, reps:"6-8", kg:"", bodyweight:false, rest:120},
-    {name:"Sittande kabelrodd", sets:3, reps:"10-12", kg:"", bodyweight:false, rest:60, aliases:["Kabeldrag"]},
-    {name:"Militärpress", sets:3, reps:"8-10", kg:"", bodyweight:false, rest:90},
+    {name:"Lutande skivstångspress", sets:4, reps:"6-8", kg:"", bodyweight:false, rest:150},
+    {name:"Sittande kabelrodd", sets:3, reps:"10-12", kg:"", bodyweight:false, rest:120, aliases:["Kabeldrag"]},
+    {name:"Militärpress", sets:3, reps:"8-10", kg:"", bodyweight:false, rest:120},
+    {name:"Sidolyft i kabel", sets:3, reps:"12-20", kg:"", bodyweight:false, rest:60},
     {name:"Cross-over/flyes", sets:3, reps:"12-15", kg:"", bodyweight:false, rest:60},
     {name:"Reverse pec-deck", sets:3, reps:"12-15", kg:"", bodyweight:false, rest:60},
     {name:"Tricepsextension över huvudet i kabel", sets:3, reps:"10-15", kg:"", bodyweight:false, rest:60, supersetWith:"Kabelcurl"},
@@ -2095,10 +2096,9 @@ const DEFAULT_PLAN = {
     {name:"Hängande benlyft", sets:3, reps:"10-15", kg:"", bodyweight:true, rest:60}
   ],
   "Lower": [
-    {name:"Benpress", sets:4, reps:"8-12", kg:"", bodyweight:false, rest:120},
+    {name:"Benpress", sets:4, reps:"8-12", kg:"", bodyweight:false, rest:150},
     {name:"Höftlyft", sets:4, reps:"8-12", kg:"", bodyweight:false, rest:120},
-    {name:"Utfallssteg", sets:3, reps:"10-12 per ben", kg:"", bodyweight:false, rest:90},
-    {name:"Bulgarian split squat", sets:3, reps:"10-12 per ben", kg:"", bodyweight:false, rest:90},
+    {name:"Bulgarian split squat", sets:3, reps:"10-12 per ben", kg:"", bodyweight:false, rest:120},
     {name:"Sittande lårcurl", sets:3, reps:"12-15", kg:"", bodyweight:false, rest:60, supersetWith:"Stående vadlyft"},
     {name:"Stående vadlyft", sets:4, reps:"15-20", kg:"", bodyweight:true, rest:60, supersetWith:"Sittande lårcurl"},
     {name:"Plankan", sets:3, reps:"30-45 sek", kg:"", bodyweight:true, rest:45}
@@ -2679,6 +2679,36 @@ async function applyHackSquatAndLegPressMigration(){
     resolvedWeekCache.clear();
   }
   try{ await window.storage.set(FLAG_KEY, 'done'); }catch(e){}
+}
+
+
+// v2.3.1: hypertrophy adjustments agreed with Johan; preserve existing loads and all history.
+async function applyHypertrophyPlan231(){
+  const KEY='migration:hypertrophy-plan-231';
+  try{const v=await window.storage.get(KEY);if(v&&v.value==='done')return;}catch(e){}
+  const lower=PLAN.Lower||[];
+  PLAN.Lower=lower.filter(x=>x.name!=='Utfallssteg');
+  const upper=PLAN.Upper||[];
+  if(!upper.some(x=>x.name==='Sidolyft i kabel')){
+    const at=upper.findIndex(x=>x.name==='Militärpress');
+    upper.splice(at<0?upper.length:at+1,0,{name:'Sidolyft i kabel',sets:3,reps:'12-20',kg:'',bodyweight:false,rest:60});
+  }
+  const restTargets={
+    Push:{'Smith-bänkpress':150,'Bänkpress':150,'Hantelpress axlar':120,'Lutande hantelpress':120,'Dips':120},
+    Pull:{'Marklyft':180,'Chins/latsdrag':120,'Stående rodd':120,'Sälrodd':120,'Bröststödd rodd':120},
+    Ben:{'Hack squat':150,'Rumänsk marklyft':150},
+    Upper:{'Lutande Smith-press':150,'Lutande skivstångspress':150,'Sittande kabelrodd':120,'Militärpress':120},
+    Lower:{'Benpress':150,'Bulgarian split squat':120,'Höftlyft':120}
+  };
+  for(const [cat,targets] of Object.entries(restTargets))for(const ex of (PLAN[cat]||[]))if(targets[ex.name])ex.rest=targets[ex.name];
+  // RIR targets are recommendations, not fabricated completed-set observations.
+  const rirTargets={Marklyft:'2–3', 'Hack squat':'1–2','Rumänsk marklyft':'1–2',Benpress:'1–2',
+    'Smith-bänkpress':'1–2','Lutande Smith-press':'1–2','Lutande skivstångspress':'1–2',
+    'Hantelpress axlar':'1–2','Lutande hantelpress':'1–2','Militärpress':'1–2',
+    'Chins/latsdrag':'1–2','Stående rodd':'1–2','Sälrodd':'1–2','Sittande kabelrodd':'1–2'};
+  for(const list of Object.values(PLAN))for(const ex of list)ex.targetRir=rirTargets[ex.name]||'0–2';
+  rebuildProgramFromPlan();await savePlanConfig();
+  await window.storage.set(KEY,'done');
 }
 
 async function savePlanConfig(){
@@ -7793,7 +7823,7 @@ document.getElementById('garminForgetBtn').onclick=async()=>{
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') garminAutoSync().catch(()=>{}); });
 
 
-// ================= v2.3.0: tillförlitlighet, hypertrofi och passflöde =================
+// ================= v2.3.1: tillförlitlighet, hypertrofi och passflöde =================
 function v230Esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function v230InRange(date,from,days){const t=new Date(date+'T12:00:00'), end=new Date(from);end.setDate(from.getDate()+days);return t>=from&&t<end;}
 function v230RunFingerprint(r){return r.garminId?'g:'+r.garminId:[r.date,Math.round((Number(r.distance)||0)*20)/20,Math.round((Number(r.seconds)||0)/30)].join('|');}
@@ -7835,7 +7865,7 @@ async function renderV230Dashboard(){
 }
 const _v230Dashboard=renderDashboard;renderDashboard=async function(){await _v230Dashboard.apply(this,arguments);try{await renderV230Dashboard();}catch(e){console.warn('v2.3 dashboard',e);}};
 
-function v230RirHtml(v){return `<div class="rir-quick"><span>RIR</span>${[0,1,2,3].map(x=>`<button type="button" class="rir-choice${String(v)===String(x)?' active':''}" data-rir="${x}">${x===3?'3+':x}</button>`).join('')}<span class="rir-badge">${v!==undefined&&v!==''?'valt '+v:'valfritt'}</span></div>`;}
+function v230RirHtml(v){return `<div class="rir-quick"><span title="Riktlinje: marklyft 2–3, tunga basövningar 1–2, isolation 0–2 repetitioner i reserv">RIR</span>${[0,1,2,3].map(x=>`<button type="button" class="rir-choice${String(v)===String(x)?' active':''}" data-rir="${x}">${x===3?'3+':x}</button>`).join('')}<span class="rir-badge">${v!==undefined&&v!==''?'valt '+v:'valfritt'}</span></div>`;}
 function decorateQuickRows(root=document){root.querySelectorAll('.quick-set-row').forEach(r=>{if(!r.querySelector('.rir-quick'))r.insertAdjacentHTML('beforeend',v230RirHtml(r.dataset.rir));});}
 const _v230RenderQuick=renderQuickLogForm;renderQuickLogForm=async function(){const x=await _v230RenderQuick.apply(this,arguments);decorateQuickRows(document.getElementById('quickLogExercises'));return x;};
 document.getElementById('quickLogExercises').addEventListener('click',e=>{const b=e.target.closest('.rir-choice');if(b){e.stopPropagation();const r=b.closest('.quick-set-row');r.dataset.rir=b.dataset.rir;r.querySelectorAll('.rir-choice').forEach(x=>x.classList.toggle('active',x===b));r.querySelector('.rir-badge').textContent='valt '+b.dataset.rir;markQuickDirty();return;}if(e.target.closest('.quick-add-set-btn,.ss-activate-btn'))setTimeout(()=>decorateQuickRows(document.getElementById('quickLogExercises')),0);});
@@ -7884,6 +7914,7 @@ document.getElementById('runDataQualityBtn').onclick=runDataQuality;document.get
   await applyHypertrophyUXMigration();
     await applyHackSquatAndLegPressMigration();
   try{ await loadCustomLibrary(); await applyUpperSplitMigration(); await applyLegRaiseMigration(); await applyLibraryAliasMigration(); }catch(e){ console.warn('Övningsbibliotek:',e); }
+  await applyHypertrophyPlan231();
   // v2.0.1: städa bort pass som startats automatiskt bara genom att man klickade runt (inga avbockade set)
   try{
     const done201=await window.storage.get('migr:autostartCleanup201');
