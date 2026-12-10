@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="3.3.0">
-<meta name="app-version" content="3.3.0">
+<meta name="application-version" content="3.3.1">
+<meta name="app-version" content="3.3.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1936,7 +1936,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 3.3.0</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 3.3.1</div>
     </div>
   </div>
 </div>
@@ -1967,7 +1967,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '3.3.0';
+const APP_VERSION = '3.3.1';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -3051,6 +3051,7 @@ async function renderWeekProgress(){
   const idx = todayIndex();
   const runs = await loadAllRuns();
 
+  let dueCount = 0;
   let completedCount = 0;
   let totalCount = 0;
   const chips = [];
@@ -3071,6 +3072,7 @@ async function renderWeekProgress(){
         done = runs.some(r => r.date === dateStr);
         chips.push(`<span class="week-chip${done ? ' done' : ''}">${done ? '✓ ' : ''}${runInfoFor(day.name).type}</span>`);
       }
+      if(i < idx || (i === idx && done)) dueCount++;
       if(done) completedCount++;
     }
 
@@ -3078,6 +3080,7 @@ async function renderWeekProgress(){
       totalCount++;
       const runDone = runs.some(r => r.date === dateStr);
       chips.push(`<span class="week-chip${runDone ? ' done' : ''}">${runDone ? '✓ ' : ''}${runInfoFor(day.name).type}</span>`);
+      if(i < idx || (i === idx && runDone)) dueCount++;
       if(runDone) completedCount++;
     }
 
@@ -3085,6 +3088,7 @@ async function renderWeekProgress(){
       totalCount++;
       const extraDone = await isDayFullyLogged(day.extra, dateStr);
       chips.push(`<span class="week-chip${extraDone ? ' done' : ''}">${extraDone ? '✓ ' : ''}+ ${day.extra}</span>`);
+      if(i < idx || (i === idx && extraDone)) dueCount++;
       if(extraDone) completedCount++;
     }
   }
@@ -3097,14 +3101,14 @@ async function renderWeekProgress(){
   const kmDone = thisWeekRuns.reduce((s,r) => s + r.distance, 0);
   const kmTarget = weeklyTargetKm();
 
-  const todayDone = await isDayFullyLogged(SCHEDULE[idx].mode === 'strength' ? SCHEDULE[idx].label : (SCHEDULE[idx].extra || ''), toLocalDateStr(new Date())).catch(() => false);
-  const daysElapsedRatio = (idx + (todayDone ? 1 : 0)) / 7;
   const sessionsRatio = totalCount > 0 ? completedCount / totalCount : 0;
-
+  // Compare with sessions due, not elapsed calendar days or the whole week's denominator.
+  // A planned session is due after its day has passed; today's session is due only if already completed.
+  // Rest days are never counted. Completing future sessions can put the user ahead.
   let pacingText, pacingClass;
-  if(sessionsRatio >= daysElapsedRatio + 0.05){
+  if(completedCount > dueCount){
     pacingText = 'Före schema'; pacingClass = 'ahead';
-  } else if(sessionsRatio >= daysElapsedRatio - 0.12){
+  } else if(completedCount === dueCount){
     pacingText = 'I fas'; pacingClass = 'ontrack';
   } else {
     pacingText = 'Lite efter'; pacingClass = 'behind';
@@ -3123,7 +3127,7 @@ async function renderWeekProgress(){
   barFillEl.style.width = Math.min(100, Math.round(sessionsRatio * 100)) + '%';
   chipsEl.innerHTML = chips.join('');
   kmEl.textContent = `${kmDone.toFixed(1)} / ${kmTarget} km löpning denna vecka`;
-  window._weekStats = { completedCount, totalCount, pacingText, pacingClass, kmDone, kmTarget, sessionsRatio };
+  window._weekStats = { completedCount, dueCount, totalCount, pacingText, pacingClass, kmDone, kmTarget, sessionsRatio };
   try{ await renderDashboard(); }catch(err){ console.error('Dashboard kunde inte ritas:', err); }
 }
 
@@ -8044,7 +8048,7 @@ async function renderRecoveryAnalysis(){
 
 async function renderV230Dashboard(){
   const el=document.getElementById('dashWeek');if(!el)return;const m=await v230WeeklyMetrics(),ws=window._weekStats||{};const d=m.prevVolume>0?(m.volume-m.prevVolume)/m.prevVolume*100:null,pct=Math.min(100,Math.round((ws.sessionsRatio||0)*100));
-  el.innerHTML=`<div class="dash-row"><span>Schemapass</span><span><strong>${ws.completedCount||0}/${ws.totalCount||0}</strong> <span class="dash-tag ${ws.pacingClass||'ontrack'}">${ws.pacingText||'–'}</span></span></div><div class="dash-bar"><div style="width:${pct}%"></div></div><div class="metric-grid"><div class="metric-box"><div class="v">${m.strength}</div><div class="l">styrkepass</div></div><div class="metric-box"><div class="v">${m.runCount}</div><div class="l">löppass</div></div><div class="metric-box"><div class="v">${m.activities}</div><div class="l">aktiviteter</div></div><div class="metric-box"><div class="v">${m.days}</div><div class="l">träningsdagar</div></div></div><div class="dash-row" style="margin-top:9px;"><span>Styrkevolym <small class="dash-empty">(extern kg × reps)</small></span><span><strong>${Math.round(m.volume).toLocaleString('sv-SE')}</strong> kg${d!=null?` <span class="${d>=0?'dash-up':'dash-down'}">${d>=0?'+':''}${d.toFixed(0)} %</span>`:''}</span></div><div class="dash-row"><span>Löpning</span><span><strong>${m.runs.reduce((a,r)=>a+(Number(r.distance)||0),0).toFixed(1)}</strong> / ${ws.kmTarget||0} km</span></div><div class="dash-empty" style="font-size:11px;">Schemapass visar planuppfyllelse. Aktiviteter räknar faktiska styrke- och löppass. Volym jämförs med ${m.comparison} och använder samma definition i hela appen.</div>`;
+  el.innerHTML=`<div class="dash-row"><span>Schemapass</span><span><strong>${ws.completedCount||0}/${ws.totalCount||0}</strong> <span class="dash-tag ${ws.pacingClass||'ontrack'}">${ws.pacingText||'–'}</span></span></div><div class="dash-bar"><div style="width:${pct}%"></div></div><div class="metric-grid"><div class="metric-box"><div class="v">${m.strength}</div><div class="l">styrkepass</div></div><div class="metric-box"><div class="v">${m.runCount}</div><div class="l">löppass</div></div><div class="metric-box"><div class="v">${m.activities}</div><div class="l">aktiviteter</div></div><div class="metric-box"><div class="v">${m.days}</div><div class="l">träningsdagar</div></div></div><div class="dash-row" style="margin-top:9px;"><span>Styrkevolym <small class="dash-empty">(extern kg × reps)</small></span><span><strong>${Math.round(m.volume).toLocaleString('sv-SE')}</strong> kg${d!=null?` <span class="${d>=0?'dash-up':'dash-down'}">${d>=0?'+':''}${d.toFixed(0)} %</span>`:''}</span></div><div class="dash-row"><span>Löpning</span><span><strong>${m.runs.reduce((a,r)=>a+(Number(r.distance)||0),0).toFixed(1)}</strong> / ${ws.kmTarget||0} km</span></div><div class="dash-empty" style="font-size:11px;">Schemapass visar planuppfyllelse. Status jämför med pass som redan skulle vara klara; dagens ännu ej genomförda pass räknas inte som försenat. Aktiviteter räknar faktiska styrke- och löppass. Volym jämförs med ${m.comparison} och använder samma definition i hela appen.</div>`;
   await renderRecoveryAnalysis();
 }
 const _v230Dashboard=renderDashboard;renderDashboard=async function(){await _v230Dashboard.apply(this,arguments);try{await renderV230Dashboard();}catch(e){console.warn('v2.3 dashboard',e);}};
@@ -8420,7 +8424,7 @@ if(quickList){quickList.addEventListener('click',()=>setTimeout(tlUpdateNextExer
 })();
 </script>
 <script>
-// v3.3.0: transparent multi-signal coaching, never a medical readiness score.
+// v3.3.1: transparent multi-signal coaching, never a medical readiness score.
 async function renderCoachDecision(){
  const el=document.getElementById('coachDecisionContent');if(!el)return;
  const [entries,runs]=await Promise.all([loadAllEntries(),loadAllRuns()]);
@@ -8446,7 +8450,7 @@ async function renderCoachDecision(){
 }
 </script>
 <script>
-// v3.3.0: read-only local integrity checks. No remote claims and no data mutation.
+// v3.3.1: read-only local integrity checks. No remote claims and no data mutation.
 async function tlRunAppSelfTest(){
  const out=document.getElementById('appSelfTestResults');if(!out)return;
  out.textContent='Kontrollerar…';const findings=[];
