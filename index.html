@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="3.3.1">
-<meta name="app-version" content="3.3.1">
+<meta name="application-version" content="3.3.2">
+<meta name="app-version" content="3.3.2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1936,7 +1936,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 3.3.1</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 3.3.2</div>
     </div>
   </div>
 </div>
@@ -1967,7 +1967,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '3.3.1';
+const APP_VERSION = '3.3.2';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -3046,10 +3046,39 @@ async function renderCoachTips(){
   });
 }
 
+
+// v3.3.2: one-to-one matching of completed runs to planned run types across the same week.
+// Only explicitly typed runs are matched; unknown types never silently satisfy intervals.
+function normalizeRunKind(value){
+ const v=String(value||'').toLocaleLowerCase('sv-SE').trim();
+ if(/intervall|tempo|fartlek|tröskel|troskel/.test(v))return 'interval';
+ if(/lugn|distans|easy|återhämtning|aterhamtning/.test(v))return 'easy';
+ return null;
+}
+function matchWeeklyRunsToPlan(runs,monday,schedule=SCHEDULE){
+ const start=toLocalDateStr(monday),endDate=new Date(monday);endDate.setDate(monday.getDate()+6);
+ const end=toLocalDateStr(endDate);
+ const available=runs.map((r,index)=>({...r,_matchId:index})).filter(r=>r.date>=start&&r.date<=end&&normalizeRunKind(r.type));
+ const planned=[];
+ schedule.forEach((day,i)=>{if(day.mode==='run'||(day.mode==='strength'&&day.hasRun)){
+  const kind=normalizeRunKind(runInfoFor(day.name).type);
+  if(kind)planned.push({dayIndex:i,dayName:day.name,kind});
+ }});
+ // Prefer a same-day run, otherwise the closest date, then stable original index.
+ const used=new Set(),matches=new Map();
+ for(const slot of planned){const target=new Date(monday);target.setDate(monday.getDate()+slot.dayIndex);const targetDate=toLocalDateStr(target);
+  const candidates=available.filter(r=>!used.has(r._matchId)&&normalizeRunKind(r.type)===slot.kind);
+  candidates.sort((a,b)=>{const dist=r=>Math.abs((new Date(r.date+'T12:00:00')-new Date(targetDate+'T12:00:00'))/86400000);return dist(a)-dist(b)||a._matchId-b._matchId;});
+  if(candidates.length){used.add(candidates[0]._matchId);matches.set(slot.dayIndex,candidates[0]);}
+ }
+ return matches;
+}
+
 async function renderWeekProgress(){
   const monday = getMondayOfCurrentWeek();
   const idx = todayIndex();
   const runs = await loadAllRuns();
+  const matchedRuns=matchWeeklyRunsToPlan(runs,monday);
 
   let dueCount = 0;
   let completedCount = 0;
@@ -3069,7 +3098,7 @@ async function renderWeekProgress(){
         done = await isDayFullyLogged(day.label, dateStr);
         chips.push(`<span class="week-chip${done ? ' done' : ''}">${done ? '✓ ' : ''}${day.label}</span>`);
       } else if(day.mode === 'run'){
-        done = runs.some(r => r.date === dateStr);
+        done = matchedRuns.has(i);
         chips.push(`<span class="week-chip${done ? ' done' : ''}">${done ? '✓ ' : ''}${runInfoFor(day.name).type}</span>`);
       }
       if(i < idx || (i === idx && done)) dueCount++;
@@ -3078,7 +3107,7 @@ async function renderWeekProgress(){
 
     if(day.mode === 'strength' && day.hasRun){
       totalCount++;
-      const runDone = runs.some(r => r.date === dateStr);
+      const runDone = matchedRuns.has(i);
       chips.push(`<span class="week-chip${runDone ? ' done' : ''}">${runDone ? '✓ ' : ''}${runInfoFor(day.name).type}</span>`);
       if(i < idx || (i === idx && runDone)) dueCount++;
       if(runDone) completedCount++;
@@ -3101,6 +3130,7 @@ async function renderWeekProgress(){
   const kmDone = thisWeekRuns.reduce((s,r) => s + r.distance, 0);
   const kmTarget = weeklyTargetKm();
 
+  // Completion of a future scheduled run counts as done, not as an overdue obligation.
   const sessionsRatio = totalCount > 0 ? completedCount / totalCount : 0;
   // Compare with sessions due, not elapsed calendar days or the whole week's denominator.
   // A planned session is due after its day has passed; today's session is due only if already completed.
@@ -8424,7 +8454,7 @@ if(quickList){quickList.addEventListener('click',()=>setTimeout(tlUpdateNextExer
 })();
 </script>
 <script>
-// v3.3.1: transparent multi-signal coaching, never a medical readiness score.
+// v3.3.2: transparent multi-signal coaching, never a medical readiness score.
 async function renderCoachDecision(){
  const el=document.getElementById('coachDecisionContent');if(!el)return;
  const [entries,runs]=await Promise.all([loadAllEntries(),loadAllRuns()]);
@@ -8450,7 +8480,7 @@ async function renderCoachDecision(){
 }
 </script>
 <script>
-// v3.3.1: read-only local integrity checks. No remote claims and no data mutation.
+// v3.3.2: read-only local integrity checks. No remote claims and no data mutation.
 async function tlRunAppSelfTest(){
  const out=document.getElementById('appSelfTestResults');if(!out)return;
  out.textContent='Kontrollerar…';const findings=[];
