@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="3.4.0">
-<meta name="app-version" content="3.4.0">
+<meta name="application-version" content="3.5.0">
+<meta name="app-version" content="3.5.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1457,6 +1457,10 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 .nutrition-date-label,.nutrition-card label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}.nutrition-date,.nutrition-card select,.nutrition-card input{box-sizing:border-box;width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-size:16px}
 .nutrition-question{border:0;border-bottom:1px solid var(--line);margin:0;padding:15px 0}.nutrition-question legend{font-size:13px;font-weight:750;padding:0}.nutrition-choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.nutrition-choices button{background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 13px;min-width:43px;font-size:13px}.nutrition-choices button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:800}
 #nutritionSave,#nutritionSaveMeasure{width:100%;margin-top:14px}.nutrition-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.nutrition-metrics>div{background:var(--panel-2);padding:10px;border-radius:10px}.nutrition-metrics strong{font-size:20px;display:block}.nutrition-metrics small{font-size:10px;color:var(--muted)}.nutrition-footnote{font-size:11px;color:var(--muted);line-height:1.5;padding:8px 4px 24px}#nutritionStatus{font-size:12px;margin-top:10px;color:var(--muted)}
+
+.nutrition-coach-card{padding:15px!important;margin-bottom:12px;border-radius:15px!important}.nutrition-coach-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.nutrition-coach-head h3{font-size:17px;margin:5px 0}.nutrition-coach-open{background:var(--panel-2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px;font-size:12px;font-weight:700}
+.nutrition-coach-insight{padding:12px 0;border-bottom:1px solid var(--line)}.nutrition-coach-insight strong{font-size:13px}.nutrition-coach-insight p{font-size:12px;line-height:1.5;color:var(--muted);margin:5px 0}.nutrition-coach-insight details{font-size:11px;color:var(--muted)}.nutrition-coach-insight summary{cursor:pointer}.nutrition-coach-card>div>small{font-size:10px;color:var(--muted)}
+.nutrition-focus{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel-2);padding:14px;border-radius:12px;margin:12px 0}.nutrition-focus strong{font-size:14px}.nutrition-focus p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 0}
 </style>
 </head>
 <body>
@@ -1700,7 +1704,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
     <div class="v3-goals-intro"><div><span class="v3-eyebrow">DINA MÅL</span><h3>Vad vill du utveckla?</h3><p>Välj ett antal <strong>direkta arbetsset per vecka</strong> som riktvärde för varje muskelgrupp. Exempel: skriver du 12 för bröst jämförs målet med dina registrerade bröstset. Lämna tomt om du inte vill sätta mål.</p></div><button type="button" id="v3GoalsToggle" class="v3-action" aria-expanded="false">Sätt mål</button></div><div id="v3GoalsDetails" hidden><div class="card coach-goal-card"><span class="app-eyebrow">VECKOMÅL</span><h3>Volym per muskelgrupp</h3><p>Ange antal set per vecka. Siffrorna sparas automatiskt när du ändrar ett fält och jämförs med senaste fyra veckornas genomsnitt. Inga pass ändras.</p><div id="coachVolumeTargets"></div></div>
 </div><div class="v3-coach-section"><button type="button" class="v3-expand" data-v3-toggle="v3GarminDetails" aria-expanded="false"><span><b>Återhämtning</b><small>Sömn och vilopuls från Garmin</small></span><span>⌄</span></button><div id="v3GarminDetails" hidden><div class="card coach-garmin-card"><span class="app-eyebrow">GARMIN & ÅTERHÄMTNING</span><h3>Sömn och vilopuls</h3><div id="coachGarminSignals">Laddar…</div></div>
 </div></div><div class="v3-coach-section"><button type="button" class="v3-expand" data-v3-toggle="v3BlockDetails" aria-expanded="false"><span><b>Träningsblock</b><small>Jämför prioriterade övningar</small></span><span>⌄</span></button><div id="v3BlockDetails" hidden><div class="card coach-block-compare"><span class="app-eyebrow">BLOCKJÄMFÖRELSE</span><h3>Prestation i prioriterade pressar</h3><div id="coachBlockComparison">Laddar…</div></div>
-</div></div><div class="card" id="coachDecisionCard"><span class="v3-eyebrow">BESLUTSSTÖD</span><h3>Behålla eller justera?</h3><div id="coachDecisionContent">Laddar bedömning…</div></div><div class="v3-coach-section v3-coach-more"><span class="v3-eyebrow">MER ANALYS</span></div><div class="card" id="coachCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Din träningscoach · veckorapport</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Regelbaserade råd från din egen träningshistorik. Förslag ändrar aldrig programmet automatiskt.</div><div id="coachInsights" style="margin-top:12px">Laddar…</div></div></div>
+</div></div><div class="card nutrition-coach-card" id="nutritionCoachCard"><div class="nutrition-coach-head"><div><span class="v3-eyebrow">KOST + TRÄNING</span><h3>Din kostcoach</h3></div><button type="button" class="nutrition-coach-open" id="nutritionCoachOpen">Öppna kost</button></div><div id="nutritionCoachInsights">Samlar underlag…</div></div><div class="card" id="coachDecisionCard"><span class="v3-eyebrow">BESLUTSSTÖD</span><h3>Behålla eller justera?</h3><div id="coachDecisionContent">Laddar bedömning…</div></div><div class="v3-coach-section v3-coach-more"><span class="v3-eyebrow">MER ANALYS</span></div><div class="card" id="coachCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Din träningscoach · veckorapport</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Regelbaserade råd från din egen träningshistorik. Förslag ändrar aldrig programmet automatiskt.</div><div id="coachInsights" style="margin-top:12px">Laddar…</div></div></div>
     <div class="card" id="performanceRunningCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Benprogression och löpning · 8 veckor</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Jämför två fyraveckorsperioder. Samvariation är inte ett bevis på att löpning orsakar en prestationsförändring.</div><div id="performanceRunningInsights" style="margin-top:10px"><div class="empty">Laddar…</div></div></div></div>
     <div class="card" id="recoveryInsightsCard"><button type="button" class="stats-section-toggle" aria-expanded="false"><h2>Återhämtning · styrka och löpning</h2><span class="stats-chevron" aria-hidden="true">⌄</span></button><div class="stats-section-body" hidden><div class="chart-note">Beskrivande indikatorer, inte medicinska bedömningar. Löpningen behöver inte minskas automatiskt.</div><div id="recoveryInsights" style="margin-top:10px"><div class="empty">Laddar…</div></div></div></div>
   </div>
@@ -1837,6 +1841,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div id="nutritionQuestions"></div>
       <button class="btn" type="button" id="nutritionSave">Spara dagens check</button><div id="nutritionStatus" role="status" aria-live="polite"></div>
     </div>
+    <div class="nutrition-focus" id="nutritionFocus" aria-live="polite"></div>
     <div class="card nutrition-card"><h3>Din senaste vecka</h3><div id="nutritionSummary">Laddar…</div></div>
     <div class="card nutrition-card"><h3>Frivillig uppföljning</h3><p>Hur sitter kläderna och hur går träningen? Du behöver inte väga dig eller mäta midjan.</p><label for="nutritionFit">Kläderna sitter</label><select id="nutritionFit"><option value="">Välj om du vill</option><option value="lösare">Lite lösare</option><option value="samma">Ungefär som vanligt</option><option value="tightare">Lite tajtare</option></select><label for="nutritionWaist">Midjemått (cm, frivilligt)</label><input type="number" id="nutritionWaist" min="40" max="200" step="0.5" inputmode="decimal" placeholder="Lämna tomt"><button class="btn secondary" type="button" id="nutritionSaveMeasure">Spara uppföljning</button></div>
     <div class="nutrition-footnote">Kostchecken mäter vanor, inte kaloriintag eller exakt proteinmängd. Kost och träningsdata sparas separat men ingår i nya backuper.</div>
@@ -1957,7 +1962,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 3.4.0</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 3.5.0</div>
     </div>
   </div>
 </div>
@@ -1988,7 +1993,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '3.4.0';
+const APP_VERSION = '3.5.0';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -3845,7 +3850,7 @@ function goToMode(mode){
   if(mode === 'home'){ renderDashboard(); renderHomeDraft(); }
   else if(mode === 'run') renderRunHistory();
   else if(mode === 'stats') renderAllStats();
-  else if(mode === 'coach') Promise.all([renderCoachInsights(),renderRecoveryInsights(),renderPerformanceRunningInsights()]).catch(e=>console.error('Coach:',e));
+  else if(mode === 'coach') Promise.all([renderCoachInsights(),renderRecoveryInsights(),renderPerformanceRunningInsights(),renderNutritionCoach()]).catch(e=>console.error('Coach:',e));
   else if(mode === 'nutrition') renderNutrition().catch(console.error);
   else if(mode === 'library') renderLibrary();
   else if(mode === 'settings'){ renderCategoryManager(); renderPhases(); }
@@ -8542,11 +8547,12 @@ const NUTRITION_FIELDS=[
  {key:'vegetables',label:'Frukt och grönsaker',options:['Lite','Lagom','Mycket']},
  {key:'hunger',label:'Hunger under dagen',options:['Låg','Lagom','Hög']},
  {key:'energy',label:'Energinivå',options:['1','2','3','4','5']},
- {key:'balance',label:'Hur balanserad var kosten?',options:['Mindre bra','Bra','Mycket bra']}
+ {key:'snacks',label:'Sötsaker, snacks eller alkohol',options:['Lite','Normalt','Mer än vanligt']}
 ];
 function validateNutritionEntry(item){
  if(!item||!/^\d{4}-\d{2}-\d{2}$/.test(item.date))return null;
  const out={date:item.date};for(const f of NUTRITION_FIELDS){const value=String(item[f.key]||'');if(value&&f.options.includes(value))out[f.key]=value;}
+ if(['Mindre bra','Bra','Mycket bra'].includes(item.balance))out.balance=item.balance;
  if(['lösare','samma','tightare'].includes(item.fit))out.fit=item.fit;
  const w=Number(item.waist);if(item.waist!==undefined&&item.waist!==''&&Number.isFinite(w)&&w>=40&&w<=200)out.waist=w;
  return out;
@@ -8566,7 +8572,7 @@ async function renderNutrition(){
  document.getElementById('nutritionWaist').value=existing.waist??'';
  const now=new Date(dateInput.value+'T12:00:00'),start=new Date(now);start.setDate(now.getDate()-6);
  const week=entries.filter(e=>e.date>=toLocalDateStr(start)&&e.date<=dateInput.value);
- const complete=week.filter(e=>NUTRITION_FIELDS.every(f=>e[f.key]));
+ const complete=week.filter(e=>NUTRITION_FIELDS.every(f=>e[f.key]||(f.key==='snacks'&&e.balance)));
  const protein=complete.filter(e=>['3','4+'].includes(e.protein)).length;
  const energy=complete.filter(e=>e.energy).map(e=>Number(e.energy));
  const avg=energy.length?(energy.reduce((a,b)=>a+b,0)/energy.length).toFixed(1):'–';
@@ -8589,6 +8595,48 @@ async function saveNutrition(measureOnly=false){
 }
 document.getElementById('nutritionSave')?.addEventListener('click',()=>saveNutrition().catch(e=>{document.getElementById('nutritionStatus').textContent='Kunde inte spara. Kontrollera lagringen.';}));
 document.getElementById('nutritionSaveMeasure')?.addEventListener('click',()=>saveNutrition(true).catch(console.error));
+</script>
+<script>
+// v3.5.0: integrated nutrition coaching; no calorie estimates or medical claims.
+function nutritionRollingStats(entries,days=14){
+ const today=new Date(todayStr()+'T12:00:00');const cutoff=new Date(today);cutoff.setDate(today.getDate()-(days-1));
+ const recent=entries.filter(e=>e.date>=toLocalDateStr(cutoff)&&e.date<=todayStr());
+ const answered=recent.filter(e=>NUTRITION_FIELDS.every(f=>e[f.key]||(f.key==='snacks'&&e.balance)));
+ const proteinDays=answered.filter(e=>['3','4+'].includes(e.protein)).length;
+ const energy=answered.map(e=>Number(e.energy)).filter(x=>Number.isFinite(x)&&x>=1&&x<=5);
+ const lowEnergy=energy.filter(x=>x<=2).length;
+ const highHunger=answered.filter(e=>e.hunger==='Hög').length;
+ const highSnacks=answered.filter(e=>e.snacks==='Mer än vanligt').length;
+ const avgEnergy=energy.length?energy.reduce((a,b)=>a+b,0)/energy.length:null;
+ return {recent,answered,proteinDays,lowEnergy,highHunger,highSnacks,avgEnergy};
+}
+async function nutritionCoachModel(){
+ const [entries,strength,runs]=await Promise.all([loadNutritionEntries(),loadAllEntries(),loadAllRuns()]);
+ const st=nutritionRollingStats(entries),count=st.answered.length;
+ const today=new Date(todayStr()+'T12:00:00'),cutoff=new Date(today);cutoff.setDate(today.getDate()-13);
+ const recentTraining=strength.filter(e=>e.date>=toLocalDateStr(cutoff)&&e.date<=todayStr());
+ const recentRuns=runs.filter(e=>e.date>=toLocalDateStr(cutoff)&&e.date<=todayStr());
+ const activeDays=new Set([...recentTraining,...recentRuns].map(e=>e.date)).size;
+ const observations=[];
+ if(count<5)observations.push({title:'Samla lite mer underlag',text:`Du har ${count} fullständiga kostcheckar under de senaste 14 dagarna. Registrera minst fem innan vi bedömer vanorna.`,basis:`${count}/14 dagar med fem svar.`});
+ else {
+  if(st.proteinDays/count<.6)observations.push({title:'Se över proteinfördelningen',text:'Du rapporterar färre än tre proteinrika måltider de flesta registrerade dagar. Se om du kan lägga till en tydlig proteinkälla vid en måltid.',basis:`${st.proteinDays} av ${count} dagar med minst tre proteinrika måltider. Antalet säger inte hur många gram protein du fått.`});
+  if(st.lowEnergy/count>=.4)observations.push({title:'Bevaka energi runt träningen',text:activeDays>=5?'Du rapporterar låg energi samtidigt som du tränar regelbundet. Se över om måltiderna kring träningspassen räcker.':'Du rapporterar låg energi flera dagar. Se över regelbundna måltider och återhämtning.',basis:`${st.lowEnergy} av ${count} dagar med energi 1–2/5; ${activeDays} dagar med registrerad träning senaste 14 dagarna.`});
+  if(st.highHunger/count>=.5)observations.push({title:'Hög hunger återkommer',text:'Ett stort energiunderskott kan göra det svårare att prestera. Kontrollera mättnad och måltidsfördelning innan du begränsar maten ytterligare.',basis:`${st.highHunger} av ${count} dagar med hög hunger.`});
+  if(st.highSnacks/count>=.5)observations.push({title:'Se över snacksrutinen',text:'Snacks eller alkohol rapporteras oftare än vanligt. Fundera på om det påverkar dina vanor, utan att värdera enskilda dagar.',basis:`${st.highSnacks} av ${count} dagar med mer än vanligt.`});
+  if(!observations.length)observations.push({title:'Fortsätt med dina nuvarande vanor',text:'Kostcheckarna ger ingen tydlig signal som motiverar en förändring just nu. Följ styrka, energi och eventuella kroppsmått över tid.',basis:`${count} registrerade dagar; ${st.proteinDays} med minst tre proteinrika måltider; energi ${st.avgEnergy?.toFixed(1)||'–'}/5.`});
+ }
+ const measures=st.recent.filter(e=>Number.isFinite(e.waist)).sort((a,b)=>a.date.localeCompare(b.date));
+ if(measures.length>=2&&measures[0].date!==measures[measures.length-1].date){const change=measures[measures.length-1].waist-measures[0].waist;observations.push({title:'Midjemått registrerat',text:`Skillnaden mellan första och senaste registreringen är ${change>0?'+':''}${change.toFixed(1)} cm. Följ trenden över flera veckor, med liknande mätförhållanden.`,basis:`${measures[0].date} till ${measures[measures.length-1].date}. Midjemått ensamt mäter inte fettmassa.`});}
+ return {observations:observations.slice(0,3),stats:st,activeDays};
+}
+async function renderNutritionCoach(){
+ const el=document.getElementById('nutritionCoachInsights');if(!el)return;
+ try{const m=await nutritionCoachModel();el.innerHTML=m.observations.map((o,i)=>`<div class="nutrition-coach-insight"><strong>${nutritionEsc(o.title)}</strong><p>${nutritionEsc(o.text)}</p><details><summary>Visa underlag</summary><small>${nutritionEsc(o.basis)}</small></details></div>`).join('')+'<small>Coachen ger högst tre observationer. Inga säkra slutsatser om fettförlust eller muskeltillväxt dras från kostcheckarna.</small>';}catch(e){el.textContent='Kostanalysen kunde inte läsas just nu.';}
+}
+document.getElementById('nutritionCoachOpen')?.addEventListener('click',()=>goToMode('nutrition'));
+const _nutritionRenderOriginal=renderNutrition;
+renderNutrition=async function(){await _nutritionRenderOriginal.apply(this,arguments);const focus=document.getElementById('nutritionFocus');if(!focus)return;const m=await nutritionCoachModel();const first=m.observations[0];focus.innerHTML=`<strong>${nutritionEsc(first.title)}</strong><p>${nutritionEsc(first.text)}</p>`;};
 </script>
 </body>
 </html>
