@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="sv">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="3.5.0">
-<meta name="app-version" content="3.5.0">
+<meta name="application-version" content="4.0.0">
+<meta name="app-version" content="4.0.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1461,6 +1461,21 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 .nutrition-coach-card{padding:15px!important;margin-bottom:12px;border-radius:15px!important}.nutrition-coach-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.nutrition-coach-head h3{font-size:17px;margin:5px 0}.nutrition-coach-open{background:var(--panel-2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px;font-size:12px;font-weight:700}
 .nutrition-coach-insight{padding:12px 0;border-bottom:1px solid var(--line)}.nutrition-coach-insight strong{font-size:13px}.nutrition-coach-insight p{font-size:12px;line-height:1.5;color:var(--muted);margin:5px 0}.nutrition-coach-insight details{font-size:11px;color:var(--muted)}.nutrition-coach-insight summary{cursor:pointer}.nutrition-coach-card>div>small{font-size:10px;color:var(--muted)}
 .nutrition-focus{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel-2);padding:14px;border-radius:12px;margin:12px 0}.nutrition-focus strong{font-size:14px}.nutrition-focus p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 0}
+
+
+/* v4.0.0: meal-based nutrition tracking integrated with training */
+.nutrition-home-card{padding:14px 15px!important;margin-bottom:12px;border-left:3px solid var(--good)}
+.nutrition-home-head,.nutrition-home-row,.nutrition-log-head,.nutrition-template-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.nutrition-home-head h3{font-size:17px;margin:3px 0}.nutrition-home-head button{background:var(--panel-2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:8px 10px;font-size:11px;font-weight:700}
+.nutrition-home-row{margin-top:10px}.nutrition-home-row strong{font-size:22px}.nutrition-home-row small{color:var(--muted);display:block;margin-top:2px}.nutrition-home-progress{height:7px;background:var(--panel-2);border-radius:99px;overflow:hidden;margin-top:9px}.nutrition-home-progress span{display:block;height:100%;background:var(--good);border-radius:inherit}
+.nutrition-training-link{padding:12px;margin:12px 0;border-radius:11px;background:var(--panel-2);border:1px solid var(--line);font-size:12px;line-height:1.5}.nutrition-training-link strong{color:var(--text)}.nutrition-activity-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.nutrition-activity-chip{font-size:10px;font-weight:800;padding:4px 8px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}.nutrition-activity-chip.strength{color:var(--accent)}.nutrition-activity-chip.run{color:var(--run)}.nutrition-activity-chip.rest{color:var(--muted)}
+.nutrition-kcal-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:13px 0 10px}.nutrition-kcal-hero strong{font:700 35px/1 'Barlow Condensed',sans-serif}.nutrition-kcal-hero small{color:var(--muted)}.nutrition-remaining{text-align:right}.nutrition-remaining b{font-size:18px;display:block;color:var(--good)}
+.nutrition-progress{height:9px;background:var(--panel-2);border-radius:99px;overflow:hidden}.nutrition-progress>span{height:100%;display:block;border-radius:inherit;background:var(--good);transition:width .2s}.nutrition-progress.over>span{background:#e8a33d}.nutrition-macro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}.nutrition-macro{background:var(--panel-2);padding:10px;border-radius:10px}.nutrition-macro strong{display:block;font-size:16px}.nutrition-macro small{font-size:10px;color:var(--muted)}.nutrition-macro .nutrition-progress{height:4px;margin-top:7px}.nutrition-macro.protein .nutrition-progress span{background:var(--accent)}.nutrition-macro.carbs .nutrition-progress span{background:var(--run)}.nutrition-macro.fat .nutrition-progress span{background:var(--stats)}
+.nutrition-add-grid,.nutrition-custom-grid,.nutrition-target-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.nutrition-meal-preview{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--panel-2);font-size:12px;color:var(--muted);line-height:1.45}.nutrition-meal-preview strong{color:var(--text)}#nutritionLogStatus,#nutritionTemplateStatus,#nutritionTargetStatus{font-size:12px;color:var(--muted);margin-top:8px;min-height:16px}
+.nutrition-log-item{padding:12px 0;border-bottom:1px solid var(--line)}.nutrition-log-item:last-child{border-bottom:0}.nutrition-log-head strong{font-size:13px}.nutrition-log-head small{color:var(--muted);font-size:10px}.nutrition-log-macros{font-size:11px;color:var(--muted);margin-top:5px}.nutrition-log-actions{display:flex;gap:5px;align-items:center;margin-top:8px}.nutrition-log-actions button{width:auto;margin:0;min-height:30px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);border-radius:8px;padding:4px 9px}.nutrition-log-actions .nutrition-delete{margin-left:auto;color:#ff8f8f}.nutrition-estimated{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#e8a33d}
+.nutrition-details>summary{cursor:pointer;font-size:14px;font-weight:800;list-style:none;display:flex;justify-content:space-between;align-items:center}.nutrition-details>summary::-webkit-details-marker{display:none}.nutrition-details>summary:after{content:'⌄';color:var(--muted)}.nutrition-details[open]>summary:after{transform:rotate(180deg)}.nutrition-details[open]>summary{margin-bottom:12px}.nutrition-template-item{padding:10px 0;border-bottom:1px solid var(--line)}.nutrition-template-item:last-child{border-bottom:0}.nutrition-template-head strong{font-size:12px}.nutrition-template-item small{font-size:10px;color:var(--muted);display:block;margin-top:4px}.nutrition-template-head button{width:auto;margin:0;border:0;background:none;color:#ff8f8f;padding:4px;font-size:11px}.nutrition-template-form{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.nutrition-template-form h4{margin:0 0 8px}.nutrition-check-label{display:flex!important;align-items:center;gap:7px}.nutrition-check-label input{width:auto!important}
+.nutrition-week-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.nutrition-week-kpis>div{background:var(--panel-2);padding:10px;border-radius:10px}.nutrition-week-kpis strong{font-size:18px;display:block}.nutrition-week-kpis small{font-size:9px;color:var(--muted)}.nutrition-week-bars{display:flex;gap:5px;align-items:flex-end;height:92px;margin-top:15px;padding-top:8px;border-bottom:1px solid var(--line)}.nutrition-week-day{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}.nutrition-week-bar-wrap{height:62px;display:flex;align-items:flex-end;justify-content:center}.nutrition-week-bar{display:block;width:70%;min-height:2px;background:var(--good);border-radius:4px 4px 0 0}.nutrition-week-bar.over{background:#e8a33d}.nutrition-week-day small{font-size:9px;color:var(--muted)}.nutrition-week-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:390px){.nutrition-macro-grid{grid-template-columns:1fr}.nutrition-week-kpis{grid-template-columns:1fr 1fr}.nutrition-add-grid,.nutrition-target-grid{grid-template-columns:1fr}.nutrition-custom-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1506,6 +1521,10 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
   <div class="view active" id="homeView">
   <div class="home-greeting" id="homeGreeting">God eftermiddag</div>
   <div class="home-draft" id="homeDraft" style="display:none;"></div>
+  <div class="card nutrition-home-card" id="homeNutritionCard">
+    <div class="nutrition-home-head"><div><span class="v3-eyebrow">KOST + AKTIVITET</span><h3>Dagens energi</h3></div><button type="button" id="homeNutritionOpen">Öppna kost</button></div>
+    <div id="homeNutritionSummary">Laddar dagens kost…</div>
+  </div>
   <div class="card" id="todayCard">
     <div class="today-banner-inner" id="todayBanner">
       <div>
@@ -1827,7 +1846,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
   <!-- MORE VIEW -->
   <div class="view" id="moreView">
     <div class="card"><h2>Mer</h2><div class="more-grid">
-      <button class="more-link" id="moreNutritionBtn" type="button"><span>◉</span><strong>Kost</strong><small>30 sekunders daglig check och veckotrender</small></button>
+      <button class="more-link" id="moreNutritionBtn" type="button"><span>◉</span><strong>Kost</strong><small>Måltider, kalorier, makron och träningskoppling</small></button>
       <button class="more-link" id="moreLibraryBtn"><span>📚</span><strong>Övningsbibliotek</strong><small>Nästan 100 övningar · filter, teknik och egna övningar</small></button>
       <button class="more-link" id="moreSettingsBtn"><span>⚙️</span><strong>Inställningar</strong><small>Program, kategorier, faser och backup</small></button>
     </div></div>
@@ -1835,16 +1854,84 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 
   <!-- NUTRITION VIEW -->
   <div class="view" id="nutritionView">
-    <div class="nutrition-intro"><span>KOST & ÅTERHÄMTNING</span><h2>Ät för dina mål</h2><p>En snabb check utan att väga mat eller räkna kalorier. Dina svar är observationer, inte exakta näringsvärden.</p></div>
-    <div class="card nutrition-card"><div class="nutrition-card-title"><h3>Dagens kostcheck</h3><span>ca 30 sek</span></div>
+    <div class="nutrition-intro"><span>KOST + TRÄNING</span><h2>Bränsle för dagens aktivitet</h2><p>Registrera med sparade måltider, följ kalorier och makron och se hur dagens träningsbelastning påverkar riktvärdet.</p></div>
+
+    <div class="card nutrition-card nutrition-day-card">
+      <div class="nutrition-card-title"><h3>Dagens översikt</h3><span id="nutritionActivityBadge">Automatisk</span></div>
       <label class="nutrition-date-label" for="nutritionDate">Datum</label><input type="date" id="nutritionDate" class="nutrition-date">
-      <div id="nutritionQuestions"></div>
-      <button class="btn" type="button" id="nutritionSave">Spara dagens check</button><div id="nutritionStatus" role="status" aria-live="polite"></div>
+      <div id="nutritionTrainingLink" class="nutrition-training-link">Läser träningsloggen…</div>
+      <div id="nutritionMacroSummary" aria-live="polite"></div>
     </div>
+
+    <div class="card nutrition-card">
+      <div class="nutrition-card-title"><h3>Snabbregistrera</h3><span>Sparade måltider</span></div>
+      <label for="nutritionMealSelect">Måltid</label><select id="nutritionMealSelect"></select>
+      <div id="nutritionMealPreview" class="nutrition-meal-preview"></div>
+      <div class="nutrition-add-grid">
+        <div><label for="nutritionMealType">Tillfälle</label><select id="nutritionMealType"><option>Frukost</option><option>Lunch</option><option>Middag</option><option>Mellanmål</option><option>Efter träning</option><option>Övrigt</option></select></div>
+        <div><label for="nutritionPortions">Portioner</label><input type="number" id="nutritionPortions" value="1" min="0.25" max="10" step="0.25" inputmode="decimal"></div>
+      </div>
+      <button class="btn" type="button" id="nutritionAddMeal">Lägg till i dagen</button><div id="nutritionLogStatus" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="card nutrition-card">
+      <div class="nutrition-card-title"><h3>Dagens måltider</h3><span id="nutritionMealCount">0 poster</span></div>
+      <div id="nutritionDayLog"></div>
+    </div>
+
+    <div class="card nutrition-card">
+      <details class="nutrition-details" id="nutritionTemplatesDetails"><summary>Sparade standardmåltider</summary>
+        <p>De fem startmåltiderna bygger på dina tidigare uppskattningar. Värden märkta ”uppskattat” kan du ändra genom att spara en egen mer exakt variant.</p>
+        <div id="nutritionTemplateList"></div>
+        <div class="nutrition-template-form">
+          <h4>Spara egen måltid</h4>
+          <label for="nutritionCustomName">Namn</label><input id="nutritionCustomName" placeholder="t.ex. Kyckling, ris och keso">
+          <div class="nutrition-custom-grid">
+            <div><label for="nutritionCustomKcal">kcal</label><input id="nutritionCustomKcal" type="number" min="0" step="1" inputmode="numeric"></div>
+            <div><label for="nutritionCustomProtein">Protein (g)</label><input id="nutritionCustomProtein" type="number" min="0" step="0.1" inputmode="decimal"></div>
+            <div><label for="nutritionCustomCarbs">Kolhydrater (g)</label><input id="nutritionCustomCarbs" type="number" min="0" step="0.1" inputmode="decimal"></div>
+            <div><label for="nutritionCustomFat">Fett (g)</label><input id="nutritionCustomFat" type="number" min="0" step="0.1" inputmode="decimal"></div>
+            <div><label for="nutritionCustomFiber">Fibrer (g)</label><input id="nutritionCustomFiber" type="number" min="0" step="0.1" inputmode="decimal"></div>
+          </div>
+          <label class="nutrition-check-label"><input type="checkbox" id="nutritionCustomEstimated"> Värdena är uppskattade</label>
+          <button class="btn secondary" type="button" id="nutritionSaveTemplate">Spara som standardmåltid</button><div id="nutritionTemplateStatus" role="status"></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card nutrition-card">
+      <div class="nutrition-card-title"><h3>7 dagars uppföljning</h3><span>Kost + träning</span></div>
+      <div id="nutritionWeekSummary">Laddar…</div>
+    </div>
+
     <div class="nutrition-focus" id="nutritionFocus" aria-live="polite"></div>
-    <div class="card nutrition-card"><h3>Din senaste vecka</h3><div id="nutritionSummary">Laddar…</div></div>
-    <div class="card nutrition-card"><h3>Frivillig uppföljning</h3><p>Hur sitter kläderna och hur går träningen? Du behöver inte väga dig eller mäta midjan.</p><label for="nutritionFit">Kläderna sitter</label><select id="nutritionFit"><option value="">Välj om du vill</option><option value="lösare">Lite lösare</option><option value="samma">Ungefär som vanligt</option><option value="tightare">Lite tajtare</option></select><label for="nutritionWaist">Midjemått (cm, frivilligt)</label><input type="number" id="nutritionWaist" min="40" max="200" step="0.5" inputmode="decimal" placeholder="Lämna tomt"><button class="btn secondary" type="button" id="nutritionSaveMeasure">Spara uppföljning</button></div>
-    <div class="nutrition-footnote">Kostchecken mäter vanor, inte kaloriintag eller exakt proteinmängd. Kost och träningsdata sparas separat men ingår i nya backuper.</div>
+
+    <div class="card nutrition-card">
+      <details class="nutrition-details"><summary>Daglig kostcheck · vanor och energi</summary>
+        <p>Behåll den snabba vanekollen som komplement till kalorier och makron.</p>
+        <div id="nutritionQuestions"></div>
+        <button class="btn" type="button" id="nutritionSave">Spara dagens check</button><div id="nutritionStatus" role="status" aria-live="polite"></div>
+      </details>
+    </div>
+
+    <div class="card nutrition-card"><h3>Vanor senaste veckan</h3><div id="nutritionSummary">Laddar…</div></div>
+    <div class="card nutrition-card"><h3>Kropp och målsättning</h3><p>Midjemått och hur kläderna sitter ger sammanhang till kost och prestation. Mät under liknande förhållanden.</p><label for="nutritionFit">Kläderna sitter</label><select id="nutritionFit"><option value="">Välj om du vill</option><option value="lösare">Lite lösare</option><option value="samma">Ungefär som vanligt</option><option value="tightare">Lite tajtare</option></select><label for="nutritionWaist">Midjemått (cm, frivilligt)</label><input type="number" id="nutritionWaist" min="40" max="200" step="0.5" inputmode="decimal" placeholder="Lämna tomt"><button class="btn secondary" type="button" id="nutritionSaveMeasure">Spara uppföljning</button></div>
+
+    <div class="card nutrition-card">
+      <details class="nutrition-details"><summary>Riktvärden och aktivitetsnivåer</summary>
+        <p>Startvärden för Johan. De är arbetsvärden, inte uppmätt energiförbrukning. Justera efter vikt-, midje- och prestationstrend över flera veckor.</p>
+        <div class="nutrition-target-grid">
+          <div><label for="nutritionTargetRest">Vilodag (kcal)</label><input id="nutritionTargetRest" type="number" min="1200" max="5000" step="25"></div>
+          <div><label for="nutritionTargetStrength">Styrka (kcal)</label><input id="nutritionTargetStrength" type="number" min="1200" max="5000" step="25"></div>
+          <div><label for="nutritionTargetRun">Löpning (kcal)</label><input id="nutritionTargetRun" type="number" min="1200" max="5000" step="25"></div>
+          <div><label for="nutritionTargetBoth">Styrka + löpning (kcal)</label><input id="nutritionTargetBoth" type="number" min="1200" max="5000" step="25"></div>
+          <div><label for="nutritionTargetProtein">Protein (g)</label><input id="nutritionTargetProtein" type="number" min="50" max="300" step="5"></div>
+          <div><label for="nutritionTargetFat">Fett (g)</label><input id="nutritionTargetFat" type="number" min="30" max="200" step="5"></div>
+        </div>
+        <button class="btn secondary" type="button" id="nutritionSaveTargets">Spara riktvärden</button><div id="nutritionTargetStatus" role="status"></div>
+      </details>
+    </div>
+    <div class="nutrition-footnote">Exakta värden kräver vägda portioner och produktetiketter. Uppskattningar visas som uppskattningar. Måltidslogg, standardmåltider och riktvärden ingår i lokal export och GitHub-molnbackup.</div>
   </div>
 
   <!-- LIBRARY VIEW -->
@@ -1962,7 +2049,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 3.5.0</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 4.0.0</div>
     </div>
   </div>
 </div>
@@ -1993,7 +2080,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '3.5.0';
+const APP_VERSION = '4.0.0';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -7230,9 +7317,10 @@ document.getElementById('exportDataBtn').onclick = async () => {
       }catch(e){ /* skip missing */ }
     }
 
+    const nutritionV4 = await exportNutritionV4();
     const backup = {
       exportedAt: new Date().toISOString(),
-      appVersion: APP_VERSION, entries, runs, weights, wellness, garminDays, planConfig, weekPlans, customLibrary: LIB_CUSTOM, coachPreferences: tlExportCoachPreferences(),nutrition:await loadNutritionEntries()
+      appVersion: APP_VERSION, entries, runs, weights, wellness, garminDays, planConfig, weekPlans, customLibrary: LIB_CUSTOM, coachPreferences: tlExportCoachPreferences(),nutrition:await loadNutritionEntries(), ...nutritionV4
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     await _saveFileForViewer(`traningslogg-backup-${todayStr()}.json`, blob, 'application/json');
@@ -7314,6 +7402,7 @@ document.getElementById('importDataFile').onchange = async (e) => {
         const clean=validateNutritionEntry(item);if(clean)await window.storage.set('nutrition:'+clean.date,JSON.stringify(clean));
       }
     }
+    await importNutritionV4(data);
     tlImportCoachPreferences(data.coachPreferences);
     invalidateEntriesCache();
     invalidateRunsCache();
@@ -7514,7 +7603,7 @@ async function buildCloudBackup(){
   const weekIndex=await loadWeekPlanIndex(), weekPlans={};
   for(const wk of weekIndex){try{const r=await window.storage.get('weekplan:'+wk);if(r&&r.value)weekPlans[wk]=JSON.parse(r.value);}catch(e){}}
   let customLibrary=[]; try{const r=await window.storage.get('library:custom');if(r&&r.value)customLibrary=JSON.parse(r.value);}catch(e){}
-  return {exportedAt:new Date().toISOString(),appVersion:APP_VERSION,entries,runs,weights,wellness,garminDays,planConfig,weekPlans,customLibrary,coachPreferences:tlExportCoachPreferences(),nutrition:await loadNutritionEntries()};
+  return {exportedAt:new Date().toISOString(),appVersion:APP_VERSION,entries,runs,weights,wellness,garminDays,planConfig,weekPlans,customLibrary,coachPreferences:tlExportCoachPreferences(),nutrition:await loadNutritionEntries(),...(await exportNutritionV4())};
 }
 function githubHeaders(token){return {'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};}
 function utf8ToBase64(s){const bytes=new TextEncoder().encode(s);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
@@ -7569,7 +7658,7 @@ document.getElementById('githubRestoreBtn').onclick=async()=>{
   }catch(e){cloudStatus('Återställning misslyckades: '+e.message,'error');}
 };
 const _cloudStorageSet=window.storage.set.bind(window.storage);
-window.storage.set=async function(key,value){const result=await _cloudStorageSet(key,value);if(/^(entry:|run:|weight:|wellness:|garminday:|plan:config|weekplan:|library:custom|nutrition:)/.test(String(key)))scheduleCloudBackup();return result;};
+window.storage.set=async function(key,value){const result=await _cloudStorageSet(key,value);if(/^(entry:|run:|weight:|wellness:|garminday:|plan:config|weekplan:|library:custom|nutrition:|mealTemplate:|mealLog:|mealConfig)/.test(String(key)))scheduleCloudBackup();return result;};
 window.addEventListener('online',scheduleCloudBackup);
 initGithubCloud();
 
@@ -8532,6 +8621,8 @@ async function tlRunAppSelfTest(){
   const backup=await buildCloudBackup();
   const included=backup.coachPreferences&&typeof backup.coachPreferences.volumeTargets==='object'&&typeof backup.coachPreferences.musclePriorities==='object';
   check('Backupinnehåll',!!included,'Kontrollerar att coachmål och prioriteringar finns i den lokalt skapade backupstrukturen. Ingen GitHub-överföring utförs.');
+  const nutritionIncluded=Array.isArray(backup.nutritionMealTemplates)&&Array.isArray(backup.nutritionMealLogs)&&backup.nutritionConfig&&typeof backup.nutritionConfig==='object';
+  check('Kostbackup',!!nutritionIncluded,`${backup.nutritionMealTemplates?.length||0} standardmåltider och ${backup.nutritionMealLogs?.length||0} måltidsloggar finns i backupstrukturen.`);
   const anchor='2026-12-07';const b0=exercisePriorityBlock(anchor),b3=exercisePriorityBlock('2026-12-28'),b4=exercisePriorityBlock('2027-01-04');
   check('Fyraveckorsblock',b0===b3&&b0!==b4,`Block 1: ${b0}; sista veckan: ${b3}; nästa block: ${b4}.`);
  }catch(err){check('Självtest',false,String(err&&err.message||err));}
@@ -8638,5 +8729,86 @@ document.getElementById('nutritionCoachOpen')?.addEventListener('click',()=>goTo
 const _nutritionRenderOriginal=renderNutrition;
 renderNutrition=async function(){await _nutritionRenderOriginal.apply(this,arguments);const focus=document.getElementById('nutritionFocus');if(!focus)return;const m=await nutritionCoachModel();const first=m.observations[0];focus.innerHTML=`<strong>${nutritionEsc(first.title)}</strong><p>${nutritionEsc(first.text)}</p>`;};
 </script>
+
+<script>
+// v4.0.0 — meal logging, macro targets, activity linkage and backup integration.
+const NUTRITION_V4_DEFAULTS=[
+ {id:'standard-smoothie-oats',name:'Standardfrukost – smoothie + havregryn',mealType:'Frukost',kcal:458,protein:46,carbs:56,fat:7,fiber:12,estimated:true,source:'Tidigare beräkning: 5 dl smoothie och 1,5 dl havregryn'},
+ {id:'smoothie-5dl',name:'Smoothie 5 dl – utan havregryn',mealType:'Frukost',kcal:263,protein:39,carbs:24,fat:3,fiber:7,estimated:true,source:'Tidigare beräkning: recept med två skopor Whey-100 i 1,5 liter'},
+ {id:'clear-whey-1-5',name:'Clear Whey – 1,5 portion',mealType:'Efter träning',kcal:122,protein:30,carbs:1,fat:0,fiber:0,estimated:true,source:'Tidigare produktuppskattning'},
+ {id:'ht-chicken',name:'Reload HT-tallrik med kyckling',mealType:'Lunch',kcal:700,protein:55,carbs:58,fat:27,fiber:10,estimated:true,source:'Portionsuppskattning från bilder och innehållsbeskrivning'},
+ {id:'crispbread-3',name:'Knäckebröd – 3 skivor',mealType:'Övrigt',kcal:105,protein:3,carbs:21,fat:1,fiber:5,estimated:true,source:'Tre normalstora skivor utan pålägg'}
+];
+const NUTRITION_V4_CONFIG={rest:2300,strength:2500,run:2600,both:2750,protein:165,fat:75};
+const nutritionV4Esc=typeof nutritionEsc==='function'?nutritionEsc:(x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'));
+const nutritionNum=(v,fallback=0)=>{const n=Number(v);return Number.isFinite(n)?n:fallback;};
+const nutritionRound=v=>Math.round((nutritionNum(v)+Number.EPSILON)*10)/10;
+function nutritionV4Id(prefix){return prefix+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
+async function nutritionListObjects(prefix){const list=await window.storage.list(prefix),out=[];for(const key of list.keys||[]){try{const r=await window.storage.get(key);if(r?.value){const x=JSON.parse(r.value);if(x&&typeof x==='object')out.push({...x,_key:key});}}catch(e){}}return out;}
+async function ensureNutritionV4Defaults(){const existing=await nutritionListObjects('mealTemplate:');if(existing.length)return existing;for(const meal of NUTRITION_V4_DEFAULTS)await window.storage.set('mealTemplate:'+meal.id,JSON.stringify({...meal,builtIn:true,createdAt:new Date().toISOString()}));return nutritionListObjects('mealTemplate:');}
+async function loadNutritionTemplatesV4(){await ensureNutritionV4Defaults();return (await nutritionListObjects('mealTemplate:')).sort((a,b)=>(a.builtIn===b.builtIn?String(a.name).localeCompare(String(b.name),'sv'):a.builtIn?-1:1));}
+async function loadNutritionLogsV4(){return (await nutritionListObjects('mealLog:')).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')).sort((a,b)=>(a.date+String(a.createdAt||'')).localeCompare(b.date+String(b.createdAt||'')));}
+async function loadNutritionConfigV4(){try{const r=await window.storage.get('mealConfig');if(r?.value){const x=JSON.parse(r.value);return {...NUTRITION_V4_CONFIG,...x};}}catch(e){}return {...NUTRITION_V4_CONFIG};}
+function cleanNutritionTemplate(x){if(!x||!x.name)return null;const out={id:String(x.id||nutritionV4Id('meal')),name:String(x.name).trim().slice(0,100),mealType:String(x.mealType||'Övrigt'),kcal:Math.max(0,nutritionNum(x.kcal)),protein:Math.max(0,nutritionNum(x.protein)),carbs:Math.max(0,nutritionNum(x.carbs)),fat:Math.max(0,nutritionNum(x.fat)),fiber:Math.max(0,nutritionNum(x.fiber)),estimated:!!x.estimated,source:String(x.source||''),builtIn:!!x.builtIn,createdAt:x.createdAt||new Date().toISOString()};return out.name?out:null;}
+function cleanNutritionLog(x){if(!x||!/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')||!x.name)return null;return {id:String(x.id||nutritionV4Id('log')),date:x.date,name:String(x.name).trim().slice(0,100),mealType:String(x.mealType||'Övrigt'),templateId:String(x.templateId||''),portions:Math.min(10,Math.max(.25,nutritionNum(x.portions,1))),kcal:Math.max(0,nutritionNum(x.kcal)),protein:Math.max(0,nutritionNum(x.protein)),carbs:Math.max(0,nutritionNum(x.carbs)),fat:Math.max(0,nutritionNum(x.fat)),fiber:Math.max(0,nutritionNum(x.fiber)),estimated:!!x.estimated,source:String(x.source||''),createdAt:x.createdAt||new Date().toISOString()};}
+async function exportNutritionV4(){return {nutritionMealTemplates:(await loadNutritionTemplatesV4()).map(({_key,...x})=>x),nutritionMealLogs:(await loadNutritionLogsV4()).map(({_key,...x})=>x),nutritionConfig:await loadNutritionConfigV4()};}
+async function importNutritionV4(data){if(Array.isArray(data?.nutritionMealTemplates)){for(const raw of data.nutritionMealTemplates){const x=cleanNutritionTemplate(raw);if(x)await window.storage.set('mealTemplate:'+x.id,JSON.stringify(x));}}if(Array.isArray(data?.nutritionMealLogs)){for(const raw of data.nutritionMealLogs){const x=cleanNutritionLog(raw);if(x)await window.storage.set('mealLog:'+x.date+':'+x.id,JSON.stringify(x));}}if(data?.nutritionConfig&&typeof data.nutritionConfig==='object'){const c={...NUTRITION_V4_CONFIG};for(const k of Object.keys(c)){const n=Number(data.nutritionConfig[k]);if(Number.isFinite(n)&&n>0)c[k]=n;}await window.storage.set('mealConfig',JSON.stringify(c));}}
+function nutritionTotals(logs){return logs.reduce((a,x)=>{const p=nutritionNum(x.portions,1);a.kcal+=nutritionNum(x.kcal)*p;a.protein+=nutritionNum(x.protein)*p;a.carbs+=nutritionNum(x.carbs)*p;a.fat+=nutritionNum(x.fat)*p;a.fiber+=nutritionNum(x.fiber)*p;return a;},{kcal:0,protein:0,carbs:0,fat:0,fiber:0});}
+function nutritionActivity(date,entries,runs){const strength=(entries||[]).some(x=>x.date===date),run=(runs||[]).some(x=>x.date===date);return strength&&run?'both':strength?'strength':run?'run':'rest';}
+function nutritionActivityLabel(a){return {rest:'Vilodag',strength:'Styrketräning',run:'Löpning',both:'Styrka + löpning'}[a]||'Vilodag';}
+function nutritionTargets(config,activity){const kcal=nutritionNum(config[activity],config.rest),protein=nutritionNum(config.protein,165),fat=nutritionNum(config.fat,75),carbs=Math.max(0,Math.round((kcal-protein*4-fat*9)/4));return {kcal,protein,fat,carbs};}
+function nutritionPct(value,target){return Math.min(100,Math.max(0,target?value/target*100:0));}
+async function syncNutritionTotalsToWellness(date){const logs=(await loadNutritionLogsV4()).filter(x=>x.date===date),t=nutritionTotals(logs);let item={date};try{const r=await window.storage.get('wellness:'+date);if(r?.value)item={...JSON.parse(r.value),date};}catch(e){}if(logs.length){item.calories=Math.round(t.kcal);item.protein=Math.round(t.protein);await window.storage.set('wellness:'+date,JSON.stringify(item));}else{delete item.calories;delete item.protein;if(item.sleepHours!=null||item.alcoholUnits!=null)await window.storage.set('wellness:'+date,JSON.stringify(item));else await window.storage.delete('wellness:'+date);}if(typeof invalidateWellnessCache==='function')invalidateWellnessCache();}
+function nutritionActivityCopy(activity,target){if(activity==='both')return `Dubbelpass registrerat. Riktvärdet är ${target} kcal; prioritera kolhydrater och återhämtning utan att automatiskt äta tillbaka varje klockkalori.`;if(activity==='strength')return `Styrkepass registrerat. Riktvärdet är ${target} kcal med proteinmålet oförändrat och plats för kolhydrater kring passet.`;if(activity==='run')return `Löppass registrerat. Riktvärdet är ${target} kcal; kolhydraterna får större utrymme för prestation och återhämtning.`;return `Ingen träning registrerad denna dag. Vilodagens riktvärde är ${target} kcal; proteinmålet ligger kvar.`;}
+async function renderNutritionV4(){
+ const dateEl=document.getElementById('nutritionDate');if(!dateEl)return;if(!dateEl.value)dateEl.value=todayStr();const date=dateEl.value;
+ const [templates,allLogs,config,entries,runs]=await Promise.all([loadNutritionTemplatesV4(),loadNutritionLogsV4(),loadNutritionConfigV4(),loadAllEntries(),loadAllRuns()]);
+ const logs=allLogs.filter(x=>x.date===date),totals=nutritionTotals(logs),activity=nutritionActivity(date,entries,runs),targets=nutritionTargets(config,activity);
+ renderNutritionMealSelect(templates);renderNutritionDaySummary(totals,targets,activity,entries.filter(x=>x.date===date),runs.filter(x=>x.date===date));renderNutritionDayLog(logs);renderNutritionTemplates(templates);renderNutritionTargetInputs(config);await renderNutritionWeekV4(date,allLogs,config,entries,runs);await renderNutritionHomeCard();
+}
+function renderNutritionMealSelect(templates){const select=document.getElementById('nutritionMealSelect');if(!select)return;const current=select.value;select.innerHTML=templates.map(x=>`<option value="${nutritionV4Esc(x.id)}">${nutritionV4Esc(x.name)}</option>`).join('');if(templates.some(x=>x.id===current))select.value=current;renderNutritionMealPreview(templates);}
+function renderNutritionMealPreview(templates){const select=document.getElementById('nutritionMealSelect'),box=document.getElementById('nutritionMealPreview');if(!select||!box)return;const x=templates.find(t=>t.id===select.value)||templates[0];if(!x){box.textContent='Spara en måltid för att börja.';return;}box.innerHTML=`<strong>${Math.round(x.kcal)} kcal</strong> · P ${nutritionRound(x.protein)} g · K ${nutritionRound(x.carbs)} g · F ${nutritionRound(x.fat)} g · fiber ${nutritionRound(x.fiber)} g ${x.estimated?'<span class="nutrition-estimated">uppskattat</span>':''}`;const type=document.getElementById('nutritionMealType');if(type&&x.mealType)type.value=x.mealType;}
+function renderNutritionDaySummary(totals,targets,activity,strengthRows,runRows){const badge=document.getElementById('nutritionActivityBadge'),link=document.getElementById('nutritionTrainingLink'),box=document.getElementById('nutritionMacroSummary');if(!box)return;if(badge)badge.textContent=nutritionActivityLabel(activity);const chips=[];if(strengthRows.length)chips.push(`<span class="nutrition-activity-chip strength">${new Set(strengthRows.map(x=>x.exercise)).size} styrkeövningar</span>`);if(runRows.length)chips.push(`<span class="nutrition-activity-chip run">${nutritionRound(runRows.reduce((a,x)=>a+nutritionNum(x.distance),0))} km löpning</span>`);if(!chips.length)chips.push('<span class="nutrition-activity-chip rest">Ingen träning loggad</span>');if(link)link.innerHTML=`<div class="nutrition-activity-chips">${chips.join('')}</div><strong>${nutritionActivityLabel(activity)}</strong> · ${nutritionV4Esc(nutritionActivityCopy(activity,targets.kcal))}`;
+ const remaining=Math.round(targets.kcal-totals.kcal),over=totals.kcal>targets.kcal;const macro=(cls,label,value,target)=>`<div class="nutrition-macro ${cls}"><strong>${Math.round(value)} / ${Math.round(target)} g</strong><small>${label}</small><div class="nutrition-progress"><span style="width:${nutritionPct(value,target)}%"></span></div></div>`;
+ box.innerHTML=`<div class="nutrition-kcal-hero"><div><strong>${Math.round(totals.kcal)} <small>kcal</small></strong><small>av ${Math.round(targets.kcal)} kcal</small></div><div class="nutrition-remaining"><b>${over?Math.abs(remaining)+' över':remaining+' kvar'}</b><small>dagens riktvärde</small></div></div><div class="nutrition-progress ${over?'over':''}"><span style="width:${nutritionPct(totals.kcal,targets.kcal)}%"></span></div><div class="nutrition-macro-grid">${macro('protein','Protein',totals.protein,targets.protein)}${macro('carbs','Kolhydrater',totals.carbs,targets.carbs)}${macro('fat','Fett',totals.fat,targets.fat)}</div><div class="chart-note">Fibrer registrerade: ${nutritionRound(totals.fiber)} g. Riktvärdet anpassas efter pass som faktiskt finns i träningsloggen.</div>`;
+}
+function renderNutritionDayLog(logs){const box=document.getElementById('nutritionDayLog'),count=document.getElementById('nutritionMealCount');if(!box)return;if(count)count.textContent=`${logs.length} ${logs.length===1?'post':'poster'}`;if(!logs.length){box.innerHTML='<div class="empty">Inga måltider registrerade för dagen.</div>';return;}box.innerHTML=logs.map(x=>{const p=nutritionNum(x.portions,1);return `<div class="nutrition-log-item" data-log-key="${nutritionV4Esc(x._key)}"><div class="nutrition-log-head"><div><strong>${nutritionV4Esc(x.name)}</strong><small>${nutritionV4Esc(x.mealType)} · ${Math.round(p*100)/100} portion${p===1?'':'er'}</small></div><b>${Math.round(x.kcal*p)} kcal</b></div><div class="nutrition-log-macros">P ${nutritionRound(x.protein*p)} g · K ${nutritionRound(x.carbs*p)} g · F ${nutritionRound(x.fat*p)} g ${x.estimated?'· <span class="nutrition-estimated">uppskattat</span>':''}</div><div class="nutrition-log-actions"><button type="button" data-log-adjust="-0.25" aria-label="Minska portion">−</button><button type="button" data-log-adjust="0.25" aria-label="Öka portion">+</button><button type="button" class="nutrition-delete" data-log-delete>Ta bort</button></div></div>`;}).join('');}
+function renderNutritionTemplates(templates){const box=document.getElementById('nutritionTemplateList');if(!box)return;box.innerHTML=templates.map(x=>`<div class="nutrition-template-item" data-template-id="${nutritionV4Esc(x.id)}"><div class="nutrition-template-head"><strong>${nutritionV4Esc(x.name)}</strong><button type="button" data-template-delete>Ta bort</button></div><small>${Math.round(x.kcal)} kcal · P ${nutritionRound(x.protein)} · K ${nutritionRound(x.carbs)} · F ${nutritionRound(x.fat)} g ${x.estimated?'· uppskattat':'· verifierat'}</small></div>`).join('');}
+function renderNutritionTargetInputs(c){for(const [id,key] of [['nutritionTargetRest','rest'],['nutritionTargetStrength','strength'],['nutritionTargetRun','run'],['nutritionTargetBoth','both'],['nutritionTargetProtein','protein'],['nutritionTargetFat','fat']]){const el=document.getElementById(id);if(el&&!el.matches(':focus'))el.value=c[key];}}
+async function renderNutritionWeekV4(endDate,logs,config,entries,runs){const box=document.getElementById('nutritionWeekSummary');if(!box)return;const end=new Date(endDate+'T12:00:00'),days=[];for(let i=6;i>=0;i--){const d=new Date(end);d.setDate(end.getDate()-i);const date=toLocalDateStr(d),dayLogs=logs.filter(x=>x.date===date),total=nutritionTotals(dayLogs),activity=nutritionActivity(date,entries,runs),target=nutritionTargets(config,activity);days.push({date,total,activity,target,logged:dayLogs.length>0});}const logged=days.filter(x=>x.logged),avgKcal=logged.length?Math.round(logged.reduce((a,x)=>a+x.total.kcal,0)/logged.length):0,avgProtein=logged.length?Math.round(logged.reduce((a,x)=>a+x.total.protein,0)/logged.length):0,within=logged.filter(x=>Math.abs(x.total.kcal-x.target.kcal)<=x.target.kcal*.1).length;const max=Math.max(...days.map(x=>Math.max(x.total.kcal,x.target.kcal)),1);const labels=['sön','mån','tis','ons','tors','fre','lör'];const bars=days.map(x=>`<div class="nutrition-week-day" title="${x.date}: ${Math.round(x.total.kcal)} av ${x.target.kcal} kcal"><div class="nutrition-week-bar-wrap"><span class="nutrition-week-bar ${x.total.kcal>x.target.kcal*1.1?'over':''}" style="height:${x.logged?Math.max(3,Math.round(x.total.kcal/max*100)):2}%"></span></div><small>${labels[new Date(x.date+'T12:00:00').getDay()]}</small></div>`).join('');const trainingLogged=logged.filter(x=>x.activity!=='rest'),restLogged=logged.filter(x=>x.activity==='rest');const tAvg=trainingLogged.length?Math.round(trainingLogged.reduce((a,x)=>a+x.total.kcal,0)/trainingLogged.length):null,rAvg=restLogged.length?Math.round(restLogged.reduce((a,x)=>a+x.total.kcal,0)/restLogged.length):null;let note=logged.length<3?'Registrera minst tre dagar för en användbar veckobild.':'Riktvärdet bedöms per dagstyp. Enskilda dagar styr inte rekommendationen.';if(tAvg!=null&&rAvg!=null)note+=` Loggat snitt: ${tAvg} kcal på träningsdagar och ${rAvg} kcal på vilodagar.`;box.innerHTML=`<div class="nutrition-week-kpis"><div><strong>${logged.length}/7</strong><small>dagar loggade</small></div><div><strong>${avgKcal||'–'}</strong><small>kcal i snitt</small></div><div><strong>${avgProtein||'–'} g</strong><small>protein i snitt</small></div></div><div class="nutrition-week-bars">${bars}</div><div class="nutrition-week-note">${within} av ${logged.length} loggade dagar ligger inom ±10 % av respektive aktivitetsmål. ${nutritionV4Esc(note)}</div>`;}
+async function addNutritionMealV4(){const status=document.getElementById('nutritionLogStatus');try{const templates=await loadNutritionTemplatesV4(),id=document.getElementById('nutritionMealSelect').value,x=templates.find(t=>t.id===id);if(!x)throw new Error('Välj en sparad måltid.');const date=document.getElementById('nutritionDate').value,p=Math.min(10,Math.max(.25,nutritionNum(document.getElementById('nutritionPortions').value,1)));const log=cleanNutritionLog({id:nutritionV4Id('log'),date,name:x.name,mealType:document.getElementById('nutritionMealType').value,templateId:x.id,portions:p,kcal:x.kcal,protein:x.protein,carbs:x.carbs,fat:x.fat,fiber:x.fiber,estimated:x.estimated,source:x.source,createdAt:new Date().toISOString()});await window.storage.set('mealLog:'+date+':'+log.id,JSON.stringify(log));await syncNutritionTotalsToWellness(date);status.textContent=`Tillagt: ${x.name}.`;await renderNutritionV4();}catch(e){status.textContent=e.message||'Kunde inte lägga till måltiden.';}}
+async function adjustNutritionLogV4(key,delta){const r=await window.storage.get(key);if(!r?.value)return;const x=cleanNutritionLog(JSON.parse(r.value));x.portions=Math.min(10,Math.max(.25,Math.round((x.portions+delta)*4)/4));await window.storage.set(key,JSON.stringify(x));await syncNutritionTotalsToWellness(x.date);await renderNutritionV4();}
+async function deleteNutritionLogV4(key){const r=await window.storage.get(key);let date=document.getElementById('nutritionDate').value;try{if(r?.value)date=JSON.parse(r.value).date||date;}catch(e){}await window.storage.delete(key);await syncNutritionTotalsToWellness(date);await renderNutritionV4();}
+async function saveNutritionTemplateV4(){const status=document.getElementById('nutritionTemplateStatus');try{const name=document.getElementById('nutritionCustomName').value.trim(),vals={kcal:'nutritionCustomKcal',protein:'nutritionCustomProtein',carbs:'nutritionCustomCarbs',fat:'nutritionCustomFat',fiber:'nutritionCustomFiber'};if(!name)throw new Error('Ange ett namn.');const x={id:nutritionV4Id('meal'),name,mealType:'Övrigt',estimated:document.getElementById('nutritionCustomEstimated').checked,builtIn:false,source:'Egen standardmåltid'};for(const [k,id] of Object.entries(vals)){const raw=document.getElementById(id).value;if(raw===''||!Number.isFinite(Number(raw))||Number(raw)<0)throw new Error('Fyll i alla näringsvärden med 0 eller mer.');x[k]=Number(raw);}const clean=cleanNutritionTemplate(x);await window.storage.set('mealTemplate:'+clean.id,JSON.stringify(clean));document.getElementById('nutritionCustomName').value='';for(const id of Object.values(vals))document.getElementById(id).value='';status.textContent='Standardmåltiden är sparad.';await renderNutritionV4();}catch(e){status.textContent=e.message||'Kunde inte spara måltiden.';}}
+async function deleteNutritionTemplateV4(id){const logs=(await loadNutritionLogsV4()).filter(x=>x.templateId===id);if(logs.length&&!confirm(`Måltiden används i ${logs.length} loggposter. Loggposterna behålls. Ta bort standardmåltiden?`))return;await window.storage.delete('mealTemplate:'+id);await renderNutritionV4();}
+async function saveNutritionTargetsV4(){const status=document.getElementById('nutritionTargetStatus');try{const map={rest:'nutritionTargetRest',strength:'nutritionTargetStrength',run:'nutritionTargetRun',both:'nutritionTargetBoth',protein:'nutritionTargetProtein',fat:'nutritionTargetFat'},c={};for(const [k,id] of Object.entries(map)){const n=Number(document.getElementById(id).value);if(!Number.isFinite(n)||n<=0)throw new Error('Alla riktvärden måste vara positiva tal.');c[k]=n;}await window.storage.set('mealConfig',JSON.stringify(c));status.textContent='Riktvärdena är sparade.';await renderNutritionV4();}catch(e){status.textContent=e.message||'Kunde inte spara riktvärden.';}}
+async function renderNutritionHomeCard(){const box=document.getElementById('homeNutritionSummary');if(!box)return;try{const date=todayStr(),[logs,config,entries,runs]=await Promise.all([loadNutritionLogsV4(),loadNutritionConfigV4(),loadAllEntries(),loadAllRuns()]),totals=nutritionTotals(logs.filter(x=>x.date===date)),activity=nutritionActivity(date,entries,runs),target=nutritionTargets(config,activity),pct=nutritionPct(totals.kcal,target.kcal);box.innerHTML=`<div class="nutrition-home-row"><div><strong>${Math.round(totals.kcal)} / ${target.kcal} kcal</strong><small>${nutritionActivityLabel(activity)} · protein ${Math.round(totals.protein)} / ${target.protein} g</small></div><small>${Math.max(0,Math.round(target.kcal-totals.kcal))} kcal kvar</small></div><div class="nutrition-home-progress"><span style="width:${pct}%"></span></div>`;}catch(e){box.textContent='Kostöversikten kunde inte läsas.';}}
+
+// Keep legacy habit tracking and add the exact meal dashboard around it.
+const nutritionV4LegacyRender=renderNutrition;
+renderNutrition=async function(){await nutritionV4LegacyRender.apply(this,arguments);await renderNutritionV4();};
+const nutritionV4LegacyCoach=renderNutritionCoach;
+renderNutritionCoach=async function(){const el=document.getElementById('nutritionCoachInsights');if(!el)return;try{const [logs,config,entries,runs]=await Promise.all([loadNutritionLogsV4(),loadNutritionConfigV4(),loadAllEntries(),loadAllRuns()]),today=new Date(todayStr()+'T12:00:00'),cut=new Date(today);cut.setDate(today.getDate()-13);const dates=[...new Set(logs.filter(x=>x.date>=toLocalDateStr(cut)&&x.date<=todayStr()).map(x=>x.date))];if(dates.length<3)return nutritionV4LegacyCoach.apply(this,arguments);const rows=dates.map(date=>{const total=nutritionTotals(logs.filter(x=>x.date===date)),activity=nutritionActivity(date,entries,runs),target=nutritionTargets(config,activity);return {date,total,activity,target};}),avg=Math.round(rows.reduce((a,x)=>a+x.total.kcal,0)/rows.length),pAvg=Math.round(rows.reduce((a,x)=>a+x.total.protein,0)/rows.length),under=rows.filter(x=>x.total.kcal<x.target.kcal*.85).length;let title='Fortsätt samla kost och prestation tillsammans',copy=`${dates.length} loggade dagar: i snitt ${avg} kcal och ${pAvg} g protein.`;if(under>=Math.ceil(rows.length/2)){title='Flera dagar ligger tydligt under aktivitetsmålet';copy+=` ${under} dagar ligger mer än 15 % under dagens aktivitetsanpassade riktvärde. Följ energi och prestation innan du sänker intaget mer.`;}else if(pAvg<config.protein*.85){title='Proteinmålet nås inte i snitt';copy+=` Jämför med riktvärdet ${config.protein} g och kontrollera att alla måltider är registrerade.`;}el.innerHTML=`<div class="nutrition-coach-insight"><strong>${nutritionV4Esc(title)}</strong><p>${nutritionV4Esc(copy)}</p><details><summary>Visa underlag</summary><small>Måltidslogg senaste 14 dagar, jämförd med dagstyp från träningsloggen. Uppskattade måltider är inte exakta.</small></details></div>`;}catch(e){return nutritionV4LegacyCoach.apply(this,arguments);}};
+
+// Deletions must trigger the same delayed GitHub backup as writes.
+const nutritionV4StorageDelete=window.storage.delete.bind(window.storage);
+window.storage.delete=async function(key){const result=await nutritionV4StorageDelete(key);if(/^(mealTemplate:|mealLog:|mealConfig)/.test(String(key))&&typeof scheduleCloudBackup==='function')scheduleCloudBackup();return result;};
+
+// Event delegation keeps rerenders safe.
+document.getElementById('nutritionMealSelect')?.addEventListener('change',async()=>renderNutritionMealPreview(await loadNutritionTemplatesV4()));
+document.getElementById('nutritionAddMeal')?.addEventListener('click',()=>addNutritionMealV4());
+document.getElementById('nutritionSaveTemplate')?.addEventListener('click',()=>saveNutritionTemplateV4());
+document.getElementById('nutritionSaveTargets')?.addEventListener('click',()=>saveNutritionTargetsV4());
+document.getElementById('nutritionDayLog')?.addEventListener('click',e=>{const item=e.target.closest('[data-log-key]');if(!item)return;if(e.target.closest('[data-log-delete]'))deleteNutritionLogV4(item.dataset.logKey);else{const b=e.target.closest('[data-log-adjust]');if(b)adjustNutritionLogV4(item.dataset.logKey,Number(b.dataset.logAdjust));}});
+document.getElementById('nutritionTemplateList')?.addEventListener('click',e=>{const item=e.target.closest('[data-template-id]');if(item&&e.target.closest('[data-template-delete]'))deleteNutritionTemplateV4(item.dataset.templateId);});
+document.getElementById('homeNutritionOpen')?.addEventListener('click',()=>goToMode('nutrition'));
+
+// Ensure the home snapshot refreshes whenever the user navigates home.
+const nutritionV4GoToMode=goToMode;
+goToMode=function(mode){const result=nutritionV4GoToMode.apply(this,arguments);if(mode==='home')renderNutritionHomeCard();return result;};
+
+ensureNutritionV4Defaults().then(()=>{renderNutritionHomeCard();if(document.getElementById('nutritionView')?.classList.contains('active'))renderNutrition();}).catch(console.error);
+</script>
+
 </body>
 </html>
