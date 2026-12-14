@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="4.2.1">
-<meta name="app-version" content="4.2.1">
+<meta name="application-version" content="4.2.2">
+<meta name="app-version" content="4.2.2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1487,7 +1487,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 .quick-ex-block.rir-pending{border-color:var(--accent)}
 .quick-ex-block.rir-pending .quick-set-rows{display:block!important}
 .quick-ex-block.rir-pending .quick-set-row:last-child .rir-toggle{border-color:var(--accent);color:var(--text)}
-</style>
+.food422-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.food422-controls label{margin:0}.food422-controls select{width:auto;flex:1;min-width:110px}.food422-controls button{width:auto;margin:0}.food422-fold{padding:0!important;overflow:hidden}.food422-fold summary{padding:16px;cursor:pointer;font-weight:750}.food422-inner{padding:0 15px 15px}.food422-compact .meal-row .food-macros{display:none}.food422-standard .meal-row .food-macros span:nth-child(n+3){display:none}.food422-group{border:1px solid var(--line);border-radius:11px;margin:7px 0;background:var(--panel-2)}.food422-group summary{padding:12px;cursor:pointer;font-weight:700}.food422-group .meal-row{margin:7px}.food422-overlay[hidden]{display:none!important}.food422-overlay{position:fixed;inset:0;z-index:3500;background:#000b;display:flex;align-items:flex-end;justify-content:center}.food422-sheet{background:var(--panel);border-radius:18px 18px 0 0;padding:16px;width:100%;max-width:640px;max-height:85dvh;overflow:auto}.food422-sheet header{display:flex;align-items:center;justify-content:space-between}.food422-sheet header button{width:42px;height:42px;background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:10px}.food422-tabs{display:flex;gap:5px;overflow:auto;margin:10px 0}.food422-tabs button{min-width:max-content;flex:1;padding:9px 7px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text);font-size:12px}.food422-tabs button[aria-pressed=true]{background:var(--accent)}.food422-item{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.food422-item small{display:block;color:var(--muted)}.food422-item input{max-width:140px}.food422-item .btn{margin-top:5px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -1867,18 +1867,16 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="nutrition-card-title"><h3>Kostdagbok</h3><span>valt datum</span></div>
       <label class="nutrition-date-label" for="nutritionDate">Datum</label><input type="date" id="nutritionDate" class="nutrition-date">
       <div class="food-summary-grid" id="mealDaySummary"><div><strong>0</strong><small>kcal</small></div><div><strong>0 g</strong><small>protein</small></div><div><strong>0 g</strong><small>kolhydrater</small></div><div><strong>0 g</strong><small>fett</small></div></div>
-      <div class="meal-list" id="mealDiaryList"><div class="food-empty">Inga måltider registrerade.</div></div>
+      <div class="food422-controls"><label for="food422View">Vy</label><select id="food422View"><option value="compact">Kompakt</option><option value="standard">Standard</option><option value="detailed">Detaljerad</option></select><button class="btn" type="button" id="food422Add">+ Mat</button></div><div class="meal-list" id="mealDiaryList"><div class="food-empty">Inga måltider registrerade.</div></div>
       <div class="meal-total-note">Måltidsimporten är separat från matbiblioteket: recept läggs inte automatiskt till i dagboken.</div>
     </div>
 
-    <div class="card nutrition-card">
-      <div class="nutrition-card-title"><h3>Matbibliotek</h3><span id="foodLibraryCount">0 sparade</span></div>
+      <details class="card nutrition-card food422-fold" id="food422Library"><summary>Matbibliotek · öppna vid behov</summary><div class="food422-inner"><div class="nutrition-card-title"><h3>Matbibliotek</h3><span id="foodLibraryCount">0 sparade</span></div>
       <div class="food-library-toolbar"><input type="search" id="foodLibrarySearch" placeholder="Sök maträtt eller recept…"><span class="food-count" id="foodLibraryVisibleCount"></span></div>
       <div class="food-filter-bar" id="foodCategoryFilters" role="group" aria-label="Filtrera matbibliotek"><button type="button" data-food-filter="Alla" aria-pressed="true">Alla</button><button type="button" data-food-filter="Måltider">Måltider</button><button type="button" data-food-filter="Råvaror">Råvaror</button><button type="button" data-food-filter="Drycker">Drycker</button></div><div class="food-seed-status" id="foodSeedStatus"></div><div class="food-list" id="foodLibraryList"><div class="food-empty">Biblioteket är tomt. Importera en JSON-fil för att börja.</div></div>
     </div>
 
-    <div class="card nutrition-card">
-      <div class="nutrition-card-title"><h3>Importera JSON</h3><span>kontrolleras först</span></div>
+      <details class="card nutrition-card food422-fold" id="food422Import"><summary>JSON-import · öppna vid behov</summary><div class="food422-inner"><div class="nutrition-card-title"><h3>Importera JSON</h3><span>kontrolleras först</span></div>
       <p class="food-import-help">Välj filtyp separat. Appen läser och validerar hela filen innan knappen <strong>Genomför import</strong> aktiveras. Godkända format är <code>johans-traningslogg-food-library</code> och <code>johans-traningslogg-meal-diary</code>, version 1.</p>
       <div class="food-import-grid">
         <button class="btn secondary" type="button" id="foodLibraryImportBtn">Importera matbibliotek</button>
@@ -1891,8 +1889,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
         <button class="btn" type="button" id="foodImportCommitBtn" disabled>Genomför import</button>
       </div>
       <div class="food-import-status" id="foodImportStatus" role="status" aria-live="polite">Ingen fil vald. Inga data ändras under filkontrollen.</div>
-    </div>
-
+    </div></details>
     <div class="card nutrition-card"><div class="nutrition-card-title"><h3>Dagens kostcheck</h3><span>ca 30 sek</span></div>
       <div id="nutritionQuestions"></div>
       <button class="btn" type="button" id="nutritionSave">Spara dagens check</button><div id="nutritionStatus" role="status" aria-live="polite"></div>
@@ -2018,7 +2015,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 4.2.1</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 4.2.2</div>
     </div>
   </div>
 </div>
@@ -2049,7 +2046,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '4.2.1';
+const APP_VERSION = '4.2.2';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -8645,7 +8642,7 @@ document.getElementById('nutritionQuestions')?.addEventListener('click',e=>{cons
 document.getElementById('nutritionDate')?.addEventListener('change',()=>renderNutrition().catch(console.error));
 async function saveNutrition(measureOnly=false){
  const date=document.getElementById('nutritionDate').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
- const previous=await window.storage.get('nutrition:'+date);let entry={date};try{if(previous?.value)entry={...JSON.parse(previous.value),date};}catch(e){}
+ let entry={date};try{const previous=await window.storage.get('nutrition:'+date);if(previous?.value)entry={...JSON.parse(previous.value),date};}catch(e){}
  if(!measureOnly){for(const f of NUTRITION_FIELDS){const chosen=document.querySelector(`[data-nutrition="${f.key}"] button[aria-pressed="true"]`);if(!chosen){document.getElementById('nutritionStatus').textContent='Välj ett svar på alla fem frågorna.';return;}entry[f.key]=chosen.dataset.value;}}
  entry.fit=document.getElementById('nutritionFit').value;
  const waist=document.getElementById('nutritionWaist').value.trim();if(waist){const n=Number(waist);if(!Number.isFinite(n)||n<40||n>200){document.getElementById('nutritionStatus').textContent='Ange ett rimligt midjemått eller lämna tomt.';return;}entry.waist=n;}else delete entry.waist;
@@ -8861,7 +8858,7 @@ renderNutrition=async function(){await _renderNutritionV410.apply(this,arguments
 </script>
 
 <script>
-// v4.2.1 categorized library, favorites, portion scaling and seeded estimated reference foods.
+// v4.2.2 categorized library, favorites, portion scaling and seeded estimated reference foods.
 let foodActiveFilter='Alla';
 const FOOD_SEEDS=[
  ['Ägg kokt',155,13,1.1,11,'Råvaror'],['Ägg stekt',196,14,1,15,'Råvaror'],['Keso',98,12,3.4,4.3,'Råvaror'],['Kvarg naturell',67,12,4,0.2,'Råvaror'],['Grekisk yoghurt 0 %',59,10,3.6,0.2,'Råvaror'],
@@ -8920,5 +8917,46 @@ document.getElementById('foodLibraryList')?.addEventListener('click',async e=>{
 // Seed once, without overwriting any existing recipe or diary item.
 (async()=>{try{await seedFoodLibrary420();await renderFoodSystem();}catch(e){console.warn('Baslivsmedel kunde inte läggas till:',e);}})();
 </script>
-</body>
+<div id="food422Sheet" class="food422-overlay" hidden><section class="food422-sheet" role="dialog" aria-modal="true" aria-label="Registrera mat"><header><h2>+ Mat</h2><button type="button" id="food422Close">×</button></header><div class="food422-tabs"><button type="button" data-food422="favorites">Favoriter</button><button type="button" data-food422="recent">Senast använda</button><button type="button" data-food422="search">Sök</button><button type="button" data-food422="new">Lägg till nytt</button></div><div id="food422Content"></div><div id="food422Status" role="status"></div></section></div><script>
+// v4.2.2 compact nutrition UI; original storage and JSON import remain intact.
+let food422Tab='favorites';
+const food422Escape=nutritionEsc;
+async function food422Diary(){
+ const root=document.getElementById('mealDiaryList'),date=document.getElementById('nutritionDate').value||todayStr();if(!root)return;
+ const meals=(await loadMealDiary()).filter(m=>m.date===date),view=document.getElementById('food422View').value;
+ root.className='meal-list food422-'+view;
+ const names=['Frukost','Lunch','Middag','Mellanmål'],groups=Object.fromEntries(names.map(n=>[n,[]]));
+ for(const m of meals){const h=parseInt((m.time||'').slice(0,2),10);const cat=names.includes(m.mealType)?m.mealType:!Number.isFinite(h)?'Mellanmål':h<11?'Frukost':h<15?'Lunch':h<20?'Middag':'Mellanmål';groups[cat].push(m);}
+ root.innerHTML=names.map(name=>{const list=groups[name],kcal=list.reduce((a,m)=>a+(Number(m.calories)||0),0);return `<details class="food422-group" ${view==='detailed'?'open':''}><summary>${name} · ${Math.round(kcal)} kcal · ${list.length} poster</summary>${list.map(m=>`<div class="meal-row"><div class="meal-row-head"><div><strong>${food422Escape(m.name)}</strong><small>${food422Escape(m.notes||'')} · ${m.source==='verified'?'verifierat':'uppskattat'}</small></div><button class="btn secondary meal-delete" type="button" data-meal-delete="${food422Escape(m._key)}">Ta bort</button></div>${foodMacroHtml(m)}<button class="btn secondary" type="button" data-food422-copy="${food422Escape(m._key)}">Kopiera</button></div>`).join('')||'<p class="food-empty" style="padding:8px">Inget registrerat</p>'}</details>`;}).join('');
+}
+const food422OldRender=renderFoodSystem;
+renderFoodSystem=async function(){await food422OldRender.apply(this,arguments);await food422Diary();};
+async function food422Panel(){
+ const el=document.getElementById('food422Content'),foods=await loadFoodLibrary(),meals=await loadMealDiary();
+ document.querySelectorAll('[data-food422]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.food422===food422Tab)));
+ if(food422Tab==='new'){el.innerHTML='<p>Lägg till livsmedel med Copilots JSON-fil via befintlig import.</p><button class="btn" type="button" id="food422ImportLink">Öppna JSON-import</button>';return;}
+ let rows=food422Tab==='favorites'?foods.filter(f=>f.favorite):foods;
+ if(food422Tab==='recent'){const ids=[...new Set(meals.map(m=>m.foodId).filter(Boolean))].slice(0,20);rows=ids.map(id=>foods.find(f=>f.id===id)).filter(Boolean);}
+ el.innerHTML=(food422Tab==='search'?'<input type="search" id="food422Search" placeholder="Sök mat och dryck" aria-label="Sök mat">':'')+'<div id="food422Items"></div>';
+ food422Items(rows);
+}
+function food422Items(foods){const root=document.getElementById('food422Items');if(!root)return;const q=foodNorm(document.getElementById('food422Search')?.value||'');const rows=foods.filter(f=>!q||foodNorm(f.name).includes(q)).slice(0,60);root.innerHTML=rows.map(f=>`<div class="food422-item"><strong>${food422Escape(f.name)}</strong><small>${f.calories} kcal · ${f.protein} g protein / ${f.servingAmount} ${food422Escape(f.servingUnit)}</small><label>Mängd (${food422Escape(f.servingUnit)}) <input type="number" min="0.1" max="10000" step="any" value="${f.servingAmount}"></label><button type="button" class="btn" data-food422-log="${food422Escape(f.id)}">Registrera</button></div>`).join('')||'<p>Inga träffar. Prova Sök eller importera ett livsmedel.</p>';}
+function food422Close(){document.getElementById('food422Sheet').hidden=true;}
+document.getElementById('food422Add').onclick=()=>{food422Tab='favorites';document.getElementById('food422Sheet').hidden=false;food422Panel().catch(console.error);};
+document.getElementById('food422Close').onclick=food422Close;
+document.getElementById('food422Sheet').addEventListener('click',e=>{if(e.target.id==='food422Sheet')food422Close();});
+document.querySelector('.food422-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-food422]');if(b){food422Tab=b.dataset.food422;food422Panel().catch(console.error);}});
+document.getElementById('food422Content').addEventListener('input',async e=>{if(e.target.id==='food422Search')food422Items(await loadFoodLibrary());});
+document.getElementById('food422Content').addEventListener('click',async e=>{
+ if(e.target.id==='food422ImportLink'){food422Close();document.getElementById('food422Import').open=true;document.getElementById('food422Import').scrollIntoView({behavior:'smooth'});return;}
+ const b=e.target.closest('[data-food422-log]');if(!b)return;const f=(await loadFoodLibrary()).find(x=>x.id===b.dataset.food422Log);if(!f)return;
+ const amount=Number(b.closest('.food422-item').querySelector('input').value);if(!Number.isFinite(amount)||amount<=0||amount>10000){document.getElementById('food422Status').textContent='Ogiltig mängd.';return;}
+ const factor=amount/f.servingAmount,date=document.getElementById('nutritionDate').value||todayStr(),now=new Date(),time=date===todayStr()?String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'):'';
+ const m={id:f.id+'-'+Date.now().toString(36),date,time,name:f.name,foodId:f.id,servings:factor,calories:Math.round(f.calories*factor*10)/10,protein:Math.round(f.protein*factor*10)/10,carbs:Math.round(f.carbs*factor*10)/10,fat:Math.round(f.fat*factor*10)/10,fiber:Math.round(f.fiber*factor*10)/10,source:f.source,notes:amount+' '+f.servingUnit,createdAt:new Date().toISOString()};
+ try{await window.storage.set(mealKey(m),JSON.stringify(m));await renderFoodSystem();food422Close();}catch(err){document.getElementById('food422Status').textContent=err.message;}
+});
+document.getElementById('mealDiaryList').addEventListener('click',async e=>{const b=e.target.closest('[data-food422-copy]');if(!b)return;const m=(await loadMealDiary()).find(x=>x._key===b.dataset.food422Copy);if(!m)return;const clone={...m,id:m.id+'-copy-'+Date.now().toString(36),createdAt:new Date().toISOString()};delete clone._key;await window.storage.set(mealKey(clone),JSON.stringify(clone));await renderFoodSystem();});
+document.getElementById('food422View').addEventListener('change',async e=>{try{await window.storage.set('ui:foodView',e.target.value);}catch(err){}await food422Diary();});
+(async()=>{try{const r=await window.storage.get('ui:foodView');if(['compact','standard','detailed'].includes(r.value))document.getElementById('food422View').value=r.value;}catch(e){}await food422Diary();})();
+</script></body>
 </html>
