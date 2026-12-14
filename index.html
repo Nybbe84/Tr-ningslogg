@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="4.1.0">
-<meta name="app-version" content="4.1.0">
+<meta name="application-version" content="4.2.0">
+<meta name="app-version" content="4.2.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1480,6 +1480,9 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 .food-empty{font-size:12px;color:var(--muted);padding:12px 0}.meal-total-note{font-size:11px;color:var(--muted);margin-top:8px}
 @media(max-width:420px){.food-summary-grid{grid-template-columns:repeat(2,1fr)}.food-import-grid{grid-template-columns:1fr}.food-import-actions{align-items:stretch;flex-direction:column}.food-import-actions .btn{width:100%}}
 
+
+.food-filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.food-filter-bar button{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--text);font-size:12px}.food-filter-bar button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.food420-row{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:var(--panel-2)}.food420-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.food420-top strong{font-size:14px;display:block}.food420-top small{font-size:11px;color:var(--muted);display:block;margin-top:4px}.food420-fav{border:0;background:transparent;color:var(--accent);font-size:26px;min-width:40px;min-height:40px}.food420-adjust{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0;font-size:12px}.food420-adjust label{display:flex;align-items:center;gap:6px}.food420-adjust input{width:80px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:16px}.food420-macros{flex-basis:100%;font-size:11px;color:var(--muted)}.food-seed-status{font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1867,7 +1870,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
     <div class="card nutrition-card">
       <div class="nutrition-card-title"><h3>Matbibliotek</h3><span id="foodLibraryCount">0 sparade</span></div>
       <div class="food-library-toolbar"><input type="search" id="foodLibrarySearch" placeholder="Sök maträtt eller recept…"><span class="food-count" id="foodLibraryVisibleCount"></span></div>
-      <div class="food-list" id="foodLibraryList"><div class="food-empty">Biblioteket är tomt. Importera en JSON-fil för att börja.</div></div>
+      <div class="food-filter-bar" id="foodCategoryFilters" role="group" aria-label="Filtrera matbibliotek"><button type="button" data-food-filter="Alla" aria-pressed="true">Alla</button><button type="button" data-food-filter="Måltider">Måltider</button><button type="button" data-food-filter="Råvaror">Råvaror</button><button type="button" data-food-filter="Drycker">Drycker</button></div><div class="food-seed-status" id="foodSeedStatus"></div><div class="food-list" id="foodLibraryList"><div class="food-empty">Biblioteket är tomt. Importera en JSON-fil för att börja.</div></div>
     </div>
 
     <div class="card nutrition-card">
@@ -2011,7 +2014,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 4.1.0</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 4.2.0</div>
     </div>
   </div>
 </div>
@@ -2042,7 +2045,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '4.1.0';
+const APP_VERSION = '4.2.0';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -8709,6 +8712,14 @@ function foodNum(value,label,max,required=true){
 }
 function validFoodDate(value){return /^\d{4}-\d{2}-\d{2}$/.test(String(value||''))&&!Number.isNaN(new Date(value+'T12:00:00').getTime());}
 function validFoodTime(value){return value===''||value===undefined||value===null||/^([01]\d|2[0-3]):[0-5]\d$/.test(String(value));}
+function foodCategory(value,name=''){
+ const v=String(value||'').toLowerCase();
+ if(['Måltider','Råvaror','Drycker'].includes(value))return value;
+ if(/dryck|drink|beverage/.test(v))return 'Drycker';
+ if(/raw|ingredient|råvara/.test(v))return 'Råvaror';
+ if(/wine|vin|öl|beer|vodka|mjölk|shake|proteinshake|vatten|juice|kaffe|te$/.test(String(name).toLowerCase()))return 'Drycker';
+ return 'Måltider';
+}
 function normalizeFoodRow(raw,index){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error(`Recept ${index+1} är inte ett objekt.`);
  const name=foodText(raw.name,120);if(!name)throw new Error(`Recept ${index+1} saknar namn.`);
@@ -8717,7 +8728,7 @@ function normalizeFoodRow(raw,index){
  const serving=(raw.serving&&typeof raw.serving==='object')?raw.serving:{};
  const source=String(raw.source||raw.status||'estimated').toLowerCase();
  if(!['estimated','verified'].includes(source))throw new Error(`${name}: source måste vara estimated eller verified.`);
- return {id,name,servingAmount:foodNum(serving.amount??raw.servingAmount??1,'Portionsmängd',1000),servingUnit:foodText(serving.unit??raw.servingUnit??'portion',24)||'portion',calories:foodNum(n.calories??n.kcal,'Kalorier',10000),protein:foodNum(n.protein,'Protein',1000),carbs:foodNum(n.carbs??n.carbohydrates??0,'Kolhydrater',1000,false),fat:foodNum(n.fat??0,'Fett',1000,false),fiber:foodNum(n.fiber??0,'Fibrer',1000,false),source,notes:foodText(raw.notes,500),updatedAt:foodText(raw.updatedAt,40)||new Date().toISOString()};
+ return {id,name,servingAmount:foodNum(serving.amount??raw.servingAmount??1,'Portionsmängd',1000),servingUnit:foodText(serving.unit??raw.servingUnit??'portion',24)||'portion',calories:foodNum(n.calories??n.kcal,'Kalorier',10000),protein:foodNum(n.protein,'Protein',1000),carbs:foodNum(n.carbs??n.carbohydrates??0,'Kolhydrater',1000,false),fat:foodNum(n.fat??0,'Fett',1000,false),fiber:foodNum(n.fiber??0,'Fibrer',1000,false),source,category:foodCategory(raw.category,raw.name),favorite:raw.favorite===true,per100g:raw.per100g===true,notes:foodText(raw.notes,500),updatedAt:foodText(raw.updatedAt,40)||new Date().toISOString()};
 }
 function parseFoodLibraryImport(data){
  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Filen måste innehålla ett JSON-objekt.');
@@ -8811,7 +8822,7 @@ async function commitPendingImport(){
  try{
   if(pendingFoodImport.type==='library'){
    const mode=document.getElementById('foodDuplicateMode').value,existing=await loadFoodLibrary();let added=0,updated=0,skipped=0;
-   for(const row of pendingFoodImport.rows){const match=foodMatch(existing,row);if(match&&mode==='skip'){skipped++;continue;}const save=match?{...row,id:match.id,updatedAt:new Date().toISOString()}:{...row,updatedAt:new Date().toISOString()};await window.storage.set(foodKey(save.id),JSON.stringify(save));if(match)updated++;else{added++;existing.push(save);}}
+   for(const row of pendingFoodImport.rows){const match=foodMatch(existing,row);if(match&&mode==='skip'){skipped++;continue;}const save=match?{...row,id:match.id,favorite:row.favorite||match.favorite,updatedAt:new Date().toISOString()}:{...row,updatedAt:new Date().toISOString()};await window.storage.set(foodKey(save.id),JSON.stringify(save));if(match)updated++;else{added++;existing.push(save);}}
    status.className='food-import-status ok';status.textContent=`Import klar: ${added} nya, ${updated} uppdaterade och ${skipped} överhoppade recept.`;
   }else{
    const existing=await loadMealDiary(),have=new Set(existing.map(m=>m.date+'|'+m.id));let added=0,skipped=0;
@@ -8845,5 +8856,65 @@ const _renderNutritionV410=renderNutrition;
 renderNutrition=async function(){await _renderNutritionV410.apply(this,arguments);await renderFoodSystem();};
 </script>
 
+<script>
+// v4.2.0 categorized library, favorites, portion scaling and seeded estimated reference foods.
+let foodActiveFilter='Alla';
+const FOOD_SEEDS=[
+ ['Ägg kokt',155,13,1.1,11,'Råvaror'],['Ägg stekt',196,14,1,15,'Råvaror'],['Keso',98,12,3.4,4.3,'Råvaror'],['Kvarg naturell',67,12,4,0.2,'Råvaror'],['Grekisk yoghurt 0 %',59,10,3.6,0.2,'Råvaror'],
+ ['Kycklingfilé',165,31,0,3.6,'Råvaror'],['Ryggbiff',217,27,0,12,'Råvaror'],['Lax',208,20,0,13,'Råvaror'],['Tonfisk',116,26,0,1,'Råvaror'],
+ ['Jasminris kokt',130,2.7,28,0.3,'Råvaror'],['Pasta kokt',158,5.8,31,0.9,'Råvaror'],['Potatis kokt',87,1.9,20,0.1,'Råvaror'],['Havregryn',389,17,66,7,'Råvaror'],
+ ['Knäckebröd',350,10,65,3,'Råvaror'],['Fullkornsbröd',247,13,41,4.2,'Råvaror'],['Avokado',160,2,8.5,14.7,'Råvaror'],['Broccoli',34,2.8,7,0.4,'Råvaror'],['Morot',41,0.9,10,0.2,'Råvaror'],
+ ['Mjölk 1,5 %',47,3.5,4.8,1.5,'Drycker'],['Oliver',115,0.8,6,11,'Råvaror'],['Mandlar',579,21,22,50,'Råvaror'],['Jordnötssmör',588,25,20,50,'Råvaror'],
+ ['Banan',89,1.1,23,0.3,'Råvaror'],['Äpple',52,0.3,14,0.2,'Råvaror'],['Rödvin',85,0,2.6,0,'Drycker'],['Vitt vin',82,0,2.6,0,'Drycker'],['Öl',43,0.5,3.6,0,'Drycker'],['Vodka soda',65,0,0,0,'Drycker']
+];
+async function seedFoodLibrary420(){
+ const existing=await loadFoodLibrary();const ids=new Set(existing.map(x=>foodNorm(x.name)));
+ let added=0;
+ for(const [name,calories,protein,carbs,fat,category] of FOOD_SEEDS){
+  if(ids.has(foodNorm(name)))continue;
+  const row=normalizeFoodRow({name,category,serving:{amount:100,unit:'g'},per100g:true,calories,protein,carbs,fat,source:'estimated',notes:'Ungefärliga referensvärden per 100 g (drycker per 100 ml); kontrollera produkt, tillagning och portionsstorlek.'},0);
+  if(category==='Drycker')row.servingUnit='ml';
+  await window.storage.set(foodKey(row.id),JSON.stringify(row));ids.add(foodNorm(name));added++;
+ }
+ const el=document.getElementById('foodSeedStatus');if(el)el.textContent=added?`${added} baslivsmedel tillagda. Alla är markerade som uppskattade.`:'';
+}
+async function renderFoodLibrary420(){
+ const root=document.getElementById('foodLibraryList');if(!root)return;
+ const foods=await loadFoodLibrary(),q=foodNorm(document.getElementById('foodLibrarySearch')?.value||'');
+ food420Cache.clear();foods.forEach(f=>food420Cache.set(f.id,f));
+ const visible=foods.filter(f=>(foodActiveFilter==='Alla'||foodCategory(f.category,f.name)===foodActiveFilter)&&(!q||foodNorm(f.name).includes(q))).sort((a,b)=>Number(!!b.favorite)-Number(!!a.favorite)||a.name.localeCompare(b.name,'sv'));
+ document.getElementById('foodLibraryCount').textContent=foods.length+' sparade';
+ document.getElementById('foodLibraryVisibleCount').textContent=visible.length+' visas';
+ const esc=nutritionEsc;
+ root.innerHTML=visible.length?visible.map(f=>`<article class="food420-row" data-food-id="${esc(f.id)}"><div class="food420-top"><div><strong>${esc(f.name)}</strong><small>${esc(foodCategory(f.category,f.name))} · ${f.source==='verified'?'Verifierat':'Uppskattat'} · bas ${f.servingAmount} ${esc(f.servingUnit)}</small></div><button type="button" class="food420-fav" data-fav="${esc(f.id)}" aria-label="${f.favorite?'Ta bort favorit':'Markera favorit'}" aria-pressed="${!!f.favorite}">${f.favorite?'★':'☆'}</button></div><div class="food420-adjust"><label>Mängd <input type="number" min="0.1" max="10000" step="any" inputmode="decimal" data-amount="${esc(f.id)}" value="${f.servingAmount}"></label><span>${esc(f.servingUnit)}</span><span class="food420-macros" data-macros="${esc(f.id)}"></span></div><button type="button" class="btn secondary" data-food-log420="${esc(f.id)}">Logga på valt datum</button></article>`).join(''):'<div class="food-empty">Inga livsmedel matchar filtret.</div>';
+ for(const f of visible)foodUpdateMacros420(f.id,root);
+}
+function foodUpdateMacros420(id,root=document){
+ const card=[...root.querySelectorAll('.food420-row')].find(x=>x.dataset.foodId===id);if(!card)return;
+ const input=card.querySelector('[data-amount]'),out=card.querySelector('[data-macros]');
+ const n=Number(input.value),base=Number(card.dataset.base||0);
+ // Source object kept in memory for rendering; avoid extra storage reads on each keystroke.
+ const food=food420Cache.get(id);if(!food||!Number.isFinite(n)||n<=0||n>10000){out.textContent='Ange en giltig mängd';return;}
+ const factor=n/food.servingAmount;
+ out.textContent=`${Math.round(food.calories*factor)} kcal · P ${(food.protein*factor).toFixed(1)} g · K ${(food.carbs*factor).toFixed(1)} g · F ${(food.fat*factor).toFixed(1)} g`;
+}
+const food420Cache=new Map();
+const _food420RenderOriginal=renderFoodSystem;
+renderFoodSystem=async function(){await _food420RenderOriginal.apply(this,arguments);const foods=await loadFoodLibrary();food420Cache.clear();foods.forEach(f=>food420Cache.set(f.id,f));await renderFoodLibrary420();};
+document.getElementById('foodCategoryFilters')?.addEventListener('click',e=>{const b=e.target.closest('[data-food-filter]');if(!b)return;foodActiveFilter=b.dataset.foodFilter;document.querySelectorAll('[data-food-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderFoodLibrary420().catch(console.error);});
+document.getElementById('foodLibraryList')?.addEventListener('input',e=>{const inp=e.target.closest('[data-amount]');if(inp)foodUpdateMacros420(inp.dataset.amount,document.getElementById('foodLibraryList'));});
+document.getElementById('foodLibraryList')?.addEventListener('click',async e=>{
+ const fav=e.target.closest('[data-fav]');if(fav){const food=food420Cache.get(fav.dataset.fav);if(!food)return;const next={...food,favorite:!food.favorite};await window.storage.set(foodKey(next.id),JSON.stringify(next));await renderFoodSystem();return;}
+ const log=e.target.closest('[data-food-log420]');if(!log)return;
+ const food=food420Cache.get(log.dataset.foodLog),card=log.closest('.food420-row'),amount=Number(card.querySelector('[data-amount]').value);
+ if(!food||!Number.isFinite(amount)||amount<=0||amount>10000){alert('Ange en giltig mängd.');return;}
+ const factor=amount/food.servingAmount,date=document.getElementById('nutritionDate')?.value||todayStr(),now=new Date();
+ const time=date===todayStr()?String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'):'';
+ const row={id:food.id+'-'+Date.now().toString(36),date,time,name:food.name,foodId:food.id,servings:factor,calories:Math.round(food.calories*factor*10)/10,protein:Math.round(food.protein*factor*10)/10,carbs:Math.round(food.carbs*factor*10)/10,fat:Math.round(food.fat*factor*10)/10,fiber:Math.round(food.fiber*factor*10)/10,source:food.source,notes:`${amount} ${food.servingUnit}`,createdAt:new Date().toISOString()};
+ await window.storage.set(mealKey(row),JSON.stringify(row));await renderFoodSystem();
+});
+// Seed once, without overwriting any existing recipe or diary item.
+(async()=>{try{await seedFoodLibrary420();await renderFoodSystem();}catch(e){console.warn('Baslivsmedel kunde inte läggas till:',e);}})();
+</script>
 </body>
 </html>

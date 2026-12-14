@@ -1,0 +1,1 @@
+v4.2.0 från bifogad index (12).html v4.1.0. Matbibliotek: kategorier, filter, favoriter, mängdjustering, 28 uppskattade baslivsmedel. JSON-format version 1 för bibliotek och dagbok behålls. Gör molnbackup innan du ersätter filerna på GitHub. Uppskattade näringsvärden är generiska och måste verifieras mot produkt och tillagning.
