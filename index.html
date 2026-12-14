@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161A">
-<meta name="application-version" content="4.2.0">
-<meta name="app-version" content="4.2.0">
+<meta name="application-version" content="4.2.1">
+<meta name="app-version" content="4.2.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Träningslogg">
@@ -1483,6 +1483,10 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 
 .food-filter-bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.food-filter-bar button{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--text);font-size:12px}.food-filter-bar button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
 .food420-row{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:var(--panel-2)}.food420-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.food420-top strong{font-size:14px;display:block}.food420-top small{font-size:11px;color:var(--muted);display:block;margin-top:4px}.food420-fav{border:0;background:transparent;color:var(--accent);font-size:26px;min-width:40px;min-height:40px}.food420-adjust{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0;font-size:12px}.food420-adjust label{display:flex;align-items:center;gap:6px}.food420-adjust input{width:80px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:16px}.food420-macros{flex-basis:100%;font-size:11px;color:var(--muted)}.food-seed-status{font-size:11px;color:var(--muted)}
+
+.quick-ex-block.rir-pending{border-color:var(--accent)}
+.quick-ex-block.rir-pending .quick-set-rows{display:block!important}
+.quick-ex-block.rir-pending .quick-set-row:last-child .rir-toggle{border-color:var(--accent);color:var(--text)}
 </style>
 </head>
 <body>
@@ -2014,7 +2018,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
       <div class="form-error" id="dataBackupError" style="display:none;"></div>
       <div class="chart-note" id="dataBackupStatus"></div>
       <div class="chart-note" id="lastBackupLabel" style="margin-top:8px;"></div>
-      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 4.2.0</div>
+      <div class="chart-note" id="appVersionLabel" style="margin-top:10px;">Appversion 4.2.1</div>
     </div>
   </div>
 </div>
@@ -2045,7 +2049,7 @@ body.workout-keyboard-open #workoutDock,body.workout-keyboard-open #qrest{displa
 <div class="exercise-swap-modal" id="sessionSummaryModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 class="summary-head" id="summaryTitle">Pass klart ✓</h2><button class="swap-close" id="summaryClose">×</button></div><div class="summary-stats" id="summaryStats"></div><div id="summaryBody"></div><button class="btn" id="summaryOk" style="margin-top:14px;">Klar</button></div></div>
 <div class="exercise-swap-modal" id="exerciseSwapModal" aria-hidden="true"><div class="exercise-swap-sheet"><div class="swap-top"><h2 id="swapTitle">Byt övning</h2><button class="swap-close" id="swapClose">×</button></div><input id="swapSearch" type="search" placeholder="Sök bland alla övningar..." style="margin-top:12px"><div id="swapRecommendedWrap"><div class="swap-section">Rekommenderade alternativ</div><div class="swap-list" id="swapRecommended"></div></div><div class="swap-section">Alla matchningar</div><div class="swap-list" id="swapResults"></div><div id="swapConfirm" style="display:none"><div class="chart-note" id="swapConfirmText" style="margin-top:14px"></div><div class="swap-actions"><button class="btn" id="swapToday">Bara idag</button><button class="btn secondary" id="swapPermanent">Gör permanent</button></div></div></div></div>
 <script>
-const APP_VERSION = '4.2.0';
+const APP_VERSION = '4.2.1';
 // ---------- FRISTÅENDE LOKAL LAGRING ----------
 // IndexedDB används primärt. localStorage används som reserv.
 const STORAGE_PREFIX = 'traningslogg:';
@@ -5546,7 +5550,7 @@ function updateWorkoutUX(){
  document.getElementById('workoutDuration').textContent=quickSessionStart?`${mins} min`:'Redo'; document.getElementById('workoutCount').textContent=`${st.done}/${st.total} set`;
  document.getElementById('workoutBarFill').style.width=(st.total?st.done/st.total*100:0)+'%';
  let current=null;
- blocks.forEach(b=>{const rows=[...b.querySelectorAll('.quick-set-row')],all=rows.length&&rows.every(r=>r.classList.contains('done'));b.classList.toggle('complete',all);b.classList.remove('current');if(!current&&!all)current=b;});
+ blocks.forEach(b=>{const rows=[...b.querySelectorAll('.quick-set-row')],all=rows.length&&rows.every(r=>r.classList.contains('done'));const finalRow=rows[rows.length-1];const awaitingRir=!!(all&&finalRow&&(finalRow.dataset.rir===undefined||finalRow.dataset.rir===''));b.classList.toggle('rir-pending',awaitingRir);b.classList.toggle('complete',all&&!awaitingRir);b.classList.remove('current');if(!current&&!all)current=b;});
  if(current){current.classList.add('current');const r=[...current.querySelectorAll('.quick-set-row')].find(x=>!x.classList.contains('done'));const n=r?[...current.querySelectorAll('.quick-set-row')].indexOf(r)+1:1;document.getElementById('workoutNow').textContent=`Nu: ${current.dataset.exercise} · set ${n}`;}else document.getElementById('workoutNow').textContent=st.total?'Passet är klart ✓':'';
 }
 setInterval(()=>{if(document.getElementById('strengthView').classList.contains('active'))updateWorkoutUX();},1000);
@@ -8183,7 +8187,7 @@ const rirRoot=document.getElementById('quickLogExercises');
 rirRoot.addEventListener('click',e=>{
  const toggle=e.target.closest('.rir-toggle');const choice=e.target.closest('.rir-choice');const clear=e.target.closest('.rir-clear');
  if(toggle){e.preventDefault();e.stopPropagation();const pop=toggle.nextElementSibling;const opening=pop.hidden;rirRoot.querySelectorAll('.rir-popover').forEach(p=>p.hidden=true);pop.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));return;}
- if(choice||clear){e.preventDefault();e.stopPropagation();const r=e.target.closest('.quick-set-row');if(choice)r.dataset.rir=choice.dataset.rir;else delete r.dataset.rir;const box=r.querySelector('.rir-quick');box.outerHTML=v230RirHtml(r.dataset.rir);markQuickDirty();return;}
+ if(choice||clear){e.preventDefault();e.stopPropagation();const r=e.target.closest('.quick-set-row');if(choice)r.dataset.rir=choice.dataset.rir;else delete r.dataset.rir;const box=r.querySelector('.rir-quick');box.outerHTML=v230RirHtml(r.dataset.rir);markQuickDirty();updateWorkoutUX();return;}
  if(e.target.closest('.quick-add-set-btn,.ss-activate-btn'))setTimeout(()=>decorateQuickRows(rirRoot),0);
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.rir-quick'))document.querySelectorAll('.rir-popover').forEach(p=>p.hidden=true);});
@@ -8857,7 +8861,7 @@ renderNutrition=async function(){await _renderNutritionV410.apply(this,arguments
 </script>
 
 <script>
-// v4.2.0 categorized library, favorites, portion scaling and seeded estimated reference foods.
+// v4.2.1 categorized library, favorites, portion scaling and seeded estimated reference foods.
 let foodActiveFilter='Alla';
 const FOOD_SEEDS=[
  ['Ägg kokt',155,13,1.1,11,'Råvaror'],['Ägg stekt',196,14,1,15,'Råvaror'],['Keso',98,12,3.4,4.3,'Råvaror'],['Kvarg naturell',67,12,4,0.2,'Råvaror'],['Grekisk yoghurt 0 %',59,10,3.6,0.2,'Råvaror'],
